@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gu Ascendant</title>
+<meta name="claude:search" content="لعبة تقمص أدوار وزراعة (cultivation) بالعربية مستوحاة من Reverend Insanity: عشيرة صينية بسور، خريطة علوية بكسل، غو وصقل ومسارات ومد وحشي سنوي ومواريث. Arabic browser RPG, Gu insects, top-down pixel clan village, beast tide.">
+<style>
+
+:root{--bg:#f1ede2;--panel:#fbf9f3;--ink:#1d2321;--mute:#5d6a64;--line:#d8d2c2;--jade:#1f7a63;--jade-ink:#fff;--blood:#a3321f;--gold:#9a7418;--bar:#e4dfd0;--shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1412;--panel:#171e1b;--ink:#e6e9df;--mute:#93a39b;--line:#2a3631;--jade:#58c4a3;--jade-ink:#06231a;--blood:#e0735f;--gold:#d8b45a;--bar:#25302b;--shadow:none}}
+:root[data-theme=dark]{--bg:#0f1412;--panel:#171e1b;--ink:#e6e9df;--mute:#93a39b;--line:#2a3631;--jade:#58c4a3;--jade-ink:#06231a;--blood:#e0735f;--gold:#d8b45a;--bar:#25302b;--shadow:none}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.brand b{font-size:18px;}.brand span{color:var(--mute);font-size:13px}
+.sub{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:13px;margin-top:2px}
+#toast{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:14px;min-height:20px}
+#toast.err{border-color:var(--blood);color:var(--blood)}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.meter{margin:8px 0}.meter .lab{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:9px;background:var(--bar);border-radius:6px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--jade);border-radius:6px;transition:width .25s}
+.bar.hp i{background:var(--blood)}.bar.hunger i{background:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:13px}.stat b{display:block;font-size:16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:var(--jade);color:var(--jade-ink);border-color:var(--jade);font-weight:600}
+button.danger{border-color:var(--blood);color:var(--blood)}
+button:focus-visible,#tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btns.three{grid-template-columns:repeat(3,1fr)}.small{font-size:13px;color:var(--mute)}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--blood);color:var(--blood);margin-inline-start:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 4px;text-align:start;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:12px}td.n,th.n{text-align:end}
+.mk{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.mk:last-child{border:0}
+.mk .b{display:flex;gap:6px}.mk .b button{min-height:40px;padding:4px 10px}
+.why{border-inline-start:3px solid var(--jade);padding:2px 10px;margin:8px 0}.why b{display:block}
+.log li{padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.log{list-style:none;margin:0;padding:0}.log time{color:var(--mute);font-size:12px;display:block}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{border:0;border-radius:0;min-height:56px;background:transparent;color:var(--mute)}#tabs button[aria-current=page]{color:var(--jade);font-weight:700;box-shadow:inset 0 3px 0 var(--jade)}
+#mapview{position:fixed;left:0;right:0;z-index:3;background:#0b0e10;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#mapview[hidden]{display:none}
+#mapcv{display:block;margin:0 auto}
+#pad{position:absolute;left:12px;bottom:52px;width:150px;height:150px;display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);opacity:.82}
+#pad button{min-height:0;padding:0;border-radius:12px;background:rgba(20,26,30,.78);color:#d8dccf;border:2px solid #4a545c;font-size:20px}
+#pad [data-pad=up]{grid-column:2;grid-row:1}#pad [data-pad=left]{grid-column:1;grid-row:2}#pad [data-pad=right]{grid-column:3;grid-row:2}#pad [data-pad=down]{grid-column:2;grid-row:3}
+#padA{position:absolute;right:16px;bottom:70px;width:72px;height:72px;border-radius:50%;min-height:0;padding:0;background:rgba(224,178,58,.88);color:#1a1405;border:3px solid #ffe08a;font-weight:800;font-size:26px}
+@media (hover:hover) and (pointer:fine){#pad{display:none}#padA{bottom:16px;width:56px;height:56px;font-size:20px}}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}#modal[hidden]{display:none}
+#modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:420px;width:100%}
+#modal h3{margin:0 0 8px}p{margin:.4em 0}
+#toast[hidden]{display:none}.brand small{font-size:11px;color:var(--mute)}
+.gu{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}.gu.worn{border-color:var(--jade)}
+.path{display:inline-block;font-size:11px;padding:0 7px;border-radius:99px;border:1px solid var(--c);border-left-width:8px}
+.btns.four{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.btns.four button{padding:4px;font-size:14px}
+.wide{width:100%}.stack{display:grid;gap:8px;margin-top:10px}
+#modal .box{max-height:85vh;overflow:auto}table th{text-align:start;vertical-align:top}
+.lab{display:flex;justify-content:space-between;gap:8px}
+.badge.gold{border-color:var(--gold);color:var(--gold)}.alarm{color:var(--blood);font-weight:700}
+.back{margin-bottom:10px}.gu .wide{margin-top:8px}
+#placesBtn{position:absolute;right:16px;bottom:152px;background:rgba(20,26,30,.82);color:#f4e6bc;border:2px solid #c9a44a;font-weight:700}
+bdi{unicode-bidi:isolate}
+
+.warn { color: #e0795a; font-weight: 700; }
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app"></main>
+<div id="mapview" hidden><canvas id="mapcv" aria-label="خريطة قرية العشيرة. تحرك بالأسهم أو بأزرار الشاشة."></canvas>
+<div id="pad" dir="ltr"><button data-pad="up" aria-label="أعلى">&#9650;</button><button data-pad="left" aria-label="يسار">&#9664;</button><button data-pad="down" aria-label="أسفل">&#9660;</button><button data-pad="right" aria-label="يمين">&#9654;</button></div>
+<button id="placesBtn" data-a="places">الأماكن</button><button id="padA" aria-label="تفاعل">A</button></div>
+<nav id="tabs" aria-label="الأقسام"></nav>
+<div id="modal" hidden></div>
+<script>globalThis.GU_DATA={"gu":[{"id":"GU_FOR_1_01","name":"غو خنفساء جلد الثور","rank":1,"path":"FOR","food":"WILD_GREENS","feedingInterval":6,"hungerPerDay":83,"lifespanDays":1800,"essenceCost":10,"daoMarks":2,"marketValue":900,"wildSpawnRate":8,"temperament":"docile","combat":{"kind":"GUARD","power":600,"windup":1,"recovery":2,"range":0,"duration":6},"evolvesTo":["GU_FOR_2_01"],"recipe":null,"description":"خنفساء تصلّب الجلد فتخفف الضربات."},{"id":"GU_FOR_1_02","name":"غو سوسة القبضة الحديدية","rank":1,"path":"FOR","food":"IRON_SAND","feedingInterval":8,"hungerPerDay":62,"lifespanDays":1440,"essenceCost":12,"daoMarks":2,"marketValue":1200,"wildSpawnRate":6,"temperament":"fierce","combat":{"kind":"ATTACK","power":28,"windup":2,"recovery":2,"range":0,"duration":0},"evolvesTo":["GU_FOR_2_02"],"recipe":null,"description":"تمنح قبضتك ثقل الحديد."},{"id":"GU_BLD_1_01","name":"غو العلقة","rank":1,"path":"BLD","food":"MARSH_BLOOD","feedingInterval":5,"hungerPerDay":100,"lifespanDays":900,"essenceCost":14,"daoMarks":2,"marketValue":1400,"wildSpawnRate":5,"temperament":"voracious","combat":{"kind":"DRAIN","power":18,"windup":2,"recovery":2,"range":0,"duration":0},"evolvesTo":["GU_BLD_2_01"],"recipe":null,"description":"تمتص دم الخصم وتردّ لك بعضه."},{"id":"GU_BLD_1_02","name":"غو القرادة الحمراء","rank":1,"path":"BLD","food":"MARSH_BLOOD","feedingInterval":7,"hungerPerDay":71,"lifespanDays":1100,"essenceCost":10,"daoMarks":1,"marketValue":800,"wildSpawnRate":8,"temperament":"fierce","combat":{"kind":"DOT","power":5,"windup":1,"recovery":2,"range":0,"duration":6},"evolvesTo":[],"recipe":null,"description":"جرح لا يتوقف عن النزف."},{"id":"GU_BON_1_01","name":"غو فرس النبي الشظوي","rank":1,"path":"BON","food":"BONE_MEAL","feedingInterval":8,"hungerPerDay":62,"lifespanDays":1500,"essenceCost":14,"daoMarks":2,"marketValue":1300,"wildSpawnRate":5,"temperament":"fierce","combat":{"kind":"PIERCE","power":24,"windup":2,"recovery":3,"range":0,"duration":0},"evolvesTo":["GU_BON_2_01"],"recipe":null,"description":"شظية عظم تخترق الدفاع."},{"id":"GU_WND_1_01","name":"غو جندب الجناح السريع","rank":1,"path":"WND","food":"WILD_GREENS","feedingInterval":5,"hungerPerDay":100,"lifespanDays":720,"essenceCost":6,"daoMarks":1,"marketValue":600,"wildSpawnRate":10,"temperament":"timid","combat":{"kind":"MOVE","power":1,"windup":0,"recovery":1,"range":0,"duration":0},"evolvesTo":["GU_WND_2_01"],"recipe":null,"description":"يدفع خطوتك كالريح."},{"id":"GU_STN_1_01","name":"غو نملة الحصى","rank":1,"path":"STN","food":"IRON_SAND","feedingInterval":10,"hungerPerDay":50,"lifespanDays":2000,"essenceCost":9,"daoMarks":2,"marketValue":700,"wildSpawnRate":9,"temperament":"stubborn","combat":{"kind":"GUARD","power":450,"windup":1,"recovery":2,"range":0,"duration":8},"evolvesTo":[],"recipe":null,"description":"جلد كالحصى."},{"id":"GU_FLM_1_01","name":"غو يراعة الجمر","rank":1,"path":"FLM","food":"EMBER_COAL","feedingInterval":6,"hungerPerDay":83,"lifespanDays":900,"essenceCost":12,"daoMarks":2,"marketValue":1500,"wildSpawnRate":5,"temperament":"timid","combat":{"kind":"ATTACK","power":20,"windup":2,"recovery":2,"range":1,"duration":0},"evolvesTo":["GU_FLM_2_01"],"recipe":null,"description":"كرة نار صغيرة."},{"id":"GU_WTR_1_01","name":"غو حلزون الندى","rank":1,"path":"WTR","food":"SPRING_DEW","feedingInterval":7,"hungerPerDay":71,"lifespanDays":2200,"essenceCost":16,"daoMarks":2,"marketValue":1600,"wildSpawnRate":5,"temperament":"docile","combat":{"kind":"HEAL","power":30,"windup":2,"recovery":3,"range":0,"duration":0},"evolvesTo":["GU_WTR_2_02"],"recipe":null,"description":"يلعق الجراح فتلتئم."},{"id":"GU_VEN_1_01","name":"غو عنكبوت ناب المستنقع","rank":1,"path":"VEN","food":"MARSH_BLOOD","feedingInterval":6,"hungerPerDay":83,"lifespanDays":1000,"essenceCost":8,"daoMarks":2,"marketValue":1100,"wildSpawnRate":7,"temperament":"fierce","combat":{"kind":"DOT","power":4,"windup":1,"recovery":2,"range":1,"duration":10},"evolvesTo":["GU_VEN_2_01"],"recipe":null,"description":"سم بطيء."},{"id":"GU_SHD_1_01","name":"غو فراشة الغسق","rank":1,"path":"SHD","food":"SPRING_DEW","feedingInterval":6,"hungerPerDay":83,"lifespanDays":600,"essenceCost":7,"daoMarks":1,"marketValue":900,"wildSpawnRate":6,"temperament":"timid","combat":{"kind":"MOVE","power":1,"windup":0,"recovery":1,"range":0,"duration":0},"evolvesTo":[],"recipe":null,"description":"تحملك داخل الظل."},{"id":"GU_WOD_1_01","name":"غو برعم الجذور","rank":1,"path":"WOD","food":"SPRING_DEW","feedingInterval":9,"hungerPerDay":56,"lifespanDays":2600,"essenceCost":12,"daoMarks":2,"marketValue":1000,"wildSpawnRate":6,"temperament":"docile","combat":{"kind":"DOT","power":3,"windup":2,"recovery":2,"range":1,"duration":12},"evolvesTo":[],"recipe":null,"description":"جذور تقيّد وتستنزف."},{"id":"GU_MTL_1_01","name":"غو قملة الناب الصدئ","rank":1,"path":"MTL","food":"IRON_SAND","feedingInterval":7,"hungerPerDay":71,"lifespanDays":1200,"essenceCost":13,"daoMarks":2,"marketValue":1300,"wildSpawnRate":5,"temperament":"stubborn","combat":{"kind":"PIERCE","power":20,"windup":1,"recovery":3,"range":0,"duration":0},"evolvesTo":[],"recipe":null,"description":"أنياب معدنية تخترق."},{"id":"GU_LTN_1_01","name":"غو برغوث الشرر","rank":1,"path":"LTN","food":"EMBER_COAL","feedingInterval":4,"hungerPerDay":125,"lifespanDays":500,"essenceCost":15,"daoMarks":2,"marketValue":2200,"wildSpawnRate":2,"temperament":"fierce","combat":{"kind":"ATTACK","power":24,"windup":1,"recovery":2,"range":1,"duration":0},"evolvesTo":[],"recipe":null,"description":"لسعة برق خاطفة."},{"id":"GU_SOL_1_01","name":"غو زيز النواح","rank":1,"path":"SOL","food":"SPRING_DEW","feedingInterval":8,"hungerPerDay":62,"lifespanDays":1300,"essenceCost":16,"daoMarks":2,"marketValue":2400,"wildSpawnRate":2,"temperament":"stubborn","combat":{"kind":"ATTACK","power":22,"windup":2,"recovery":2,"range":1,"duration":0},"evolvesTo":[],"recipe":null,"description":"صراخ يمزق الروح."},{"id":"GU_FOD_1_01","name":"غو دودة الدقيق","rank":1,"path":"FOD","food":"GRAIN","feedingInterval":10,"hungerPerDay":50,"lifespanDays":1600,"essenceCost":0,"daoMarks":1,"marketValue":1000,"wildSpawnRate":6,"temperament":"docile","combat":{"kind":"FEEDER","power":0,"windup":0,"recovery":0,"range":0,"duration":0},"evolvesTo":[],"recipe":null,"description":"تقلل جوع بقية الغو."},{"id":"GU_FRT_1_01","name":"غو جندب الحظ","rank":1,"path":"LUK","food":"GRAIN","feedingInterval":8,"hungerPerDay":62,"lifespanDays":700,"essenceCost":0,"daoMarks":1,"marketValue":2600,"wildSpawnRate":2,"temperament":"timid","combat":{"kind":"FORTUNE","power":0,"windup":0,"recovery":0,"range":0,"duration":0},"evolvesTo":[],"recipe":null,"description":"يرفع فرص اصطياد الغو."},{"id":"GU_FOR_2_01","name":"غو خنفساء ظهر الصخرة","rank":2,"path":"FOR","food":"WILD_GREENS","feedingInterval":6,"hungerPerDay":83,"lifespanDays":2900,"essenceCost":60,"daoMarks":5,"marketValue":9000,"wildSpawnRate":0,"temperament":"docile","combat":{"kind":"GUARD","power":700,"windup":1,"recovery":2,"range":0,"duration":8},"evolvesTo":[],"recipe":"RCP_FOR_2_01","description":"دفاع أثقل من جلد الثور."},{"id":"GU_FOR_2_02","name":"غو خنفساء الفك المطرقة","rank":2,"path":"FOR","food":"IRON_SAND","feedingInterval":8,"hungerPerDay":62,"lifespanDays":2500,"essenceCost":75,"daoMarks":5,"marketValue":11000,"wildSpawnRate":1,"temperament":"fierce","combat":{"kind":"ATTACK","power":110,"windup":2,"recovery":2,"range":0,"duration":0},"evolvesTo":[],"recipe":"RCP_FOR_2_02","description":"ضربة تحطم العظام."},{"id":"GU_BLD_2_01","name":"غو القرادة القرمزية","rank":2,"path":"BLD","food":"MARSH_BLOOD","feedingInterval":5,"hungerPerDay":100,"lifespanDays":1800,"essenceCost":80,"daoMarks":5,"marketValue":13000,"wildSpawnRate":1,"temperament":"voracious","combat":{"kind":"DRAIN","power":75,"windup":2,"recovery":2,"range":0,"duration":0},"evolvesTo":[],"recipe":"RCP_BLD_2_01","description":"امتصاص دم أقوى."},{"id":"GU_BON_2_01","name":"غو فرس النبي العظمي","rank":2,"path":"BON","food":"BONE_MEAL","feedingInterval":8,"hungerPerDay":62,"lifespanDays":2600,"essenceCost":85,"daoMarks":5,"marketValue":12000,"wildSpawnRate":0,"temperament":"fierce","combat":{"kind":"PIERCE","power":100,"windup":2,"recovery":3,"range":0,"duration":0},"evolvesTo":[],"recipe":"RCP_BON_2_01","description":"رماح عظم متشابكة."},{"id":"GU_WND_2_01","name":"غو يعسوب العاصفة","rank":2,"path":"WND","food":"WILD_GREENS","feedingInterval":5,"hungerPerDay":100,"lifespanDays":1400,"essenceCost":35,"daoMarks":4,"marketValue":8000,"wildSpawnRate":1,"temperament":"timid","combat":{"kind":"MOVE","power":1,"windup":0,"recovery":0,"range":0,"duration":0},"evolvesTo":[],"recipe":"RCP_WND_2_01","description":"قفزة عاصفة."},{"id":"GU_FLM_2_01","name":"غو دبور جناح الرماد","rank":2,"path":"FLM","food":"EMBER_COAL","feedingInterval":6,"hungerPerDay":83,"lifespanDays":1700,"essenceCost":75,"daoMarks":5,"marketValue":14000,"wildSpawnRate":0,"temperament":"fierce","combat":{"kind":"ATTACK","power":85,"windup":2,"recovery":2,"range":1,"duration":0},"evolvesTo":[],"recipe":"RCP_FLM_2_01","description":"وابل من اللهب."},{"id":"GU_WTR_2_02","name":"غو سمندل القصب","rank":2,"path":"WTR","food":"SPRING_DEW","feedingInterval":7,"hungerPerDay":71,"lifespanDays":3200,"essenceCost":90,"daoMarks":5,"marketValue":14000,"wildSpawnRate":0,"temperament":"docile","combat":{"kind":"HEAL","power":150,"windup":2,"recovery":3,"range":0,"duration":0},"evolvesTo":[],"recipe":"RCP_WTR_2_02","description":"شفاء عميق."},{"id":"GU_VEN_2_01","name":"غو أرملة المستنقع","rank":2,"path":"VEN","food":"MARSH_BLOOD","feedingInterval":6,"hungerPerDay":83,"lifespanDays":1900,"essenceCost":55,"daoMarks":5,"marketValue":12500,"wildSpawnRate":0,"temperament":"fierce","combat":{"kind":"DOT","power":18,"windup":1,"recovery":2,"range":1,"duration":10},"evolvesTo":[],"recipe":"RCP_VEN_2_01","description":"سم يفتك بالقوي."},{"id":"GU_LGT_1_01","name":"غو الهلال الشاحب","rank":1,"path":"LGT","food":"SPRING_DEW","feedingInterval":7,"hungerPerDay":83,"lifespanDays":1800,"essenceCost":12,"daoMarks":1,"marketValue":1800,"wildSpawnRate":3,"temperament":"docile","combat":{"kind":"ATTACK","power":18,"windup":1,"recovery":2,"range":2,"duration":0},"evolvesTo":["GU_LGT_2_01"],"recipe":null,"description":"نصل قمر يُرمى من بعيد؛ رمز تلاميذ العشيرة."},{"id":"GU_LGT_2_01","name":"غو الهلال الفضي","rank":2,"path":"LGT","food":"SPRING_DEW","feedingInterval":7,"hungerPerDay":83,"lifespanDays":2400,"essenceCost":75,"daoMarks":2,"marketValue":15000,"wildSpawnRate":0,"temperament":"docile","combat":{"kind":"ATTACK","power":80,"windup":1,"recovery":2,"range":2,"duration":0},"evolvesTo":[],"recipe":"RCP_LGT_2_01","description":"نصل قمر أعرض وأبعد."}],"materials":[{"id":"STONE1","name":"حجر بدائي (رتبة 1)","base":1000,"target":40,"prod":6,"cons":4,"elasticity":0.6,"kind":"stone"},{"id":"STONE2","name":"حجر بدائي (رتبة 2)","base":10000,"target":6,"prod":1,"cons":1,"elasticity":0.6,"kind":"stone"},{"id":"FEED","name":"علف غو مخلوط","base":90,"target":200,"prod":150,"cons":150,"elasticity":0.5,"kind":"food"},{"id":"HERB","name":"أعشاب دوائية","base":300,"target":30,"prod":12,"cons":12,"elasticity":0.8,"kind":"herb"},{"id":"GRAIN","name":"حبوب","base":40,"target":600,"prod":500,"cons":500,"elasticity":0.4,"kind":"food"},{"id":"MARSH_BLOOD","name":"دم وحوش","base":110,"target":80,"prod":40,"cons":38,"elasticity":0.6,"kind":"food"},{"id":"IRON_SAND","name":"رمل الحديد","base":130,"target":70,"prod":35,"cons":33,"elasticity":0.6,"kind":"food"},{"id":"SPRING_DEW","name":"ندى الينبوع","base":70,"target":100,"prod":60,"cons":58,"elasticity":0.5,"kind":"food"},{"id":"EMBER_COAL","name":"فحم متقد","base":100,"target":70,"prod":35,"cons":33,"elasticity":0.6,"kind":"food"},{"id":"WILD_GREENS","name":"خضار برية","base":50,"target":140,"prod":90,"cons":88,"elasticity":0.4,"kind":"food"},{"id":"BONE_MEAL","name":"مسحوق العظم","base":90,"target":80,"prod":40,"cons":38,"elasticity":0.6,"kind":"food"},{"id":"WOLF_PELT","name":"فرو ذئب","base":220,"target":30,"prod":6,"cons":6,"elasticity":0.8,"kind":"beast"},{"id":"BEAST_TUSK","name":"ناب وحش","base":350,"target":20,"prod":4,"cons":4,"elasticity":0.8,"kind":"beast"}],"paths":[{"id":"FOR","name":"القوة","color":"#d98a3b","meditate":0,"combat":120,"breakthrough":0,"refine":0,"market":1000,"opposes":[],"desc":"يقوّي جسد سيد الغو؛ ضربات أثقل."},{"id":"BLD","name":"الدم","color":"#c8392b","meditate":40,"combat":100,"breakthrough":-3,"refine":0,"market":1150,"opposes":[],"desc":"قوي وسريع لكنه مذموم، وأسعاره مرتفعة."},{"id":"BON","name":"العظم","color":"#d9d2b0","meditate":0,"combat":80,"breakthrough":2,"refine":0,"market":1000,"opposes":[],"desc":"دروع ورماح من العظم."},{"id":"WND","name":"الريح","color":"#8fd0c0","meditate":20,"combat":60,"breakthrough":0,"refine":0,"market":950,"opposes":["STN"],"desc":"سرعة وتنقل."},{"id":"STN","name":"الأرض","color":"#b08d5a","meditate":0,"combat":60,"breakthrough":5,"refine":0,"market":1000,"opposes":["WND"],"desc":"ثبات ودفاع؛ يسهّل الاختراق."},{"id":"FLM","name":"النار","color":"#f06a2a","meditate":0,"combat":120,"breakthrough":0,"refine":6,"market":1100,"opposes":["WTR"],"desc":"هجوم عنيف، ونار مساعدة في الصقل."},{"id":"WTR","name":"الماء","color":"#3fa0d8","meditate":60,"combat":40,"breakthrough":2,"refine":3,"market":1050,"opposes":["FLM"],"desc":"تغذية وشفاء وتأمل هادئ."},{"id":"WOD","name":"الخشب","color":"#5fae5a","meditate":50,"combat":40,"breakthrough":2,"refine":3,"market":950,"opposes":["MTL"],"desc":"حيوية ونمو."},{"id":"MTL","name":"المعدن","color":"#b9c2c9","meditate":0,"combat":110,"breakthrough":0,"refine":4,"market":1050,"opposes":["WOD"],"desc":"حدّة واختراق؛ من أقوى مسارات القتال."},{"id":"LTN","name":"البرق","color":"#e8d84a","meditate":0,"combat":140,"breakthrough":0,"refine":0,"market":1200,"opposes":[],"desc":"أسرع المسارات إيذاءً وأندرها."},{"id":"LGT","name":"النور","color":"#f3efc0","meditate":30,"combat":90,"breakthrough":2,"refine":0,"market":1050,"opposes":["DRK"],"desc":"نصال الضوء والقمر؛ عماد عشيرتك."},{"id":"DRK","name":"الظلام","color":"#6a5acd","meditate":20,"combat":90,"breakthrough":0,"refine":0,"market":1000,"opposes":["LGT"],"desc":"التخفي والمباغتة."},{"id":"SHD","name":"الظل","color":"#57507a","meditate":20,"combat":70,"breakthrough":0,"refine":0,"market":1000,"opposes":[],"desc":"حركة خفية."},{"id":"ICE","name":"الجليد","color":"#a8e0f0","meditate":20,"combat":80,"breakthrough":0,"refine":0,"market":1100,"opposes":["FLM"],"desc":"تجميد وإبطاء."},{"id":"VEN","name":"السم","color":"#7fbf3f","meditate":0,"combat":110,"breakthrough":-2,"refine":0,"market":1000,"opposes":[],"desc":"استنزاف بطيء لا يرحم."},{"id":"SOL","name":"الروح","color":"#c9a0f0","meditate":80,"combat":80,"breakthrough":4,"refine":0,"market":1300,"opposes":[],"desc":"تقوية الروح: تأمل أعمق."},{"id":"WIS","name":"الحكمة","color":"#5fc8e8","meditate":90,"combat":0,"breakthrough":6,"refine":6,"market":1300,"opposes":[],"desc":"أفكار أسرع: تدريب وصقل أفضل."},{"id":"LUK","name":"الحظ","color":"#f0d060","meditate":10,"combat":0,"breakthrough":6,"refine":8,"market":1400,"opposes":[],"desc":"يرجّح الاحتمالات لصالحك."},{"id":"ILS","name":"الوهم","color":"#d080c0","meditate":10,"combat":60,"breakthrough":0,"refine":0,"market":1100,"opposes":[],"desc":"خداع الحواس."},{"id":"FOD","name":"الطعام","color":"#d8b070","meditate":30,"combat":0,"breakthrough":0,"refine":2,"market":900,"opposes":[],"desc":"يخفف عبء إطعام الغو."},{"id":"RFN","name":"الصقل","color":"#ff9a5a","meditate":0,"combat":0,"breakthrough":0,"refine":15,"market":1250,"opposes":[],"desc":"مسار المصقّلين."},{"id":"SWD","name":"السيف","color":"#e0e8ff","meditate":0,"combat":130,"breakthrough":0,"refine":0,"market":1250,"opposes":[],"desc":"نية السيف القاطعة."},{"id":"TIM","name":"الزمن","color":"#90a0ff","meditate":100,"combat":0,"breakthrough":0,"refine":0,"market":1500,"opposes":[],"desc":"نادر جداً."},{"id":"SPC","name":"الفضاء","color":"#607090","meditate":0,"combat":0,"breakthrough":0,"refine":0,"market":1500,"opposes":[],"desc":"نادر جداً."},{"id":"DRM","name":"الحلم","color":"#b090d0","meditate":60,"combat":0,"breakthrough":0,"refine":0,"market":1400,"opposes":[],"desc":"نادر جداً."},{"id":"RUL","name":"القانون","color":"#c0b090","meditate":20,"combat":0,"breakthrough":8,"refine":0,"market":1400,"opposes":[],"desc":"نادر جداً."},{"id":"HMN","name":"الإنسان","color":"#e0b890","meditate":40,"combat":0,"breakthrough":4,"refine":0,"market":1300,"opposes":[],"desc":"مسار الإنسان."},{"id":"THF","name":"السرقة","color":"#808890","meditate":0,"combat":0,"breakthrough":0,"refine":0,"market":1300,"opposes":[],"desc":"نادر."},{"id":"TRN","name":"التحول","color":"#a07850","meditate":0,"combat":80,"breakthrough":0,"refine":0,"market":1100,"opposes":[],"desc":"محاكاة الوحوش."},{"id":"ENS","name":"الاستعباد","color":"#906070","meditate":0,"combat":40,"breakthrough":0,"refine":0,"market":1100,"opposes":[],"desc":"ترويض الوحوش."},{"id":"FRM","name":"التشكيلات","color":"#70a0a0","meditate":0,"combat":0,"breakthrough":3,"refine":3,"market":1200,"opposes":[],"desc":"تشكيلات الغو."},{"id":"STR","name":"النجم","color":"#c0d0ff","meditate":50,"combat":60,"breakthrough":0,"refine":0,"market":1250,"opposes":[],"desc":"ضوء النجوم."}],"recipes":[{"id":"RCP_FOR_2_01","output":"GU_FOR_2_01","baseGu":["GU_FOR_1_01"],"materials":{"WILD_GREENS":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_FOR_2_02","output":"GU_FOR_2_02","baseGu":["GU_FOR_1_02"],"materials":{"IRON_SAND":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_BLD_2_01","output":"GU_BLD_2_01","baseGu":["GU_BLD_1_01"],"materials":{"MARSH_BLOOD":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_BON_2_01","output":"GU_BON_2_01","baseGu":["GU_BON_1_01"],"materials":{"BONE_MEAL":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_WND_2_01","output":"GU_WND_2_01","baseGu":["GU_WND_1_01"],"materials":{"WILD_GREENS":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_FLM_2_01","output":"GU_FLM_2_01","baseGu":["GU_FLM_1_01"],"materials":{"EMBER_COAL":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_WTR_2_02","output":"GU_WTR_2_02","baseGu":["GU_WTR_1_01"],"materials":{"SPRING_DEW":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_VEN_2_01","output":"GU_VEN_2_01","baseGu":["GU_VEN_1_01"],"materials":{"MARSH_BLOOD":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1500},{"id":"RCP_LGT_2_01","output":"GU_LGT_2_01","baseGu":["GU_LGT_1_01"],"materials":{"SPRING_DEW":12,"HERB":4,"STONE1":6},"fire":"EMBER_COAL","fireAmount":5,"odds":{"success":65,"partial":15,"guDies":12,"injury":6,"mutation":2},"price":1200},{"id":"RCP_LTN_FUSE","output":"GU_LTN_1_01","baseGu":["GU_FLM_1_01","GU_WND_1_01"],"materials":{"IRON_SAND":8,"STONE1":3},"fire":"EMBER_COAL","fireAmount":8,"odds":{"success":45,"partial":15,"guDies":24,"injury":12,"mutation":4},"price":6000},{"id":"RCP_SOL_FUSE","output":"GU_SOL_1_01","baseGu":["GU_BLD_1_02","GU_SHD_1_01"],"materials":{"MARSH_BLOOD":8,"HERB":3,"STONE1":3},"fire":"EMBER_COAL","fireAmount":8,"odds":{"success":45,"partial":15,"guDies":24,"injury":12,"mutation":4},"price":6000}],"npcs":[{"name":"شين يوان","rank":1,"grade":1,"greed":70,"courage":40,"job":"hunter","money":2000,"gu":["GU_FOR_1_02","GU_BLD_1_02","GU_FOR_1_02"]},{"name":"مو ليانغ","rank":1,"grade":2,"greed":30,"courage":80,"job":"trader","money":1200,"gu":["GU_BLD_1_01","GU_VEN_1_01","GU_FOR_1_01"]},{"name":"لوه تشن","rank":2,"grade":1,"greed":50,"courage":50,"job":"labourer","money":1600,"gu":["GU_WND_1_01","GU_SHD_1_01","GU_WTR_1_01"]},{"name":"العجوز فنغ","rank":1,"grade":0,"greed":20,"courage":30,"job":"hunter","money":1000,"gu":["GU_STN_1_01","GU_FOR_1_02","GU_BLD_1_01"]},{"name":"هان شوي","rank":1,"grade":0,"greed":0,"courage":11,"job":"guard","money":600,"gu":["GU_MTL_1_01","GU_BLD_1_01","GU_BLD_1_02"]},{"name":"بو رونغ","rank":1,"grade":1,"greed":37,"courage":64,"job":"hunter","money":1340,"gu":["GU_WTR_1_01","GU_WND_1_01","GU_BON_1_01"]},{"name":"تشاو يان","rank":1,"grade":2,"greed":74,"courage":17,"job":"trader","money":2080,"gu":["GU_BON_1_01","GU_STN_1_01","GU_WND_1_01"]},{"name":"دو مينغ","rank":1,"grade":0,"greed":11,"courage":70,"job":"labourer","money":820,"gu":["GU_FLM_1_01","GU_MTL_1_01","GU_VEN_1_01"]},{"name":"وي لان","rank":1,"grade":1,"greed":48,"courage":23,"job":"hunter","money":1560,"gu":["GU_WOD_1_01","GU_WTR_1_01","GU_FLM_1_01"]},{"name":"سو تشي","rank":1,"grade":2,"greed":85,"courage":76,"job":"guard","money":2300,"gu":["GU_FOR_1_01","GU_BON_1_01","GU_FOR_1_02"]},{"name":"قاو فنغ","rank":1,"grade":0,"greed":22,"courage":29,"job":"hunter","money":1040,"gu":["GU_BLD_1_02","GU_FLM_1_01","GU_FOR_1_01"]},{"name":"خه يوي","rank":1,"grade":1,"greed":59,"courage":82,"job":"trader","money":1780,"gu":["GU_VEN_1_01","GU_WOD_1_01","GU_WTR_1_01"]},{"name":"يي تشينغ","rank":1,"grade":2,"greed":96,"courage":35,"job":"labourer","money":2520,"gu":["GU_SHD_1_01","GU_FOR_1_01","GU_BLD_1_01"]},{"name":"جيانغ نو","rank":1,"grade":0,"greed":33,"courage":88,"job":"hunter","money":1260,"gu":["GU_FOR_1_02","GU_BLD_1_02","GU_BLD_1_02"]},{"name":"كونغ رو","rank":1,"grade":1,"greed":70,"courage":41,"job":"guard","money":2000,"gu":["GU_BLD_1_01","GU_VEN_1_01","GU_BON_1_01"]},{"name":"لين شياو","rank":1,"grade":2,"greed":7,"courage":94,"job":"hunter","money":740,"gu":["GU_WND_1_01","GU_SHD_1_01","GU_WND_1_01"]},{"name":"مي هوا","rank":1,"grade":0,"greed":44,"courage":47,"job":"trader","money":1480,"gu":["GU_STN_1_01","GU_FOR_1_02","GU_VEN_1_01"]},{"name":"ني تاو","rank":1,"grade":1,"greed":81,"courage":0,"job":"labourer","money":2220,"gu":["GU_MTL_1_01","GU_BLD_1_01","GU_FLM_1_01"]},{"name":"أو يانغ","rank":1,"grade":2,"greed":18,"courage":53,"job":"hunter","money":960,"gu":["GU_WTR_1_01","GU_WND_1_01","GU_FOR_1_02"]},{"name":"بان شيو","rank":1,"grade":0,"greed":55,"courage":6,"job":"guard","money":1700,"gu":["GU_BON_1_01","GU_STN_1_01","GU_FOR_1_01"]}],"clans":[{"id":"QY","name":"تشينغ يوان","home":true,"leader":{"name":"تشينغ يوان بو","rank":4},"elders":[{"name":"الشيخ سونغ","rank":3,"post":"شيخ الأكاديمية"},{"name":"الشيخة وان","rank":3,"post":"شيخة الدواء"},{"name":"الشيخ تيه","rank":3,"post":"شيخ الحراس"},{"name":"الشيخ مو","rank":3,"post":"شيخ الخزانة"}],"stones":900,"food":1200,"guards":40,"income":{"stones":60,"food":220},"relations":{"XS":10,"BQ":-35},"territory":["القرية","حقول السفح","غابة الخيزران الرمحي"],"shops":["متجر العشيرة","قاعة الدواء","النزل"],"heirloom":"ميراث المؤسس تحت ينبوع الروح","youth":["يوان شياو","لي يون","تشو مينغ","سون هاو","ما ليان","هو شينغ","تانغ وي","قوه رونغ","شو لان","فان تشي","لو جيا","دينغ فنغ","تشن شوي","وو يان","شيا بينغ","ليو تاو"]},{"id":"XS","name":"الصخر الأسود","leader":{"name":"هي يان","rank":4},"elders":[{"name":"هي دا","rank":3,"post":"شيخ الحرب"}],"stones":800,"food":900,"guards":46,"income":{"stones":55,"food":180},"relations":{"QY":10,"BQ":0},"territory":["مقدمة الجبل"],"shops":["سوق الحديد"],"heirloom":"غو قوة قديم"},{"id":"BQ","name":"الينبوع الأبيض","leader":{"name":"باي شوانغ","rank":4},"elders":[{"name":"باي لو","rank":3,"post":"شيخة المياه"}],"stones":1100,"food":1000,"guards":38,"income":{"stones":70,"food":200},"relations":{"QY":-35,"XS":0},"territory":["ظهر الجبل عند الشلال"],"shops":["متجر الماء"],"heirloom":"لفافة صقل مائية"}],"beasts":[{"id":"BOAR","name":"خنزير بري","rank":1,"hp":70,"attacks":[{"name":"نطحة","kind":"ATTACK","power":13,"windup":2,"recovery":2,"range":0}],"drop":{"MARSH_BLOOD":2,"BONE_MEAL":1},"merit":6,"color":"#6b4a34","sprite":"boar"},{"id":"SNAKE","name":"أفعى الخيزران","rank":1,"hp":45,"attacks":[{"name":"لدغة سامة","kind":"DOT","power":4,"windup":1,"recovery":3,"range":0,"duration":3},{"name":"عضة","kind":"ATTACK","power":7,"windup":1,"recovery":1,"range":0}],"drop":{"MARSH_BLOOD":2},"merit":5,"color":"#4f8f3f","sprite":"snake"},{"id":"WOLF","name":"ذئب رمادي","rank":1,"hp":60,"attacks":[{"name":"عضة","kind":"ATTACK","power":11,"windup":1,"recovery":2,"range":0}],"drop":{"WOLF_PELT":1,"MARSH_BLOOD":1},"merit":6,"color":"#8a8f98","sprite":"wolf","pack":2},{"id":"TOAD","name":"ضفدع ابتلاع الماء","rank":1,"hp":110,"attacks":[{"name":"نفثة ماء","kind":"ATTACK","power":10,"windup":2,"recovery":3,"range":2}],"drop":{"SPRING_DEW":4},"merit":9,"color":"#3f7f8f","sprite":"toad"},{"id":"WOLF_100","name":"ملك المئة ذئب","rank":1,"hp":190,"attacks":[{"name":"انقضاض الملك","kind":"ATTACK","power":19,"windup":2,"recovery":2,"range":0},{"name":"عواء ثاقب","kind":"PIERCE","power":10,"windup":2,"recovery":3,"range":2}],"drop":{"WOLF_PELT":3,"BEAST_TUSK":1},"merit":30,"color":"#c8ccd8","sprite":"wolf","king":1},{"id":"WOLF_1000","name":"ملك الألف ذئب البرقي","rank":2,"hp":520,"attacks":[{"name":"ناب البرق","kind":"ATTACK","power":60,"windup":2,"recovery":2,"range":0},{"name":"صاعقة","kind":"PIERCE","power":45,"windup":2,"recovery":3,"range":2}],"drop":{"WOLF_PELT":6,"BEAST_TUSK":4,"STONE1":8},"merit":150,"color":"#8ab4ff","sprite":"wolf","king":2}],"zones":[{"id":"fields","name":"حقول السفح","danger":1,"beasts":[["BOAR",2],["SNAKE",1]],"forage":["GRAIN","WILD_GREENS"]},{"id":"bamboo","name":"غابة الخيزران الرمحي","danger":1,"beasts":[["SNAKE",3],["BOAR",2]],"forage":["WILD_GREENS","HERB","BONE_MEAL"]},{"id":"falls","name":"وادي الشلال","danger":2,"beasts":[["TOAD",3],["SNAKE",2]],"forage":["SPRING_DEW","HERB"]},{"id":"wolves","name":"وادي الذئاب","danger":3,"beasts":[["WOLF",5],["WOLF_100",1]],"forage":["BONE_MEAL","MARSH_BLOOD","IRON_SAND"]},{"id":"deep","name":"الغابة العميقة","danger":4,"beasts":[["WOLF",3],["WOLF_100",2],["WOLF_1000",1]],"forage":["IRON_SAND","EMBER_COAL","HERB","MARSH_BLOOD"]}],"inheritances":{"owners":["راهب الخمر الزاهد","سيدة القمر المنفية","صقّال الأفرن الثلاثة","صياد الذئاب الأعرج","الناسك ذو العين الواحدة","تاجر العظام"],"puzzles":[{"q":"ثلاثة أبواب حجرية: على أحدها رسم قمر، وعلى الثاني رسم شمس، وعلى الثالث رسم ذئب. أيها تفتح؟","options":["باب القمر","باب الشمس","باب الذئب"],"hint":"قال العجوز: صاحب المكان كان لا يسافر إلا ليلاً.","answer":0},{"q":"على المذبح ثلاثة أوعية: ماء، دم، رماد. ماذا تقدم؟","options":["الماء","الدم","الرماد"],"hint":"نقش مطموس: ما بدأ الغو إلا من العطش.","answer":0},{"q":"جسر من ثلاث ألواح خيزران. أيها تطأ؟","options":["الأيسر","الأوسط","الأيمن"],"hint":"يقال إنه كان يمسك عصاه باليمنى ويمشي على يساره.","answer":0}],"rewardGu":["GU_BLD_1_01","GU_BON_1_01","GU_MTL_1_01","GU_LTN_1_01","GU_SOL_1_01","GU_FRT_1_01","GU_WOD_1_01"],"zones":["bamboo","falls","wolves","deep"]},"village":{"w":96,"h":80,"wall":{"x1":22,"y1":16,"x2":74,"y2":60},"gates":[{"id":"gate_s","x":48,"y":60,"label":"البوابة الجنوبية"},{"id":"gate_n","x":48,"y":16,"label":"البوابة الشمالية"}],"buildings":[{"id":"pavilion","x":43,"y":20,"w":11,"h":7,"style":"tower","label":"جناح رئيس العشيرة"},{"id":"shrine","x":31,"y":20,"w":9,"h":6,"style":"hall","label":"معبد الأسلاف"},{"id":"spring","x":60,"y":19,"w":8,"h":7,"style":"cave","label":"كهف ينبوع الروح"},{"id":"academy","x":26,"y":29,"w":11,"h":6,"style":"hall","label":"الأكاديمية"},{"id":"training","x":26,"y":39,"w":11,"h":7,"style":"yard","label":"ساحة التدريب"},{"id":"affairs","x":59,"y":29,"w":11,"h":6,"style":"hall","label":"قاعة الشؤون"},{"id":"refine","x":62,"y":40,"w":9,"h":6,"style":"forge","label":"قاعة الصقل"},{"id":"merit","x":51,"y":40,"w":8,"h":5,"style":"shop","label":"خزانة الاستحقاق"},{"id":"market","x":39,"y":40,"w":7,"h":5,"style":"market","label":"سوق العشيرة"},{"id":"medicine","x":26,"y":50,"w":9,"h":5,"style":"shop","label":"قاعة الدواء"},{"id":"tavern","x":37,"y":50,"w":9,"h":5,"style":"inn","label":"النزل"},{"id":"home","x":52,"y":50,"w":7,"h":5,"style":"stilt","label":"بيتك الخيزراني"},{"id":"house1","x":61,"y":50,"w":5,"h":5,"style":"stilt","label":""},{"id":"house2","x":67,"y":50,"w":5,"h":5,"style":"stilt","label":""},{"id":"farm","x":33,"y":66,"w":9,"h":5,"style":"farm","label":"حقول العشيرة"}],"areas":[{"zone":"fields","x1":22,"y1":62,"x2":74,"y2":79},{"zone":"bamboo","x1":0,"y1":24,"x2":20,"y2":79},{"zone":"falls","x1":0,"y1":0,"x2":40,"y2":14},{"zone":"wolves","x1":41,"y1":0,"x2":95,"y2":14},{"zone":"deep","x1":76,"y1":15,"x2":95,"y2":79}]}}</script>
+<script>
+(() => {
+  // data/registry.js
+  var D = { gu: {}, materials: [], materialById: {}, paths: {}, recipes: {}, npcs: [], clans: [], beasts: {}, zones: {}, inheritances: {}, village: {} };
+  var DATA_FILES = ["gu", "materials", "paths", "recipes", "npcs", "clans", "beasts", "zones", "inheritances", "village"];
+  var byId = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
+  function initData(raw) {
+    Object.assign(D, {
+      gu: byId(raw.gu),
+      materials: raw.materials,
+      materialById: byId(raw.materials),
+      paths: byId(raw.paths),
+      recipes: byId(raw.recipes),
+      npcs: raw.npcs,
+      clans: raw.clans,
+      beasts: byId(raw.beasts),
+      zones: byId(raw.zones),
+      inheritances: raw.inheritances,
+      village: raw.village
+    });
+  }
+  function validateData() {
+    const errors = [];
+    const need = (ok, msg) => {
+      if (!ok) errors.push(msg);
+    };
+    for (const s of Object.values(D.gu)) {
+      need(D.paths[s.path], `${s.id}: unknown path ${s.path}`);
+      need(D.materialById[s.food], `${s.id}: unknown food ${s.food}`);
+      for (const t of s.evolvesTo) need(D.gu[t], `${s.id}: unknown evolution ${t}`);
+      need(!s.recipe || D.recipes[s.recipe], `${s.id}: unknown recipe ${s.recipe}`);
+    }
+    for (const r of Object.values(D.recipes)) {
+      need(D.gu[r.output] && r.baseGu.every((g) => D.gu[g]), `${r.id}: unknown Gu`);
+      for (const m of [...Object.keys(r.materials), r.fire]) need(D.materialById[m], `${r.id}: unknown material ${m}`);
+    }
+    for (const n of D.npcs) for (const id of n.gu) need(D.gu[id], `${n.name}: unknown Gu ${id}`);
+    for (const b of Object.values(D.beasts)) for (const m of Object.keys(b.drop)) need(D.materialById[m], `${b.id}: unknown drop ${m}`);
+    for (const z of Object.values(D.zones)) {
+      for (const [b] of z.beasts) need(D.beasts[b], `${z.id}: unknown beast ${b}`);
+      for (const m of z.forage) need(D.materialById[m], `${z.id}: unknown forage ${m}`);
+    }
+    for (const id of D.inheritances.rewardGu) need(D.gu[id], `inheritance: unknown Gu ${id}`);
+    for (const id of D.inheritances.zones) need(D.zones[id], `inheritance: unknown zone ${id}`);
+    return errors;
+  }
+
+  // engine/rng.js
+  function random(S2) {
+    S2.rng = S2.rng + 1831565813 >>> 0;
+    let t = S2.rng;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+  var randInt = (S2, n) => Math.floor(random(S2) * n);
+  var pick = (S2, list) => list[randInt(S2, list.length)];
+  var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function weighted(S2, entries) {
+    const total = entries.reduce((a, e) => a + e[1], 0);
+    if (total <= 0) return null;
+    let r = random(S2) * total;
+    for (const [v, w] of entries) if ((r -= w) < 0) return v;
+    return entries[entries.length - 1][0];
+  }
+
+  // engine/time.js
+  var WATCHES_PER_DAY = 4;
+  var WATCHES_PER_MOON = 120;
+  var WATCHES_PER_YEAR = 1440;
+  var START_WATCH = 808 * WATCHES_PER_YEAR + 7 * WATCHES_PER_MOON;
+  var PARTS = ["الفجر", "النهار", "الغسق", "الليل"];
+  var calendar = (w) => ({
+    year: Math.floor(w / WATCHES_PER_YEAR),
+    moon: Math.floor(w % WATCHES_PER_YEAR / WATCHES_PER_MOON) + 1,
+    day: Math.floor(w % WATCHES_PER_MOON / WATCHES_PER_DAY) + 1,
+    part: PARTS[w % WATCHES_PER_DAY]
+  });
+  var dateText = (w) => {
+    const d = calendar(w);
+    return `السنة ${d.year}، الشهر ${d.moon}، اليوم ${d.day}، ${d.part}`;
+  };
+
+  // engine/economy.js
+  var buyPrice = (S2, id) => Math.ceil(S2.price[id] * 1.1);
+  var sellPrice = (S2, id) => Math.floor(S2.price[id] * 0.9);
+  function quote(S2, id, qty, side) {
+    const m = D.materialById[id], step = m.elasticity / m.target;
+    let price = S2.price[id], total = 0;
+    for (let i = 0; i < qty; i++) {
+      if (side === "buy") {
+        total += Math.ceil(price * 1.1);
+        price = Math.min(Math.max(m.base * 3, price), price * (1 + step));
+      } else {
+        total += Math.floor(price * 0.9);
+        price = Math.max(Math.min(m.base * 0.4, price), price * (1 - step));
+      }
+    }
+    return { total, price };
+  }
+  function initMarket(S2) {
+    for (const m of D.materials) if (S2.price[m.id] === void 0) {
+      S2.price[m.id] = m.base;
+      S2.stock[m.id] = m.target;
+    }
+  }
+  function moonTick(S2) {
+    for (const m of D.materials) {
+      const response = clamp(S2.price[m.id] / m.base, 0.5, 2);
+      const supply = m.prod * response * (900 + randInt(S2, 201)) / 1e3, demand = m.cons * (900 + randInt(S2, 201)) / 1e3;
+      S2.stock[m.id] = Math.max(0, Math.floor(S2.stock[m.id] + supply - demand));
+      const goal = clamp(m.base * (1 + m.elasticity * (m.target - S2.stock[m.id]) / m.target), m.base * 0.4, m.base * 3);
+      S2.price[m.id] = Math.max(1, Math.round(S2.price[m.id] + 0.3 * (goal - S2.price[m.id])));
+    }
+    for (const id in S2.demand) S2.demand[id] = Math.round(1e3 + (S2.demand[id] - 1e3) * 0.6);
+  }
+  function shock(S2, materials, paths) {
+    for (const [id, lost] of Object.entries(materials)) {
+      const m = D.materialById[id];
+      S2.stock[id] = Math.floor(S2.stock[id] * (1 - lost));
+      S2.price[id] = Math.round(clamp(S2.price[id] * (1 + lost), m.base * 0.4, m.base * 3));
+    }
+    for (const [id, up] of Object.entries(paths)) S2.demand[id] = (S2.demand[id] || 1e3) + up;
+  }
+  var guSupply = (S2, sp) => (S2.wild[sp] || 0) + S2.listings.filter((l) => l.gu.sp === sp).length;
+  function guValue(S2, sp) {
+    const s = D.gu[sp], base = S2.wildBase[sp] || 1;
+    const factor = clamp(1 + 0.8 * (base - guSupply(S2, sp)) / base, 0.6, 2.5);
+    return Math.round(s.marketValue * factor * D.paths[s.path].market / 1e3 * (S2.demand[s.path] || 1e3) / 1e3);
+  }
+
+  // engine/words.js
+  var UNITS = {
+    day: { one: "يوم واحد", two: "يومان", twoObj: "يومين", few: "أيام", many: "يوماً", other: "يوم" },
+    watch: { one: "نوبة واحدة", two: "نوبتان", twoObj: "نوبتين", few: "نوبات", many: "نوبة", other: "نوبة" },
+    beat: { one: "نبضة واحدة", two: "نبضتان", twoObj: "نبضتين", few: "نبضات", many: "نبضة", other: "نبضة" },
+    mark: { one: "علامة واحدة", two: "علامتان", twoObj: "علامتين", few: "علامات", many: "علامة", other: "علامة" },
+    stone: { one: "حجر بدائي واحد", two: "حجران بدائيان", twoObj: "حجرين بدائيين", few: "أحجار بدائية", many: "حجراً بدائياً", other: "حجر بدائي" }
+  };
+  function count(n, unit, object = false) {
+    const w = UNITS[unit];
+    if (n === 1) return w.one;
+    if (n === 2) return object ? w.twoObj : w.two;
+    const r = n % 100;
+    return `${n} ${n > 2 && r >= 3 && r <= 10 ? w.few : r >= 11 ? w.many : w.other}`;
+  }
+
+  // entities/gu.js
+  var species = (gu) => D.gu[gu.sp];
+  var guName = (gu) => species(gu).name + (gu.mut ? " (متحوّر)" : gu.quality < 1e3 ? " (ناقص)" : "");
+  function createGu(S2, sp, extra = {}) {
+    const uid = ++S2.nextGuId;
+    return { uid, sp, hunger: 200, age: 0, health: 1e3, bond: 0, alive: true, quality: 1e3, mut: false, ...extra };
+  }
+  var isWeak = (gu) => gu.hunger >= 800;
+  var lifeLeft = (gu) => Math.max(0, species(gu).lifespanDays - gu.age);
+  function potency(gu, ownerHpShare = 1) {
+    const s = species(gu);
+    let p2 = isWeak(gu) ? 500 : 1e3;
+    if (s.temperament === "fierce") p2 += 100;
+    if (s.temperament === "timid" && ownerHpShare < 0.3) p2 -= 250;
+    p2 += Math.min(100, gu.bond) + (gu.mut ? 200 : 0);
+    return Math.round(p2 * (gu.quality ?? 1e3) / 1e3);
+  }
+  var obeys = (gu) => !(species(gu).temperament === "stubborn" && gu.hunger > 500 && gu.bond < 50);
+
+  // systems/hunting.js
+  var CAPTURE = { docile: 70, timid: 60, voracious: 55, stubborn: 45, fierce: 40 };
+  function initWild(S2) {
+    for (const s of Object.values(D.gu)) if (S2.wild[s.id] === void 0) {
+      S2.wildBase[s.id] = s.wildSpawnRate;
+      S2.wild[s.id] = s.wildSpawnRate;
+    }
+  }
+  function moonTick2(S2) {
+    for (const id in S2.wild) {
+      const gap = S2.wildBase[id] - S2.wild[id];
+      if (gap > 0 && randInt(S2, 100) < 25 * gap) S2.wild[id]++;
+    }
+  }
+  function encounter(S2, maxRank) {
+    return weighted(S2, Object.values(D.gu).filter((s) => s.rank <= maxRank && S2.wild[s.id] > 0).map((s) => [s.id, S2.wild[s.id]]));
+  }
+  var captureChance = (sp, luck, rank) => Math.min(90, CAPTURE[D.gu[sp].temperament] + (luck ? 10 : 0) - (D.gu[sp].rank - rank) * 30);
+  function hunt(S2, hunter, zone, gearLuck = false) {
+    const forage2 = pick(S2, zone.forage), amount = 1 + randInt(S2, forage2 === "HERB" ? 1 : 3);
+    const result = { forage: forage2, amount, sp: null, caught: null, injury: 0 };
+    if (random(S2) < 0.3 + zone.danger * 0.05) {
+      const sp = encounter(S2, hunter.rank);
+      if (sp) {
+        result.sp = sp;
+        if (random(S2) * 100 < captureChance(sp, gearLuck, hunter.rank)) {
+          S2.wild[sp]--;
+          result.caught = createGu(S2, sp, { hunger: 300, age: randInt(S2, Math.floor(D.gu[sp].lifespanDays / 2)) });
+        } else if (D.gu[sp].temperament === "fierce") result.injury = 5 + randInt(S2, 20);
+      }
+    }
+    return result;
+  }
+
+  // entities/player.js
+  var GRADE_MULT = [800, 1e3, 1250, 1600, 2200];
+  var GRADE_NAMES = ["D", "C", "B", "A", "S"];
+  var STAGES = ["الأولية", "الوسطى", "العليا", "الذروة"];
+  var ESSENCE = ["", "النحاس الأخضر", "الحديد الأحمر", "الفضة البيضاء", "الذهب الأصفر", "البلور البنفسجي"];
+  var POOL = { 1: [100, 150, 220, 320], 2: [600, 900, 1300, 1900], 3: [3500, 5200, 7600, 11e3], 4: [2e4, 3e4, 44e3, 64e3], 5: [11e4, 165e3, 24e4, 35e4] };
+  var SLOTS = [0, 3, 5, 7, 9, 12];
+  var poolMax = (c) => c.rank < 1 ? 0 : Math.round(POOL[c.rank][c.stage - 1] * GRADE_MULT[c.grade] / 1e3);
+  var accReq = (c) => poolMax(c) * 6;
+  var hpMax = (c) => c.maxHp ?? (c.rank < 1 ? 50 : 100 * Math.pow(4, c.rank - 1));
+  var slots = (c) => SLOTS[c.rank];
+  var pouchLimit = (c) => SLOTS[c.rank] + 5;
+  function createPlayer() {
+    const p2 = { rank: 1, stage: 1, grade: 2, essence: 0, acc: 0, residue: 0, purity: 60, hp: 0, retreatUntil: 0, lockedUntil: 0, equipped: [], dao: {}, autoFeed: true, vital: null };
+    p2.essence = poolMax(p2);
+    p2.hp = hpMax(p2);
+    return p2;
+  }
+  function stageUp(p2, onStage) {
+    while (p2.stage < 4 && p2.acc >= accReq(p2)) {
+      p2.acc -= accReq(p2);
+      p2.stage++;
+      if (p2.purity < 100) p2.purity++;
+      if (onStage) onStage(p2.stage);
+    }
+    if (p2.stage === 4) p2.acc = Math.min(p2.acc, accReq(p2));
+  }
+
+  // entities/npc.js
+  function createNpc(S2, def) {
+    const n = {
+      name: def.name,
+      rank: def.rank,
+      stage: 1,
+      grade: def.grade,
+      greed: def.greed,
+      courage: def.courage,
+      job: def.job,
+      money: def.money,
+      alive: true,
+      met: false,
+      hp: 0,
+      essence: 0,
+      gu: [...new Set(def.gu)].map((sp) => createGu(S2, sp, { hunger: 0 }))
+    };
+    n.hp = hpMax(n);
+    n.essence = poolMax(n);
+    return n;
+  }
+
+  // entities/clan.js
+  function createClans() {
+    return Object.fromEntries(D.clans.map((c) => [c.id, { stones: c.stones, food: c.food, guards: c.guards, cap: c.guards + 10, morale: 70, wall: 100, relations: { ...c.relations } }]));
+  }
+  var clanDef = (id) => D.clans.find((c) => c.id === id);
+  var homeId = () => D.clans.find((c) => c.home).id;
+  var TITLES = [
+    { name: "تلميذ الأكاديمية", renown: 0, rank: 1, stipend: 150 },
+    { name: "سيد غو", renown: 40, rank: 1, stipend: 300 },
+    { name: "قائد فرقة", renown: 150, rank: 2, stipend: 700 },
+    { name: "شيخ العشيرة", renown: 400, rank: 3, stipend: 1500 }
+  ];
+  var titleOf = (S2) => [...TITLES].reverse().find((t) => S2.me.renown >= t.renown && S2.p.rank >= t.rank) || TITLES[0];
+  var createMember = () => ({ merit: 0, renown: 0, outlawUntil: 0, crescent: false, sparDay: -1 });
+  function addMerit(S2, n) {
+    S2.me.merit = Math.max(0, S2.me.merit + n);
+    if (n > 0) S2.me.renown += n;
+  }
+
+  // systems/feeding.js
+  var FEED_NUTRITION = 400;
+  function feed(gu, inventory) {
+    const food = species(gu).food;
+    if (inventory[food] > 0) {
+      inventory[food]--;
+      gu.hunger = 0;
+      gu.bond = Math.min(100, gu.bond + 2);
+      return food;
+    }
+    if (inventory.FEED > 0) {
+      inventory.FEED--;
+      gu.hunger = Math.max(0, gu.hunger - FEED_NUTRITION);
+      return "FEED";
+    }
+    return null;
+  }
+  function dayTick(list, inventory, autoFeed) {
+    const deaths = [];
+    const thrift = list.some((g) => g.alive && species(g).combat.kind === "FEEDER") ? 800 : 1e3;
+    for (const gu of list) {
+      if (!gu.alive) continue;
+      const s = species(gu);
+      let rate = Math.round(s.hungerPerDay * (s.temperament === "voracious" ? 1.3 : 1) * (gu.mut ? 1.2 : 1));
+      if (s.combat.kind !== "FEEDER") rate = Math.round(rate * thrift / 1e3);
+      gu.age++;
+      gu.hunger = Math.min(1e3, gu.hunger + rate);
+      if (autoFeed && gu.hunger >= 500) feed(gu, inventory);
+      if (gu.hunger >= 1e3) gu.health -= 200;
+      else if (gu.health < 1e3) gu.health = Math.min(1e3, gu.health + 50);
+      if (gu.health <= 0 || gu.age >= s.lifespanDays) {
+        gu.alive = false;
+        deaths.push({ gu, cause: gu.health <= 0 ? "مات جوعاً" : "مات شيخوخةً" });
+      }
+    }
+    return deaths;
+  }
+  function forecast(list, inventory, autoFeed, days) {
+    const gu = list.map((g) => ({ ...g })), inv = { ...inventory }, starved = [];
+    for (let day = 1; day <= days; day++)
+      for (const d of dayTick(gu, inv, autoFeed)) if (d.gu.health <= 0) starved.push({ uid: d.gu.uid, sp: d.gu.sp, day });
+    return starved;
+  }
+  function foodNeeded(list) {
+    const need = {};
+    for (const gu of list) if (gu.alive) {
+      const s = species(gu);
+      need[s.food] = (need[s.food] || 0) + 30 / s.feedingInterval;
+    }
+    return Object.entries(need).map(([id, n]) => ({ material: D.materialById[id], perMoon: Math.ceil(n) }));
+  }
+
+  // systems/events.js
+  function log(S2, text) {
+    S2.log.unshift({ w: S2.watch, text });
+    if (S2.log.length > 120) S2.log.length = 120;
+  }
+  function explain(S2, title, result, lines) {
+    S2.why.unshift({ title, result, lines });
+    if (S2.why.length > 8) S2.why.length = 8;
+  }
+
+  // systems/ai.js
+  var WAGE = { labourer: 60, guard: 70, trader: 80, hunter: 45 };
+  var JOBS = { labourer: "عامل", guard: "حارس", trader: "تاجر", hunter: "صياد" };
+  var MAX_NPC_GU = 4;
+  var LIVING_COST = 45;
+  function npcDay(S2, n) {
+    if (!n.alive) return;
+    n.money = Math.max(0, n.money + WAGE[n.job] - LIVING_COST);
+    if (n.job === "hunter" && random(S2) < 0.25) goHunting(S2, n);
+    buyFood(S2, n);
+    const pantry = n.pantry || (n.pantry = {});
+    for (const d of dayTick(n.gu, pantry, true)) if (random(S2) < 0.5) log(S2, `يقال إن ${species(d.gu).name} عند ${n.name} ${d.cause}.`);
+    n.gu = n.gu.filter((g) => g.alive);
+    if (n.gu.length < 3 && random(S2) < 0.1) buyFromMarket(S2, n);
+    if (n.gu.length > 3 && random(S2) < 0.2) sellSpare(S2, n);
+  }
+  function buyFood(S2, n) {
+    const pantry = n.pantry || (n.pantry = {});
+    for (const gu of n.gu) {
+      const food = species(gu).food, price = D.materialById[food] && S2.price[food];
+      if (gu.hunger >= 400 && !(pantry[food] > 0) && S2.stock[food] >= 2 && n.money >= price * 2) {
+        n.money -= price * 2;
+        S2.stock[food] -= 2;
+        pantry[food] = 2;
+      }
+    }
+  }
+  function goHunting(S2, n) {
+    const r = hunt(S2, n, pick(S2, Object.values(D.zones).filter((z) => z.danger <= 2)));
+    const pantry = n.pantry || (n.pantry = {});
+    pantry[r.forage] = (pantry[r.forage] || 0) + r.amount;
+    n.hp = Math.max(1, n.hp - r.injury);
+    if (!r.caught) return;
+    if (n.gu.length < MAX_NPC_GU) {
+      n.gu.push(r.caught);
+      log(S2, `عاد ${n.name} من الجبل ومعه ${species(r.caught).name}.`);
+    } else S2.listings.push({ gu: r.caught, seller: n.name });
+  }
+  function buyFromMarket(S2, n) {
+    const affordable = S2.listings.filter((l2) => l2.seller !== n.name && species(l2.gu).rank <= n.rank && guValue(S2, l2.gu.sp) <= n.money);
+    if (!affordable.length) return;
+    const l = pick(S2, affordable), price = guValue(S2, l.gu.sp);
+    n.money -= price;
+    S2.listings.splice(S2.listings.indexOf(l), 1);
+    n.gu.push(l.gu);
+    log(S2, `اشترى ${n.name} ${species(l.gu).name} من السوق بـ${price}.`);
+  }
+  function sellSpare(S2, n) {
+    const gu = n.gu.pop();
+    S2.listings.push({ gu, seller: n.name });
+    n.money += clamp(Math.round(guValue(S2, gu.sp) * 0.5), 0, 1e5);
+  }
+
+  // systems/recipes.js
+  var usingGu = (speciesId) => Object.values(D.recipes).filter((r) => r.baseGu.includes(speciesId));
+  var unknownRecipes = (S2) => Object.values(D.recipes).filter((r) => !S2.known.recipes.includes(r.id));
+
+  // systems/clanlife.js
+  var fail = (msg) => ({ ok: false, msg });
+  var done = (msg) => ({ ok: true, msg });
+  function moonTick3(S2) {
+    const home = homeId();
+    for (const id in S2.clans) {
+      const c = S2.clans[id], def = clanDef(id);
+      const mouths = c.guards * 3 + (id === home ? S2.npcs.filter((n) => n.alive).length * 2 : 40);
+      c.food += def.income.food - mouths;
+      c.stones += def.income.stones - c.guards;
+      if (c.food < 250 && S2.stock.GRAIN > 20 && c.stones > 40) {
+        const n = Math.min(S2.stock.GRAIN, 40);
+        S2.stock.GRAIN -= n;
+        c.food += n * 6;
+        c.stones -= 8;
+        if (id === home) log(S2, "اشترت العشيرة الحبوب من السوق على عجل؛ المخازن تفرغ.");
+      }
+      if (c.food < 0) {
+        c.food = 0;
+        c.morale -= 10;
+        c.guards = Math.max(5, c.guards - 3);
+        if (id === home) log(S2, "جوعٌ في العشيرة: بعض الحراس تركوا مواقعهم.");
+      } else if (c.food > 400 && c.guards < c.cap && c.stones > 100) c.guards += 1 + randInt(S2, 2);
+      c.food = Math.round(c.food * 0.96);
+      if (c.stones > 1200) c.stones -= (c.stones - 1200) * 0.15;
+      c.stones = Math.max(0, c.stones);
+      for (const k in c.relations) c.relations[k] = Math.round(c.relations[k] * 0.94);
+      c.morale = clamp(c.morale + Math.sign(70 - c.morale) * 3, 0, 100);
+      if (id === home && c.wall < 100 && c.stones > 30) {
+        c.wall = Math.min(100, c.wall + 8);
+        c.stones -= 10;
+      }
+    }
+    feud(S2);
+    stipend(S2);
+    refreshMissions(S2);
+  }
+  function feud(S2) {
+    if (random(S2) > 0.45) return;
+    const ids = Object.keys(S2.clans), a = pick(S2, ids), b = pick(S2, ids.filter((x) => x !== a));
+    const A = S2.clans[a], B = S2.clans[b], rel = A.relations[b] ?? 0;
+    const set = (v) => {
+      A.relations[b] = B.relations[a] = clamp(v, -100, 100);
+    };
+    const names = `${clanDef(a).name} و${clanDef(b).name}`;
+    if (random(S2) * 100 < clamp(45 - rel, 20, 70)) {
+      set(rel - 8);
+      const lost = 1 + randInt(S2, 2);
+      A.guards = Math.max(5, A.guards - lost);
+      B.guards = Math.max(5, B.guards - lost);
+      log(S2, `مناوشة حدودية بين ${names}: قتلى من الطرفين.`);
+    } else {
+      set(rel + 6);
+      log(S2, `اتفاق تجاري بين ${names} يحسّن العلاقات.`);
+    }
+  }
+  function stipend(S2) {
+    if (S2.watch < S2.me.outlawUntil) return;
+    const t = titleOf(S2), c = S2.clans[homeId()];
+    if (c.stones * 1e3 < t.stipend) return log(S2, "خزانة العشيرة خاوية: لا راتب هذا الشهر.");
+    c.stones -= t.stipend / 1e3;
+    S2.cash += t.stipend;
+    log(S2, `استلمت راتب ${t.name}: ${t.stipend} نقداً.`);
+  }
+  function refreshMissions(S2) {
+    const deliver = () => {
+      const id = pick(S2, ["HERB", "GRAIN", "IRON_SAND", "SPRING_DEW", "BONE_MEAL", "WILD_GREENS", "MARSH_BLOOD"]), n = 3 + randInt(S2, 5), value = S2.price[id] * n;
+      return { kind: "deliver", target: id, n, have: 0, merit: 6 + Math.round(value / 60), cash: Math.round(value * 1.1), done: false };
+    };
+    const slay = () => {
+      const [target, n, merit] = pick(S2, [["BOAR", 2, 18], ["SNAKE", 3, 16], ["WOLF", 2, 22], ["TOAD", 1, 20], ["WOLF_100", 1, 35]]);
+      return { kind: "hunt", target, n, have: 0, merit, cash: merit * 15, done: false };
+    };
+    const patrol = { kind: "patrol", target: "wall", n: 1, have: 0, merit: 7, cash: 50, done: false };
+    S2.missions = [deliver(), deliver(), slay(), slay(), patrol];
+  }
+  function missionKill(S2, beastId) {
+    for (const m of S2.missions) if (m.kind === "hunt" && m.target === beastId && !m.done) m.have = Math.min(m.n, m.have + 1);
+  }
+  function canTurnIn(S2, m) {
+    if (m.done) return false;
+    if (m.kind === "deliver") return (S2.inv[m.target] || 0) >= m.n;
+    return m.kind === "patrol" || m.have >= m.n;
+  }
+  function turnIn(S2, i) {
+    const m = S2.missions[i];
+    if (!m || !canTurnIn(S2, m)) return fail("لم تكتمل المهمة.");
+    if (S2.watch < S2.me.outlawUntil) return fail("أنت مغضوب عليك؛ لا مهمات لك الآن.");
+    const c = S2.clans[homeId()];
+    if (m.kind === "deliver") {
+      S2.inv[m.target] -= m.n;
+      if (m.target === "GRAIN") c.food += m.n * 6;
+    }
+    m.done = true;
+    addMerit(S2, m.merit);
+    S2.cash += m.cash;
+    c.stones = Math.max(0, c.stones - m.cash / 1e3);
+    return done(`أتممت المهمة: +${m.merit} استحقاق و${m.cash} نقداً.`);
+  }
+  var MERIT_GOODS = [
+    { id: "stone", name: "حجر بدائي (رتبة 1)", merit: 12 },
+    { id: "herb", name: "3 أعشاب تغذية", merit: 10 },
+    { id: "crescent", name: "دودة الهلال الشاحب", merit: 35 },
+    { id: "moon2", name: "وصفة الهلال الفضي", merit: 60 },
+    { id: "secret", name: "وصفة سرية من الأرشيف", merit: 90 }
+  ];
+  function buyMerit(S2, id) {
+    const good = MERIT_GOODS.find((g) => g.id === id);
+    if (!good) return fail("لا يوجد.");
+    if (S2.me.merit < good.merit) return fail(`تحتاج ${good.merit} نقطة استحقاق.`);
+    let msg;
+    if (id === "stone") {
+      S2.inv.STONE1 = (S2.inv.STONE1 || 0) + 1;
+      msg = "استلمت حجراً بدائياً.";
+    } else if (id === "herb") {
+      S2.inv.HERB = (S2.inv.HERB || 0) + 3;
+      msg = "استلمت 3 أعشاب.";
+    } else if (id === "crescent") {
+      if (S2.gu.length >= pouchLimit(S2.p)) return fail("لا تتسع فتحتك وكيسك لغو آخر.");
+      S2.gu.push(createGu(S2, "GU_LGT_1_01"));
+      msg = `استلمت ${D.gu.GU_LGT_1_01.name}.`;
+    } else {
+      const list = id === "moon2" ? ["RCP_LGT_2_01"].filter((r2) => !S2.known.recipes.includes(r2)) : unknownRecipes(S2).map((r2) => r2.id);
+      if (!list.length) return fail("تعرف هذه الوصفات بالفعل.");
+      const r = pick(S2, list);
+      S2.known.recipes.push(r);
+      msg = `تعلمت وصفة ${D.gu[D.recipes[r].output].name}.`;
+    }
+    S2.me.merit -= good.merit;
+    return done(msg);
+  }
+  function claimCrescent(S2) {
+    if (S2.me.crescent) return fail("استلمت منحة الأكاديمية من قبل.");
+    if (S2.gu.length >= pouchLimit(S2.p)) return fail("أفرغ مكاناً في كيسك أولاً.");
+    S2.me.crescent = true;
+    S2.gu.push(createGu(S2, "GU_LGT_1_01", { bond: 10 }));
+    return done(`منحك شيخ الأكاديمية ${D.gu.GU_LGT_1_01.name}. طعامها ${D.materialById[D.gu.GU_LGT_1_01.food].name}.`);
+  }
+  function crime(S2) {
+    addMerit(S2, -80);
+    S2.me.outlawUntil = S2.watch + 6 * WATCHES_PER_MOON;
+    const c = S2.clans[homeId()];
+    c.morale = Math.max(0, c.morale - 12);
+    log(S2, "دم ابن العشيرة على يدك: قاعة العقاب تحرمك الراتب والمهمات ستة أشهر.");
+  }
+
+  // systems/tide.js
+  var TIDE_MOON = 10;
+  var TIDE_DAYS = 10;
+  var createTide = () => ({ state: "calm", strength: 0, great: false, contribution: 0, kills: 0, report: null, next: "WOLF" });
+  function watchesUntil(S2) {
+    const start2 = (TIDE_MOON - 1) * WATCHES_PER_MOON, now = S2.watch % WATCHES_PER_YEAR;
+    return now < start2 ? start2 - now : WATCHES_PER_YEAR - now + start2;
+  }
+  var daysUntil = (S2) => Math.ceil(watchesUntil(S2) / WATCHES_PER_DAY);
+  function dayTick2(S2) {
+    const d = calendar(S2.watch), t = S2.tide;
+    if (t.state === "calm" && d.moon === TIDE_MOON - 1) warn(S2);
+    else if (t.state !== "active" && d.moon === TIDE_MOON && d.day === 1) begin(S2);
+    else if (t.state === "active" && (d.moon !== TIDE_MOON || d.day > TIDE_DAYS)) resolve(S2);
+  }
+  function forecast2(S2) {
+    const year = calendar(S2.watch).year, great = year % 3 === 0;
+    S2.tide.great = great;
+    S2.tide.strength = Math.round((95 + randInt(S2, 50)) * (great ? 1.5 : 1));
+  }
+  function warn(S2) {
+    forecast2(S2);
+    S2.tide.state = "warning";
+    S2.tide.contribution = 0;
+    S2.tide.kills = 0;
+    for (const c of Object.values(S2.clans)) for (const k in c.relations) c.relations[k] = clamp(c.relations[k] + 5, -100, 100);
+    shock(S2, { HERB: 0.15, FEED: 0.1 }, { LGT: 120, STN: 120, WOD: 100 });
+    log(S2, S2.tide.great ? "صفارات الإنذار: الكشافة رأوا ملك ألف وحش. المد العظيم قادم بعد شهر!" : "الكشافة: قطعان الذئاب تتجمع. المد الوحشي بعد شهر.");
+  }
+  function begin(S2) {
+    if (S2.tide.state === "calm") {
+      forecast2(S2);
+      S2.tide.contribution = 0;
+      S2.tide.kills = 0;
+    }
+    S2.tide.state = "active";
+    S2.alarm = true;
+    S2.tide.next = defenderFoe(S2);
+    shock(S2, { HERB: 0.25, FEED: 0.2, GRAIN: 0.15 }, { LGT: 150, STN: 150, WOD: 120, FLM: 100 });
+    log(S2, `المد الوحشي يضرب أسوار ${clanDef(homeId()).name}! ${TIDE_DAYS} أيام للصمود.`);
+  }
+  function defenderFoe(S2) {
+    const r = random(S2);
+    if (S2.tide.great && S2.tide.kills >= 3 && r < 0.3) return "WOLF_1000";
+    if (S2.tide.kills >= 1 && r < 0.3) return "WOLF_100";
+    return "WOLF";
+  }
+  function record(S2, beastId) {
+    const gain = { WOLF: 8, WOLF_100: 18, WOLF_1000: 45 }[beastId] || 6;
+    S2.tide.contribution += gain;
+    S2.tide.kills++;
+    addMerit(S2, Math.round(gain * 0.75));
+  }
+  function defenceOf(S2) {
+    const home = S2.clans[homeId()];
+    const allies = Object.entries(home.relations).filter(([, r]) => r >= 20).reduce((a, [id]) => a + Math.round(S2.clans[id].guards * 0.4), 0);
+    const fighters = S2.npcs.filter((n) => n.alive).reduce((a, n) => a + n.rank, 0);
+    return { guards: home.guards * 2, wall: Math.round(home.wall * 0.3), residents: fighters, allies, you: S2.tide.contribution };
+  }
+  function resolve(S2) {
+    const t = S2.tide, c = S2.clans[homeId()], parts = defenceOf(S2);
+    const defence = Object.values(parts).reduce((a, b) => a + b, 0), gap = Math.max(0, t.strength + 30 - defence);
+    const lostGuards = Math.min(c.guards - 5, Math.round(gap / 6) + randInt(S2, 3));
+    c.guards -= lostGuards;
+    c.wall = Math.max(0, c.wall - Math.round(gap / 3) - 5);
+    c.food = Math.max(0, c.food - gap * 4);
+    c.stones = Math.max(0, c.stones - gap);
+    c.morale = clamp(c.morale + (gap ? -Math.round(gap / 4) : 8), 0, 100);
+    const dead = [];
+    for (const n of S2.npcs) if (n.alive && random(S2) < clamp(gap / 600 + (n.job === "guard" ? 0.03 : 0), 0.01, 0.25) && dead.length < 4) {
+      n.alive = false;
+      dead.push(n.name);
+    }
+    for (const id in S2.clans) if (id !== homeId()) {
+      const o = S2.clans[id];
+      o.guards = Math.max(5, o.guards - randInt(S2, t.great ? 8 : 4));
+    }
+    shock(S2, gap ? { GRAIN: 0.3, HERB: 0.2 } : { GRAIN: 0.05 }, {});
+    if (t.contribution === 0) {
+      addMerit(S2, -15);
+      log(S2, "لم تقف على السور. العيون تلاحقك: -15 استحقاق.");
+    } else addMerit(S2, 10);
+    t.report = { year: calendar(S2.watch).year, great: t.great, strength: t.strength, defence, parts, lostGuards, dead, held: !gap };
+    log(S2, gap ? `انكسر المد بعد ثمن باهظ: ${lostGuards} حارساً قتيلاً${dead.length ? `، ومن أهل القرية: ${dead.join("، ")}` : ""}.` : "صمد السور ورحل المد الوحشي.");
+    t.state = "calm";
+  }
+
+  // systems/inheritances.js
+  var GUARDIAN = ["BOAR", "TOAD", "WOLF_100", "WOLF_1000"];
+  var STAGE_NAMES = { puzzle: "لغز", trap: "فخ", guardian: "حارس" };
+  function spawn(S2) {
+    if (S2.inh.length >= 3) return null;
+    const difficulty = 1 + Math.min(3, Math.floor(random(S2) * random(S2) * 5));
+    const inh = {
+      id: ++S2.nextInh,
+      zone: pick(S2, D.inheritances.zones),
+      difficulty,
+      owner: pick(S2, D.inheritances.owners),
+      expires: S2.watch + (1 + randInt(S2, 3)) * WATCHES_PER_MOON,
+      step: 0,
+      stages: difficulty === 1 ? ["puzzle"] : difficulty === 2 ? ["puzzle", "guardian"] : ["puzzle", "trap", "guardian"],
+      puzzle: randInt(S2, D.inheritances.puzzles.length),
+      known: false,
+      hint: false
+    };
+    S2.inh.push(inh);
+    return inh;
+  }
+  function discover(S2, inh) {
+    if (inh.known) return false;
+    inh.known = true;
+    log(S2, `عرفت بمكان ${inh.owner} في ${D.zones[inh.zone].name}.`);
+    return true;
+  }
+  function dayTick3(S2) {
+    for (const inh of [...S2.inh]) {
+      if (S2.watch >= inh.expires) {
+        remove(S2, inh);
+        if (inh.known) log(S2, `انغلق ${inh.owner} واختفى أثره.`);
+        continue;
+      }
+      if (random(S2) < 0.012 / inh.difficulty) {
+        const rival = pick(S2, S2.npcs.filter((n) => n.alive && n.courage >= 500 && n.rank >= Math.min(2, inh.difficulty - 1)));
+        if (!rival) continue;
+        if (random(S2) < 0.35) {
+          rival.alive = false;
+          log(S2, `مات ${rival.name} وهو ينقب عن ميراث في ${D.zones[inh.zone].name}.`);
+          continue;
+        }
+        remove(S2, inh);
+        rival.money += inh.difficulty * 1500;
+        if (rival.gu.length < 4) rival.gu.push(createGu(S2, pick(S2, D.inheritances.rewardGu), { hunger: 0 }));
+        log(S2, `سبقك ${rival.name} إلى ${inh.owner}.`);
+      }
+    }
+  }
+  function moonTick4(S2) {
+    if (random(S2) < 0.6) {
+      const inh = spawn(S2);
+      if (inh) log(S2, "إشاعة: نور غريب شوهد في الجبل ليلاً. ميراث ما انفتح.");
+    }
+  }
+  var remove = (S2, inh) => {
+    S2.inh = S2.inh.filter((x) => x.id !== inh.id);
+  };
+  var ORDERS = [[0, 1, 2], [1, 0, 2], [2, 0, 1], [0, 2, 1], [1, 2, 0], [2, 1, 0]];
+  var optionOrder = (inh) => ORDERS[(inh.id * 7 + inh.puzzle) % ORDERS.length];
+  var guardianOf = (inh) => GUARDIAN[inh.difficulty - 1];
+  var trapOdds = (S2, inh) => Math.max(15, Math.min(90, 60 + 15 * (S2.p.rank - Math.ceil(inh.difficulty / 2))));
+  var trapDamage = (inh) => inh.difficulty * 30;
+  function advanceStage(S2, inh, pouchFree) {
+    inh.step++;
+    if (inh.step < inh.stages.length) return `اجتزت المرحلة. التالية: ${STAGE_NAMES[inh.stages[inh.step]]}.`;
+    remove(S2, inh);
+    const cash = inh.difficulty * (800 + randInt(S2, 700));
+    S2.cash += cash;
+    S2.inv.STONE1 = (S2.inv.STONE1 || 0) + inh.difficulty;
+    let got = `${cash} نقداً و${count(inh.difficulty, "stone")}`;
+    if (pouchFree) {
+      const gu = createGu(S2, pick(S2, D.inheritances.rewardGu), { hunger: 200 });
+      S2.gu.push(gu);
+      got += `، ودودة ${species(gu).name}`;
+    }
+    const secret = unknownRecipes(S2);
+    if (secret.length && random(S2) * 4 < inh.difficulty) {
+      const r = pick(S2, secret);
+      S2.known.recipes.push(r.id);
+      got += `، ووصفة ${D.gu[r.output].name}`;
+    }
+    log(S2, `نلت ${inh.owner}: ${got}.`);
+    return `الميراث لك: ${got}.`;
+  }
+  var daysLeft = (S2, inh) => Math.max(0, Math.ceil((inh.expires - S2.watch) / WATCHES_PER_DAY));
+
+  // systems/paths.js
+  var NONE = { id: null, name: "لا مسار بعد", color: "#888888", meditate: 0, combat: 0, breakthrough: 0, refine: 0, market: 1e3, opposes: [] };
+  function mainPath(S2) {
+    const vital = S2.gu.find((g) => g.uid === S2.p.vital && g.alive);
+    if (vital) return D.paths[D.gu[vital.sp].path];
+    const top = Object.entries(S2.p.dao).sort((a, b) => b[1] - a[1])[0];
+    return top ? D.paths[top[0]] : NONE;
+  }
+  function affinity(main, path) {
+    if (main.id === path) return { cost: 800, power: 1e3 + main.combat };
+    if (main.opposes.includes(path)) return { cost: 1250, power: 900 };
+    return { cost: 1e3, power: 1e3 };
+  }
+
+  // engine/world.js
+  var SAVE_VERSION = 3;
+  var STARTERS = ["GU_FOR_1_02", "GU_FOR_1_01", "GU_WTR_1_01"];
+  function initV3(S2) {
+    Object.assign(S2, {
+      v: SAVE_VERSION,
+      known: { recipes: Object.values(D.recipes).filter((r) => r.baseGu.every((g) => STARTERS.includes(g) || g === "GU_LGT_1_01")).map((r) => r.id) },
+      clans: createClans(),
+      me: createMember(),
+      tide: createTide(),
+      demand: {},
+      inh: [],
+      nextInh: 0,
+      missions: [],
+      ambush: null,
+      alarm: false
+    });
+    S2.p.vital = null;
+    S2.p.vitalChosen = false;
+    S2.p.spring = false;
+    initMarket(S2);
+    initWild(S2);
+    refreshMissions(S2);
+    spawn(S2);
+  }
+  function createWorld(seed2, life = 1, ledger = []) {
+    const S2 = {
+      v: SAVE_VERSION,
+      rng: seed2 >>> 0 || 1,
+      watch: START_WATCH,
+      alive: true,
+      life,
+      cash: 2e3,
+      tally: 0,
+      nextGuId: 0,
+      p: createPlayer(),
+      gu: [],
+      inv: {},
+      price: {},
+      stock: {},
+      wild: {},
+      wildBase: {},
+      listings: [],
+      npcs: [],
+      log: [],
+      why: [],
+      ledger,
+      stats: { fights: 0, kills: 0 }
+    };
+    initMarket(S2);
+    initWild(S2);
+    S2.npcs = D.npcs.map((def) => createNpc(S2, def));
+    initV3(S2);
+    for (let i = 0; i < 6; i++) {
+      const sp = encounter(S2, 1);
+      S2.wild[sp]--;
+      S2.listings.push({ gu: createGu(S2, sp), seller: pick(S2, S2.npcs).name });
+    }
+    S2.gu = STARTERS.map((sp) => createGu(S2, sp));
+    S2.p.equipped = S2.gu.map((g) => g.uid);
+    for (const g of S2.gu) S2.inv[species(g).food] = 4;
+    log(S2, `تستيقظ في قرية ${clanDef(homeId()).name} ومعك ثلاث دودات غو فتية وقليل من الطعام و2000 نقد. القرية لا تنتظرك.`);
+    return S2;
+  }
+  var equippedGu = (S2) => S2.gu.filter((g) => g.alive && S2.p.equipped.includes(g.uid));
+  function watchStep(S2) {
+    const p2 = S2.p, hm = hpMax(p2);
+    if (p2.hp < hm) p2.hp = Math.min(hm, p2.hp + Math.max(1, Math.floor(hm / 10)));
+    p2.essence = Math.min(poolMax(p2), p2.essence + Math.round(poolMax(p2) / 4));
+    if (S2.watch < p2.retreatUntil) {
+      p2.residue = Math.max(0, p2.residue - 5);
+      p2.acc += accReq(p2) * 35e-4 * (1e3 + mainPath(S2).meditate) / 1e3 * (p2.spring ? 1.5 : 1);
+      stageUp(p2, (stage) => log(S2, `بلغت المرحلة ${STAGES[stage - 1]} من الرتبة ${p2.rank}.`));
+    }
+    for (const n of S2.npcs) if (n.alive) {
+      const m = hpMax(n);
+      n.hp = Math.min(m, n.hp + Math.max(1, Math.floor(m / 10)));
+      n.essence = poolMax(n);
+    }
+    S2.watch++;
+    if (S2.watch % WATCHES_PER_DAY === 0) dayTick4(S2);
+    if (S2.watch % WATCHES_PER_MOON === 0) moonTick5(S2);
+  }
+  function reap(S2) {
+    if (S2.p.vital && !S2.gu.some((g) => g.uid === S2.p.vital && g.alive)) {
+      S2.p.vital = null;
+      S2.p.hp = Math.max(1, Math.floor(S2.p.hp / 2));
+      S2.p.essence = 0;
+      log(S2, "مات غو روحك! ارتداد عنيف يمزق فتحتك.");
+    }
+    S2.gu = S2.gu.filter((g) => g.alive);
+    S2.p.equipped = S2.p.equipped.filter((u) => S2.gu.some((g) => g.uid === u));
+  }
+  function dayTick4(S2) {
+    const fed = new Set(S2.gu.filter((g) => g.hunger < 1e3).map((g) => g.uid));
+    for (const d of dayTick(S2.gu, S2.inv, S2.p.autoFeed)) log(S2, `${species(d.gu).name}: ${d.cause}.`);
+    for (const g of S2.gu) if (g.alive && g.hunger >= 1e3 && fed.has(g.uid))
+      log(S2, `⚠ ${species(g).name} تتضور جوعاً! أطعمها وإلا ماتت خلال ${count(Math.ceil(g.health / 200), "day", true)}.`);
+    reap(S2);
+    for (const n of S2.npcs) npcDay(S2, n);
+    dayTick2(S2);
+    dayTick3(S2);
+  }
+  function moonTick5(S2) {
+    moonTick(S2);
+    moonTick2(S2);
+    while (S2.listings.length > 14) S2.listings.splice(randInt(S2, S2.listings.length), 1);
+    if (calendar(S2.watch).moon === 3) awakening(S2);
+    if (calendar(S2.watch).moon === 4) caravan(S2);
+    moonTick3(S2);
+    moonTick4(S2);
+    log(S2, `بدأ الشهر ${calendar(S2.watch).moon}. تغيرت أسعار السوق.`);
+  }
+  function awakening(S2) {
+    const names = clanDef(homeId()).youth, used = new Set(S2.npcs.map((n) => n.name)), born = [];
+    for (let i = 0; i < S2.npcs.length && born.length < 3; i++) {
+      if (S2.npcs[i].alive) continue;
+      const free = names.filter((n) => !used.has(n));
+      if (!free.length) break;
+      const name = pick(S2, free), grade = [0, 0, 1, 1, 1, 2, 2, 3][randInt(S2, 8)];
+      used.add(name);
+      S2.npcs[i] = createNpc(S2, { name, rank: 1, grade, greed: 200 + randInt(S2, 600), courage: 200 + randInt(S2, 600), job: pick(S2, ["labourer", "guard", "trader", "hunter"]), money: 300, gu: ["GU_LGT_1_01"] });
+      born.push(name);
+    }
+    if (born.length) log(S2, `حفل إيقاظ الفتحة عند ينبوع الروح: انضم ${born.join("، ")} إلى سادة الغو.`);
+  }
+  function caravan(S2) {
+    for (const m of D.materials) S2.stock[m.id] += Math.round(m.target * 0.4);
+    const rare = Object.values(D.gu).filter((s) => s.rank === 2);
+    for (let i = 0; i < 3; i++) S2.listings.push({ gu: createGu(S2, pick(S2, rare).id), seller: "القافلة" });
+    log(S2, "وصلت قافلة التجار: بضائع وغو من رتبة 2 في السوق.");
+  }
+  function advance(S2, watches, interruptible = false) {
+    let n = 0;
+    S2.alarm = false;
+    while (n < watches && S2.alive) {
+      watchStep(S2);
+      n++;
+      if (interruptible && S2.alarm) break;
+    }
+    return n;
+  }
+
+  // systems/dao.js
+  var LEVELS = [10, 30, 70, 150, 310];
+  var marksOf = (p2, path) => p2.dao[path] || 0;
+  var level = (p2, path) => LEVELS.filter((t) => marksOf(p2, path) >= t).length;
+  var damageBonus = (p2, path) => level(p2, path) * 50;
+  function gainMarks(p2, species2) {
+    p2.dao[species2.path] = marksOf(p2, species2.path) + species2.daoMarks;
+  }
+  var summary = (p2) => Object.keys(p2.dao).map((id) => ({ path: D.paths[id], marks: p2.dao[id], level: level(p2, id) })).filter((d) => d.path).sort((a, b) => b.marks - a.marks);
+
+  // engine/combat.js
+  var STANCE_NAMES = ["هجومي", "متوازن", "دفاعي"];
+  var DEALT = [1250, 1e3, 1e3];
+  var TAKEN = [1100, 1e3, 900];
+  var PASSIVE = ["FEEDER", "FORTUNE", "PURIFY"];
+  var bare = (kind, name, power, windup, recovery) => ({ name, gu: null, cost: 0, kind, power, windup, recovery, range: 0, duration: 0 });
+  var UNARMED = bare("ATTACK", "قبضتيه", 6, 1, 1);
+  var STEP = bare("MOVE", "خطوة", 1, 0, 2);
+  function actionsFrom(guList, main = null) {
+    const out = guList.filter((g) => g.alive && obeys(g) && !PASSIVE.includes(species(g).combat.kind)).map((g) => {
+      const s = species(g), a = main ? affinity(main, s.path) : { cost: 1e3, power: 1e3 };
+      return { ...s.combat, name: guName(g), gu: g, cost: Math.round(s.essenceCost * a.cost / 1e3), path: a.power };
+    });
+    return out.concat(UNARMED, STEP);
+  }
+  function apply(S2, me, foe, act2, beat, hits) {
+    const c = me.c;
+    const scale = act2.gu ? potency(act2.gu, c.hp / hpMax(c)) * (act2.path ?? 1e3) / 1e3 : 1e3;
+    const power = Math.floor(act2.power * scale / 1e3);
+    if (act2.gu) me.used.add(act2.gu);
+    if (act2.kind === "MOVE") me.zone += Math.sign(foe.zone - me.zone);
+    else if (act2.kind === "GUARD") {
+      me.guardUntil = beat + act2.duration;
+      me.guardPermille = Math.min(850, power);
+    } else if (act2.kind === "HEAL") c.hp = Math.min(hpMax(c), c.hp + power);
+    else if (act2.kind === "DOT") {
+      if (Math.abs(me.zone - foe.zone) <= act2.range && (beat > foe.dotUntil || power > foe.dotPower)) {
+        foe.dotPower = power;
+        foe.dotUntil = beat + act2.duration;
+      }
+    } else hit(S2, me, foe, act2, power, beat, hits);
+  }
+  function hit(S2, me, foe, act2, power, beat, hits) {
+    if (Math.abs(me.zone - foe.zone) > act2.range) return;
+    const title = `${me.name} ← ${foe.name} بـ${act2.name}`;
+    if (randInt(S2, 100) < 8) return hits.push({ title, result: "أخطأ", lines: [["فرصة التفادي", "8%"]] });
+    const rank = clamp(1e3 + 450 * (me.c.rank - foe.c.rank), 250, 2500);
+    let guard = beat <= foe.guardUntil ? foe.guardPermille : 0;
+    if (act2.kind === "PIERCE") guard = Math.trunc(guard * 0.3);
+    const dao = act2.gu && me.isPlayer ? damageBonus(me.c, species(act2.gu).path) : 0;
+    const variance = randInt(S2, 401) - 200, crit = randInt(S2, 100) < 10 ? 1500 : 1e3;
+    let dmg = power;
+    for (const m of [rank, 1e3 - guard, 1e3 + variance, crit, 1e3 + dao, DEALT[me.stance], TAKEN[foe.stance]]) dmg = Math.trunc(dmg * m / 1e3);
+    dmg = Math.max(1, dmg);
+    foe.c.hp -= dmg;
+    hits.push({
+      title,
+      result: `${dmg} ضرر${crit > 1e3 ? " (ضربة حرجة)" : ""}`,
+      lines: [["قوة الهجوم", String(power)], ["معامل الرتبة", (rank / 1e3).toFixed(2)], ["الدفاع", Math.round(guard / 10) + "%"], ["علامات الداو", dao / 10 + "%"], ["التفاوت", (variance / 10).toFixed(1) + "%"]]
+    });
+    if (act2.kind === "DRAIN") me.c.hp = Math.min(hpMax(me.c), me.c.hp + Math.floor(dmg / 2));
+    if (act2.power >= 20 && foe.pending && foe.resolveBeat > beat) {
+      foe.pending = null;
+      foe.readyBeat = beat + 2;
+    }
+  }
+  function choose(me, foe, beat) {
+    const c = me.c, usable = me.kit.filter((a) => !a.cost || c.essence >= a.cost), dist = Math.abs(me.zone - foe.zone);
+    const hpPct = c.hp * 100 / hpMax(c);
+    const heal = usable.filter((a) => a.kind === "HEAL").sort((a, b) => b.power - a.power)[0];
+    if (heal && hpPct < [25, 40, 55][me.stance]) return heal;
+    const threat = foe.pending && ["ATTACK", "PIERCE", "DRAIN"].includes(foe.pending.kind);
+    if (beat > me.guardUntil && me.stance !== 0) {
+      const g = usable.find((a) => a.kind === "GUARD");
+      if (g && (me.stance === 2 || me.knows && threat)) return g;
+    }
+    const attacks = usable.filter((a) => !["MOVE", "GUARD", "HEAL"].includes(a.kind) && a.range >= dist);
+    if (!attacks.length) return usable.filter((a) => a.kind === "MOVE").sort((a, b) => a.recovery - b.recovery)[0] || STEP;
+    const guarded = me.knows && beat <= foe.guardUntil;
+    const score = (a) => {
+      const time = Math.max(1, a.windup + a.recovery);
+      if (a.kind === "DOT") return (beat > foe.dotUntil ? a.power * a.duration * 10 / time : 0) * (guarded ? 2 : 1);
+      let s = a.power * 10 / time;
+      if (guarded) s *= a.kind === "PIERCE" ? 1.5 : 0.5;
+      return s;
+    };
+    return attacks.reduce((best, a) => score(a) > score(best) ? a : best, attacks[0]);
+  }
+  var fighter = (c, name, kit, stance, knows, zone, isPlayer) => ({ c, name, kit, stance, knows, zone, isPlayer, pending: null, resolveBeat: 0, readyBeat: 1, guardUntil: 0, guardPermille: 0, dotUntil: 0, dotPower: 0, used: /* @__PURE__ */ new Set() });
+  var kitOf = (foe) => foe.attacks ? foe.attacks.map((a) => ({ duration: 0, ...a, gu: null, cost: 0 })).concat(STEP) : actionsFrom(foe.gu);
+  function duel(S2, playerGu, foe, stance) {
+    const A = fighter(S2.p, "أنت", actionsFrom(playerGu, mainPath(S2)), stance, true, 0, true);
+    const B = fighter(foe, foe.name, kitOf(foe), 1, !!foe.met, 2, false);
+    const flip = randInt(S2, 2), hits = [];
+    let beat = 0;
+    const over = () => A.c.hp <= 0 || B.c.hp <= 0;
+    while (beat < 60 && !over()) {
+      beat++;
+      for (const [me, other] of (beat + flip) % 2 === 0 ? [[A, B], [B, A]] : [[B, A], [A, B]]) {
+        if (over()) break;
+        if (beat <= me.dotUntil) me.c.hp -= me.dotPower;
+        if (over()) break;
+        if (me.pending && me.resolveBeat === beat) {
+          apply(S2, me, other, me.pending, beat, hits);
+          me.pending = null;
+        }
+        if (over()) break;
+        if (!me.pending && beat >= me.readyBeat) {
+          const act2 = choose(me, other, beat);
+          me.c.essence -= act2.cost;
+          me.pending = act2;
+          me.resolveBeat = beat + act2.windup;
+          me.readyBeat = beat + act2.windup + act2.recovery;
+          if (act2.windup === 0) {
+            apply(S2, me, other, act2, beat, hits);
+            me.pending = null;
+          }
+        }
+      }
+    }
+    for (const gu of A.used) {
+      gainMarks(S2.p, species(gu));
+      gu.bond = Math.min(100, gu.bond + 1);
+    }
+    const winner = B.c.hp <= 0 && A.c.hp > 0 ? "player" : A.c.hp <= 0 && B.c.hp > 0 ? "foe" : null;
+    return { winner, beats: beat, hits };
+  }
+  var makeBeast = (def) => ({ ...def, hp: def.hp, maxHp: def.hp, essence: 0, stage: 1 });
+
+  // engine/breakthrough.js
+  var GATE = { 1: 70, 2: 80, 3: 90, 4: 100 };
+  var equipped = (S2) => S2.gu.filter((g) => g.alive && S2.p.equipped.includes(g.uid));
+  function odds(S2) {
+    const p2 = S2.p, support = Math.min(4, equipped(S2).filter((g) => !isWeak(g)).length), prep = Math.min(S2.inv.HERB || 0, 4);
+    const path = mainPath(S2);
+    const terms = [["الأساس", 60], ["موهبة الفتحة", (p2.grade - 1) * 5], ["غو سليمة في الفتحة", support * 3], ["تحضير بالأعشاب", prep * 3], ["نقاء الجوهر", Math.max(0, p2.purity - 50) / 10], [`المسار: ${path.name}`, path.breakthrough]];
+    const R = terms.reduce((a, t) => a + t[1], 0);
+    const unrest = S2.tide.state === "calm" ? 0 : 0.1;
+    const severity = (GATE[p2.rank] || 100) * (1 + S2.tally / 500) * (1 + unrest);
+    const x = clamp((R - severity) / (0.15 * severity), -6, 6);
+    return { chance: 100 / (1 + Math.exp(-x)), R, S: severity, terms, prep, unrest };
+  }
+  function blockedReason(S2) {
+    const p2 = S2.p;
+    if (p2.rank > 4) return "لا يوجد اختراق فوق الرتبة 4 في هذا الإصدار";
+    if (p2.stage !== 4) return "ابلغ مرحلة الذروة أولاً";
+    if (p2.acc < accReq(p2)) return "التراكم لم يكتمل";
+    if (S2.watch < p2.lockedUntil) return `تتعافى: بقيت ${count(p2.lockedUntil - S2.watch, "watch")}`;
+    return "";
+  }
+  function attempt(S2) {
+    const why = blockedReason(S2);
+    if (why) return { ok: false, msg: why + "." };
+    const p2 = S2.p, o = odds(S2);
+    S2.inv.HERB = (S2.inv.HERB || 0) - o.prep;
+    const roll = random(S2) * 100, success = roll < o.chance;
+    explain(
+      S2,
+      "محاولة اختراق",
+      success ? "نجاح" : "فشل",
+      [...o.terms.map((t) => [t[0], t[1].toFixed(1)]), ["الجاهزية", o.R.toFixed(1)], ["الشدة", o.S.toFixed(1)], ["الاحتمال", o.chance.toFixed(1) + "%"], ["الرمية", roll.toFixed(1)]]
+    );
+    if (success) {
+      p2.rank++;
+      p2.stage = 1;
+      p2.acc = 0;
+      p2.essence = poolMax(p2);
+      p2.hp = hpMax(p2);
+      log(S2, `اخترقت إلى الرتبة ${p2.rank} (كان الاحتمال ${o.chance.toFixed(0)}%).`);
+      return { ok: true, msg: `نجح الاختراق. أنت الآن سيد غو من الرتبة ${p2.rank}.` };
+    }
+    p2.acc *= 0.7;
+    p2.lockedUntil = S2.watch + 10 * WATCHES_PER_DAY;
+    p2.residue += 100;
+    p2.essence = 0;
+    p2.hp = Math.floor(p2.hp / 2);
+    p2.retreatUntil = S2.watch;
+    log(S2, `فشل اختراقك (كان الاحتمال ${o.chance.toFixed(0)}%).`);
+    return { ok: true, msg: "فشل الاختراق. خسرت جزءاً من التراكم وعليك التعافي 10 أيام." };
+  }
+
+  // engine/refinement.js
+  var HALL_FEE = 300;
+  var OUTCOMES = { success: "نجاح", partial: "صقل ناقص", guDies: "موت الغو", injury: "إجهاد الفتحة", mutation: "تحوّر" };
+  var aboveRank = (S2, recipe) => D.gu[recipe.output].rank > S2.p.rank;
+  function baseFor(S2, recipe) {
+    const used = [], spareVital = aboveRank(S2, recipe) ? S2.p.vital : null;
+    for (const sp of recipe.baseGu) {
+      const gu = S2.gu.filter((g) => g.alive && g.sp === sp && !used.includes(g)).sort((a, b) => (a.uid === spareVital) - (b.uid === spareVital) || b.bond - a.bond)[0];
+      if (!gu) return null;
+      used.push(gu);
+    }
+    return used;
+  }
+  var fireGu = (S2) => S2.gu.find((g) => g.alive && !isWeak(g) && S2.p.equipped.includes(g.uid) && species(g).path === "FLM");
+  function preview(S2, recipeId, place) {
+    const r = D.recipes[recipeId], bases = baseFor(S2, r), out = D.gu[r.output], path = mainPath(S2), fire = fireGu(S2);
+    const terms = [["أساس الوصفة", r.odds.success]];
+    if (place === "hall") terms.push(["قاعة الصقل", 8]);
+    if (fire) terms.push([`نار ${species(fire).name}`, 5]);
+    if (path.refine && (path.id === out.path || path.id === "RFN" || path.id === "LUK" || path.id === "WIS")) terms.push([`المسار: ${path.name}`, path.refine]);
+    if (bases) terms.push(["الألفة مع الغو", Math.round(bases.reduce((a, g) => a + g.bond, 0) / bases.length / 10)]);
+    if (out.rank > S2.p.rank) terms.push(["غو أعلى من رتبتك", -20]);
+    const chance = clamp(terms.reduce((a, t) => a + t[1], 0), 5, 90);
+    const rest = 100 - chance, badTotal = 100 - r.odds.success;
+    const table2 = Object.keys(OUTCOMES).map((k) => [k, k === "success" ? chance : r.odds[k] * rest / badTotal]);
+    const fireCost = fire ? 0 : r.fireAmount;
+    const needs = Object.entries(r.materials).map(([id, n]) => ({ id, n, have: S2.inv[id] || 0 }));
+    if (fireCost) {
+      const same = needs.find((x) => x.id === r.fire);
+      same ? same.n += fireCost : needs.push({ id: r.fire, n: fireCost, have: S2.inv[r.fire] || 0 });
+    }
+    let blocked = "";
+    if (!S2.known.recipes.includes(recipeId)) blocked = "لا تعرف هذه الوصفة";
+    else if (!bases) blocked = `تنقصك: ${r.baseGu.map((id) => D.gu[id].name).join(" + ")}`;
+    else if (aboveRank(S2, r) && bases.some((g) => g.uid === S2.p.vital)) blocked = "غو روحك لا يُرفع فوق رتبتك: اخترق أولاً";
+    else if (needs.some((x) => x.have < x.n)) blocked = "المواد غير كافية";
+    else if (place === "hall" && S2.cash < HALL_FEE) blocked = `تحتاج ${HALL_FEE} نقداً رسمَ القاعة`;
+    return { recipe: r, bases, out, terms, table: table2, needs, fire, blocked };
+  }
+  function refine(S2, recipeId, place) {
+    const v = preview(S2, recipeId, place);
+    if (v.blocked) return { ok: false, msg: v.blocked + "." };
+    for (const x of v.needs) S2.inv[x.id] -= x.n;
+    if (place === "hall") S2.cash -= HALL_FEE;
+    const outcome = weighted(S2, v.table), r = v.recipe, [main] = v.bases;
+    const consume = (list) => {
+      S2.gu = S2.gu.filter((g) => !list.includes(g));
+      S2.p.equipped = S2.p.equipped.filter((u) => !list.some((g) => g.uid === u));
+    };
+    const born = (sp, extra) => {
+      const gu = createGu(S2, sp, { bond: Math.floor(main.bond / 2), ...extra });
+      const wasVital = v.bases.some((g) => g.uid === S2.p.vital), worn = v.bases.some((g) => S2.p.equipped.includes(g.uid));
+      consume(v.bases);
+      S2.gu.push(gu);
+      if (wasVital) S2.p.vital = gu.uid;
+      if (worn && D.gu[sp].rank <= S2.p.rank) S2.p.equipped.push(gu.uid);
+      return gu;
+    };
+    let msg;
+    if (outcome === "success") msg = `نجح الصقل: ${guName(born(r.output))}.`;
+    else if (outcome === "partial") msg = `صقل ناقص: ${guName(born(r.output, { quality: 750 }))} أضعف من أصله.`;
+    else if (outcome === "mutation") {
+      if (random(S2) < 0.5) msg = `تحوّر نادر: ${guName(born(r.output, { mut: true }))} أقوى، وأشد جوعاً.`;
+      else {
+        const others = Object.values(D.gu).filter((s) => s.rank === v.out.rank && s.id !== r.output).map((s) => s.id);
+        msg = `تحوّر غريب: خرج من النار ${guName(born(pick(S2, others), { mut: true }))}!`;
+      }
+    } else if (outcome === "guDies") {
+      const dead = pick(S2, v.bases), vital = dead.uid === S2.p.vital;
+      consume([dead]);
+      if (vital) {
+        S2.p.hp = Math.max(1, Math.floor(S2.p.hp / 4));
+        S2.p.vital = null;
+      }
+      msg = `فشل الصقل ومات ${species(dead).name} واحترقت المواد.${vital ? " كان غو روحك، فأصابك ارتداد شديد." : ""}`;
+    } else {
+      S2.p.hp = Math.max(1, S2.p.hp - Math.floor(hpMax(S2.p) * 0.4));
+      S2.p.residue += 60;
+      S2.p.essence = 0;
+      msg = "ارتدّ الصقل على فتحتك: أُصبت واحترقت المواد، لكن الغو نجا.";
+    }
+    explain(S2, `صقل ${v.out.name}`, OUTCOMES[outcome], [...v.terms.map((t) => [t[0], String(t[1])]), ...v.table.map(([k, p2]) => [OUTCOMES[k], p2.toFixed(1) + "%"])]);
+    log(S2, msg);
+    return { ok: true, msg };
+  }
+
+  // systems/market.js
+  var fail2 = (msg) => ({ ok: false, msg });
+  var done2 = (msg) => ({ ok: true, msg });
+  var validOrder = (id, qty) => !!D.materialById[id] && Number.isInteger(qty) && qty > 0;
+  function buyMaterial(S2, id, qty) {
+    if (!validOrder(id, qty)) return fail2("طلب غير صالح.");
+    const m = D.materialById[id];
+    if (S2.stock[id] < qty) return fail2(`ليس في السوق إلا ${S2.stock[id]} من ${m.name}.`);
+    const { total, price } = quote(S2, id, qty, "buy");
+    if (S2.cash < total) return fail2(`تحتاج ${total} نقداً.`);
+    S2.cash -= total;
+    S2.price[id] = price;
+    S2.stock[id] -= qty;
+    S2.inv[id] = (S2.inv[id] || 0) + qty;
+    return done2(`اشتريت ${qty} × ${m.name} بـ${total}.`);
+  }
+  function sellMaterial(S2, id, qty) {
+    if (!validOrder(id, qty)) return fail2("طلب غير صالح.");
+    if ((S2.inv[id] || 0) < qty) return fail2("ليس لديك هذا العدد.");
+    const { total, price } = quote(S2, id, qty, "sell");
+    S2.price[id] = price;
+    S2.inv[id] -= qty;
+    S2.stock[id] += qty;
+    S2.cash += total;
+    return done2(`بعت ${qty} × ${D.materialById[id].name} بـ${total}.`);
+  }
+  function listingPrice(S2, gu) {
+    const share = lifeLeft(gu) / species(gu).lifespanDays;
+    return Math.round(guValue(S2, gu.sp) * (0.4 + 0.6 * share) * (gu.quality ?? 1e3) / 1e3 * (gu.mut ? 1.5 : 1));
+  }
+  function buyGu(S2, uid) {
+    const i = S2.listings.findIndex((l) => l.gu.uid === uid);
+    if (i < 0) return fail2("بيع هذا الغو بالفعل.");
+    const { gu, seller } = S2.listings[i], price = Math.ceil(listingPrice(S2, gu) * 1.1);
+    if (S2.gu.length >= pouchLimit(S2.p)) return fail2("لا تتسع فتحتك وكيسك لغو آخر.");
+    if (S2.cash < price) return fail2(`تحتاج ${price} نقداً.`);
+    S2.cash -= price;
+    S2.listings.splice(i, 1);
+    gu.bond = 0;
+    S2.gu.push(gu);
+    const owner = S2.npcs.find((n) => n.name === seller);
+    if (owner) owner.money += price;
+    return done2(`اشتريت ${guName(gu)} بـ${price}.`);
+  }
+  function sellGu(S2, uid) {
+    const i = S2.gu.findIndex((g) => g.uid === uid);
+    if (i < 0 || !S2.gu[i].alive) return fail2("لا يمكن بيعه.");
+    if (uid === S2.p.vital) return fail2("لا يُباع غو الروح.");
+    const gu = S2.gu[i], price = Math.floor(listingPrice(S2, gu) * 0.8);
+    S2.gu.splice(i, 1);
+    S2.p.equipped = S2.p.equipped.filter((u) => u !== uid);
+    S2.cash += price;
+    S2.listings.push({ gu, seller: "السوق" });
+    return done2(`بعت ${guName(gu)} بـ${price}.`);
+  }
+
+  // systems/knowledge.js
+  var RUMOUR_PRICE = 120;
+  function buyRumour(S2) {
+    if (S2.cash < RUMOUR_PRICE) return { ok: false, msg: `ثمن الجلسة ${RUMOUR_PRICE} نقداً.` };
+    S2.cash -= RUMOUR_PRICE;
+    const hidden = S2.inh.filter((i) => !i.known), unhinted = S2.inh.filter((i) => i.known && !i.hint), secrets = unknownRecipes(S2), r = random(S2);
+    let msg;
+    if (hidden.length && r < 0.4) {
+      const inh = pick(S2, hidden);
+      discover(S2, inh);
+      msg = `همس لك صياد عجوز: ${inh.owner} في ${D.zones[inh.zone].name}.`;
+    } else if (unhinted.length && r < 0.6) {
+      const inh = pick(S2, unhinted);
+      inh.hint = true;
+      msg = `حكاية قديمة عن ${inh.owner}: ${D.inheritances.puzzles[inh.puzzle].hint}`;
+    } else if (secrets.length && r < 0.68) {
+      const x = pick(S2, secrets);
+      S2.known.recipes.push(x.id);
+      msg = `باعك سكير سراً ثميناً: وصفة ${D.gu[x.output].name}.`;
+    } else if (r < 0.84) msg = S2.tide.state === "calm" ? `يقول الكشافة: المد الوحشي بعد ${count(daysUntil(S2), "day", true)}.` : `يقول الحراس: قوة المد نحو ${S2.tide.strength}.`;
+    else {
+      const home = S2.clans[homeId()], id = pick(S2, Object.keys(home.relations)), rel = home.relations[id];
+      msg = `يتحدث الناس عن ${clanDef(id).name}: العلاقة معنا ${rel}، وحراسهم نحو ${S2.clans[id].guards}.`;
+    }
+    log(S2, msg);
+    return { ok: true, msg };
+  }
+
+  // engine/actions.js
+  var fail3 = (msg) => ({ ok: false, msg });
+  var done3 = (msg) => ({ ok: true, msg });
+  var WAGE_PER_DAY = 60;
+  var HEAL_PRICE = 150;
+  var SPRING_PRICE = 100;
+  var wears = (S2, kind) => equippedGu(S2).some((g) => species(g).combat.kind === kind);
+  var stopped = (passed, asked) => passed < asked ? " قطعك إنذار المد الوحشي!" : "";
+  function die(S2, cause) {
+    S2.p.hp = 0;
+    S2.alive = false;
+    S2.ambush = null;
+    S2.ledger.push({ life: S2.life, rank: S2.p.rank, stage: S2.p.stage, date: dateText(S2.watch), cause });
+    log(S2, `متَّ: ${cause}.`);
+  }
+  var record2 = (S2, hits) => {
+    for (const h of hits.slice(-6)) explain(S2, h.title, h.result, h.lines);
+  };
+  function fightBeast(S2, id, stance) {
+    const def = D.beasts[id];
+    let won = 0, beats = 0;
+    for (let i = 0; i < (def.pack || 1) && S2.p.hp > 0; i++) {
+      const r = duel(S2, equippedGu(S2), makeBeast(def), stance);
+      record2(S2, r.hits);
+      beats += r.beats;
+      S2.stats.fights++;
+      if (r.winner !== "player") break;
+      won++;
+      for (const [m, n] of Object.entries(def.drop)) S2.inv[m] = (S2.inv[m] || 0) + n;
+      missionKill(S2, id);
+    }
+    S2.p.retreatUntil = S2.watch;
+    if (S2.p.hp <= 0) {
+      die(S2, `افترسك ${def.name}`);
+      return { won: false, msg: `افترسك ${def.name}.` };
+    }
+    const all = won === (def.pack || 1);
+    const loot = won ? Object.entries(def.drop).map(([m, n]) => `${n * won} ${D.materialById[m].name}`).join("، ") : "";
+    const msg = all ? `صرعت ${def.name}${def.pack ? ` (${won})` : ""} في ${count(beats, "beat", true)}. الغنيمة: ${loot}.` : won ? `صرعت ${won} ثم تراجعت. الغنيمة: ${loot}.` : `لم تحسم القتال مع ${def.name} وانسحبت.`;
+    log(S2, msg);
+    return { won: all, any: won > 0, msg };
+  }
+  function forage(S2, zone) {
+    const r = hunt(S2, S2.p, zone, wears(S2, "FORTUNE"));
+    S2.inv[r.forage] = (S2.inv[r.forage] || 0) + r.amount;
+    S2.p.hp = Math.max(1, S2.p.hp - r.injury);
+    let msg = `جمعت ${r.amount} ${D.materialById[r.forage].name}.`;
+    if (r.caught) {
+      if (S2.gu.length < pouchLimit(S2.p)) {
+        S2.gu.push(r.caught);
+        msg += ` أمسكت ${species(r.caught).name}!`;
+        log(S2, `أمسكت ${species(r.caught).name} في ${zone.name}.`);
+      } else {
+        S2.wild[r.sp]++;
+        msg += ` رأيت ${species(r.caught).name} لكن كيسك ممتلئ.`;
+      }
+    } else if (r.sp) msg += ` هربت منك ${D.gu[r.sp].name}${r.injury ? ` وآذتك (${r.injury})` : ""}.`;
+    return msg;
+  }
+  var ACTIONS = {
+    meditate(S2, a) {
+      if (S2.watch < S2.p.lockedUntil) return fail3("ما زلت تتعافى من فشل الاختراق.");
+      const days = a.n / WATCHES_PER_DAY;
+      if (a.spring) {
+        if (S2.cash < SPRING_PRICE * days) return fail3(`رسم كهف الينبوع ${SPRING_PRICE} لليوم.`);
+      }
+      S2.p.spring = !!a.spring;
+      S2.p.retreatUntil = S2.watch + a.n;
+      const passed = advance(S2, a.n, true);
+      if (a.spring) S2.cash -= SPRING_PRICE * Math.ceil(passed / WATCHES_PER_DAY);
+      S2.p.retreatUntil = S2.watch;
+      S2.p.spring = false;
+      return done3(`مدة التأمل: ${count(Math.ceil(passed / WATCHES_PER_DAY), "day")}.${stopped(passed, a.n)}`);
+    },
+    rest(S2, a) {
+      const passed = advance(S2, a.n, true);
+      return done3(`مر الوقت.${stopped(passed, a.n)}`);
+    },
+    work(S2, a) {
+      S2.p.retreatUntil = S2.watch;
+      const asked = a.days * WATCHES_PER_DAY, passed = advance(S2, asked, true), pay = Math.floor(passed * WAGE_PER_DAY / WATCHES_PER_DAY);
+      S2.cash += pay;
+      return done3(`عملت في الحقول وكسبت ${pay}.${stopped(passed, asked)}`);
+    },
+    hunt(S2, a) {
+      const zone = D.zones[a.zone || "fields"];
+      S2.p.retreatUntil = S2.watch;
+      let msg = forage(S2, zone);
+      for (const inh of S2.inh) if (inh.zone === zone.id && !inh.known && random(S2) < 0.25) {
+        discover(S2, inh);
+        msg += ` وعثرت على أثر ${inh.owner}!`;
+        break;
+      }
+      advance(S2, 1);
+      if (S2.alive && random(S2) < zone.danger * 0.08) {
+        S2.ambush = weightedBeast(S2, zone);
+        msg += ` كمين: ${D.beasts[S2.ambush].name}!`;
+      }
+      return done3(msg);
+    },
+    encounter(S2, a) {
+      if (!D.beasts[a.beast]) return fail3("لا وحش هنا.");
+      S2.ambush = a.beast;
+      return done3(`انقضّ عليك ${D.beasts[a.beast].name}!`);
+    },
+    beast(S2, a) {
+      const id = a.beast || S2.ambush;
+      if (!D.beasts[id]) return fail3("لا وحش هنا.");
+      S2.ambush = null;
+      const r = fightBeast(S2, id, a.stance);
+      if (S2.alive) advance(S2, 1);
+      return done3(r.msg);
+    },
+    flee(S2, a) {
+      const id = a.beast || S2.ambush;
+      if (!D.beasts[id]) return fail3("لا وحش هنا.");
+      const def = D.beasts[id];
+      S2.ambush = null;
+      const chance = fleeChance(S2, id);
+      if (random(S2) * 100 < chance) return done3(`أفلتَّ من ${def.name}.`);
+      const hurt = Math.round(Math.max(...def.attacks.map((x) => x.power)) * 1.5);
+      S2.p.hp -= hurt;
+      if (S2.p.hp <= 0) {
+        die(S2, `قتلك ${def.name} وأنت تفر`);
+        return done3(`لحق بك ${def.name}.`);
+      }
+      return done3(`أفلتَّ من ${def.name} بجرح (${hurt}).`);
+    },
+    feed(S2, a) {
+      const gu = S2.gu.find((g) => g.uid === a.uid);
+      if (!gu) return fail3("لا يوجد هذا الغو.");
+      const used = feed(gu, S2.inv);
+      return used ? done3(`أطعمتها: ${D.materialById[used].name}.`) : fail3(`تحتاج ${D.materialById[species(gu).food].name} أو علفاً مخلوطاً.`);
+    },
+    autoFeed(S2) {
+      S2.p.autoFeed = !S2.p.autoFeed;
+      return done3(`الإطعام التلقائي: ${S2.p.autoFeed ? "مفعّل" : "متوقف"}.`);
+    },
+    equip(S2, a) {
+      const gu = S2.gu.find((g) => g.uid === a.uid);
+      if (!gu) return fail3("لا يوجد هذا الغو.");
+      if (S2.p.equipped.includes(a.uid)) {
+        if (a.uid === S2.p.vital) return fail3("غو الروح لا يغادر فتحتك.");
+        S2.p.equipped = S2.p.equipped.filter((u) => u !== a.uid);
+        return done3("نقلتها إلى الكيس.");
+      }
+      if (species(gu).rank > S2.p.rank && a.uid !== S2.p.vital) return fail3(`غو الرتبة ${species(gu).rank} يحتاج فتحة من الرتبة ${species(gu).rank}.`);
+      if (S2.p.equipped.length >= slots(S2.p)) return fail3(`فتحتك تتسع لـ${slots(S2.p)} فقط.`);
+      S2.p.equipped.push(a.uid);
+      return done3("وضعتها في فتحتك.");
+    },
+    vital(S2, a) {
+      if (S2.p.vitalChosen) return fail3("غو الروح يُختار مرة واحدة في العمر.");
+      if (!S2.p.equipped.includes(a.uid)) return fail3("ضعها في فتحتك أولاً.");
+      const gu = S2.gu.find((g) => g.uid === a.uid);
+      S2.p.vital = a.uid;
+      S2.p.vitalChosen = true;
+      gu.bond = Math.min(100, gu.bond + 30);
+      log(S2, `صقلت غو روحك: ${guName(gu)}. مسارك الآن ${D.paths[species(gu).path].name}.`);
+      return done3(`غو روحك الآن: ${guName(gu)}.`);
+    },
+    absorb(S2) {
+      const p2 = S2.p;
+      if (p2.residue >= 200) return fail3("الشوائب كثيرة: تأمل لتصفيتها.");
+      if (p2.stage === 4 && p2.acc >= accReq(p2)) return fail3("التراكم مكتمل.");
+      if (!(S2.inv.STONE1 > 0)) return fail3("لا تملك حجراً بدائياً.");
+      S2.inv.STONE1--;
+      const waste = p2.purity >= 90 ? 0 : 70;
+      p2.residue += waste / 2;
+      p2.acc += 350 - waste;
+      stageUp(p2, (st) => log(S2, `بلغت المرحلة ${STAGES[st - 1]}.`));
+      return done3(waste ? `امتصصت الحجر وضاع ${waste} من الجوهر شوائبَ.` : "امتصصت الحجر كاملاً.");
+    },
+    buy: (S2, a) => buyMaterial(S2, a.id, a.qty),
+    sell: (S2, a) => sellMaterial(S2, a.id, a.qty),
+    buyGu: (S2, a) => buyGu(S2, a.uid),
+    sellGu: (S2, a) => sellGu(S2, a.uid),
+    breakthrough: (S2) => attempt(S2),
+    refine(S2, a) {
+      const r = refine(S2, a.recipe, a.place);
+      if (r.ok) {
+        S2.p.retreatUntil = S2.watch;
+        reap(S2);
+        advance(S2, 2);
+      }
+      return r;
+    },
+    learn(S2, a) {
+      const r = D.recipes[a.recipe];
+      if (!r || S2.known.recipes.includes(a.recipe)) return fail3("لا شيء جديداً لتتعلمه.");
+      if (S2.cash < r.price) return fail3(`تحتاج ${r.price} نقداً.`);
+      S2.cash -= r.price;
+      S2.known.recipes.push(a.recipe);
+      advance(S2, 1);
+      return done3(`تعلمت وصفة ${D.gu[r.output].name}.`);
+    },
+    crescent: (S2) => claimCrescent(S2),
+    mission(S2, a) {
+      const m = S2.missions[a.i];
+      if (m && m.kind === "patrol" && !m.done) {
+        if (S2.watch < S2.me.outlawUntil) return fail3("لا مهمات لك الآن.");
+        S2.p.retreatUntil = S2.watch;
+        const passed = advance(S2, WATCHES_PER_DAY, true);
+        if (passed < WATCHES_PER_DAY || !S2.alive) return done3("قطعت الدورية أحداثٌ أكبر.");
+        return turnIn(S2, S2.missions.indexOf(m) < 0 ? a.i : S2.missions.indexOf(m));
+      }
+      return turnIn(S2, a.i);
+    },
+    meritBuy: (S2, a) => buyMerit(S2, a.id),
+    heal(S2) {
+      if (S2.p.hp >= hpMax(S2.p) && S2.p.residue < 1) return fail3("أنت معافى.");
+      if (S2.cash < HEAL_PRICE * S2.p.rank) return fail3(`العلاج بـ${HEAL_PRICE * S2.p.rank}.`);
+      S2.cash -= HEAL_PRICE * S2.p.rank;
+      S2.p.hp = hpMax(S2.p);
+      S2.p.essence = poolMax(S2.p);
+      S2.p.residue = Math.max(0, S2.p.residue - 80);
+      advance(S2, 1);
+      return done3("داوتك قاعة الدواء وخففت شوائبك.");
+    },
+    rumour(S2) {
+      const r = buyRumour(S2);
+      if (r.ok) advance(S2, 1);
+      return r;
+    },
+    spar(S2, a) {
+      const n = S2.npcs[a.npc];
+      if (!n || !n.alive) return fail3("رحل ذلك الشخص.");
+      const day = Math.floor(S2.watch / WATCHES_PER_DAY);
+      if (S2.me.sparDay === day) return fail3("تدربت اليوم بما يكفي.");
+      S2.me.sparDay = day;
+      const mine = { hp: S2.p.hp, essence: S2.p.essence }, theirs = { hp: n.hp, essence: n.essence };
+      const r = duel(S2, equippedGu(S2), n, a.stance);
+      record2(S2, r.hits);
+      n.met = true;
+      const win = r.winner === "player";
+      Object.assign(S2.p, mine);
+      Object.assign(n, theirs);
+      if (win) addMerit(S2, 2);
+      advance(S2, 1);
+      return done3(win ? `غلبت ${n.name} في النزال الودي (+2 استحقاق).` : r.winner ? `غلبك ${n.name}. تعلمت من الهزيمة.` : `تعادلت مع ${n.name}.`);
+    },
+    defend(S2, a) {
+      if (S2.tide.state !== "active") return fail3("لا مد الآن.");
+      const id = S2.tide.next, def = D.beasts[id];
+      const r = duel(S2, equippedGu(S2), makeBeast(def), a.stance);
+      record2(S2, r.hits);
+      S2.stats.fights++;
+      S2.p.retreatUntil = S2.watch;
+      if (S2.p.hp <= 0) {
+        die(S2, `سقطت على السور أمام ${def.name}`);
+        return done3(`مزقك ${def.name} على السور.`);
+      }
+      let msg = `صددت ${def.name} ولم تقتله.`;
+      if (r.winner === "player") {
+        record(S2, id);
+        missionKill(S2, id);
+        for (const [m, n] of Object.entries(def.drop)) S2.inv[m] = (S2.inv[m] || 0) + n;
+        msg = `قتلت ${def.name} على السور. مساهمتك ${S2.tide.contribution}.`;
+      }
+      S2.tide.next = defenderFoe(S2);
+      advance(S2, 1);
+      return done3(msg);
+    },
+    holdBack(S2) {
+      if (S2.tide.state !== "active") return fail3("لا مد الآن.");
+      S2.tide.next = defenderFoe(S2);
+      S2.p.retreatUntil = S2.watch;
+      advance(S2, 1);
+      return done3("تركت هذا الوحش للحراس.");
+    },
+    explore(S2, a) {
+      const inh = S2.inh.find((x) => x.id === a.id);
+      if (!inh || !inh.known) return fail3("لا أثر له.");
+      const stage = inh.stages[inh.step];
+      S2.p.retreatUntil = S2.watch;
+      let msg;
+      if (stage === "puzzle") {
+        if (a.choice === D.inheritances.puzzles[inh.puzzle].answer) msg = advanceStage(S2, inh, S2.gu.length < pouchLimit(S2.p));
+        else {
+          const hurt = Math.round(hpMax(S2.p) * 0.3);
+          S2.p.hp -= hurt;
+          if (S2.p.hp <= 0) {
+            die(S2, `قتلك فخ ${inh.owner}`);
+            return done3("كان الجواب خاطئاً. انطبق الحجر عليك.");
+          }
+          msg = `جواب خاطئ: انطلقت سهام حجرية (-${hurt}).`;
+        }
+      } else if (stage === "trap") {
+        if (random(S2) * 100 < trapOdds(S2, inh)) msg = advanceStage(S2, inh, S2.gu.length < pouchLimit(S2.p));
+        else {
+          const hurt = trapDamage(inh);
+          S2.p.hp -= hurt;
+          if (S2.p.hp <= 0) {
+            die(S2, `قتلك فخ ${inh.owner}`);
+            return done3("ابتلعك الفخ.");
+          }
+          msg = `أصابك الفخ (-${hurt}) وتراجعت.`;
+        }
+      } else {
+        const r = fightBeast(S2, guardianOf(inh), a.stance);
+        if (!S2.alive) return done3(r.msg);
+        msg = r.won ? advanceStage(S2, inh, S2.gu.length < pouchLimit(S2.p)) : r.msg;
+      }
+      advance(S2, 1);
+      return done3(msg);
+    },
+    fight(S2, a) {
+      const n = S2.npcs[a.npc];
+      if (!n || !n.alive) return fail3("رحل ذلك الشخص.");
+      const r = duel(S2, equippedGu(S2), n, a.stance);
+      S2.stats.fights++;
+      n.met = true;
+      S2.p.retreatUntil = S2.watch;
+      record2(S2, r.hits);
+      let msg;
+      if (S2.p.hp <= 0) {
+        die(S2, `قتلك ${n.name}`);
+        msg = `قتلك ${n.name}.`;
+      } else if (r.winner === "player") {
+        n.alive = false;
+        S2.tally += 10;
+        S2.stats.kills++;
+        const purse = clamp(Math.floor(n.money / 2), 0, 1e5) + 50 + randInt(S2, 100);
+        S2.cash += purse;
+        const loot = n.gu.filter((g) => g.alive && S2.gu.length < pouchLimit(S2.p)).slice(0, 1);
+        for (const g of loot) {
+          g.bond = 0;
+          S2.gu.push(g);
+        }
+        const took = loot.length ? ` و${species(loot[0]).name}` : "";
+        log(S2, `قتلت ${n.name} وأخذت ${purse} نقداً${took}. ارتفع حساب المحنة 10.`);
+        crime(S2);
+        msg = `قتلت ${n.name} وأخذت ${purse}${took}.`;
+      } else msg = `لا غالب بعد ${count(r.beats, "beat", true)}.`;
+      if (S2.alive) advance(S2, 1);
+      return done3(msg);
+    }
+  };
+  function weightedBeast(S2, zone) {
+    let r = random(S2) * zone.beasts.reduce((a, b) => a + b[1], 0);
+    for (const [id, w] of zone.beasts) if ((r -= w) < 0) return id;
+    return zone.beasts[0][0];
+  }
+  var fleeChance = (S2, id) => Math.min(95, 65 + (S2.p.rank > D.beasts[id].rank ? 15 : 0) + (wears(S2, "MOVE") ? 15 : 0));
+  function act(S2, a) {
+    if (!S2.alive) return fail3("انتهت هذه الحياة.");
+    if (S2.ambush && !["beast", "flee", "feed", "equip"].includes(a.t)) return fail3("وحش يسد طريقك: قاتل أو اهرب.");
+    return ACTIONS[a.t] ? ACTIONS[a.t](S2, a) : fail3("فعل مجهول.");
+  }
+  function starvationRisk(S2, watches) {
+    const days = Math.floor((S2.watch % WATCHES_PER_DAY + watches) / WATCHES_PER_DAY);
+    return forecast(S2.gu, S2.inv, S2.p.autoFeed, days).map((r) => ({ ...r, name: D.gu[r.sp].name }));
+  }
+  var estimateDefence = (S2, stance) => estimate(S2, S2.tide.next, stance, SAMPLES, 1);
+  var SAMPLES = 100;
+  function estimate(S2, target, stance, samples = SAMPLES, count2 = null) {
+    const beast2 = typeof target === "string";
+    const foes = beast2 ? count2 ?? D.beasts[target].pack ?? 1 : 1;
+    const base = JSON.stringify({ ...S2, log: [], why: [], listings: [], npcs: beast2 ? [] : [S2.npcs[target]] });
+    let win = 0, die2 = 0;
+    for (let k = 0; k < samples; k++) {
+      const C = JSON.parse(base);
+      C.rng = S2.rng + 7919 * (k + 1) >>> 0;
+      let won = true;
+      for (let i = 0; i < foes && won && C.p.hp > 0; i++) won = duel(C, equippedGu(C), beast2 ? makeBeast(D.beasts[target]) : C.npcs[0], stance).winner === "player";
+      if (C.p.hp <= 0) die2++;
+      else if (won) win++;
+    }
+    return { win: Math.round(win * 100 / samples), die: Math.round(die2 * 100 / samples) };
+  }
+
+  // engine/save.js
+  var KEY = "gu-ascendant-browser-save-v3";
+  var V2_KEY = "gu-ascendant-browser-save-v2";
+  var V1_KEY = "gu-ascendant-browser-save-v1";
+  var OLD_GOODS = ["STONE1", "STONE2", "FEED", "HERB", "GRAIN"];
+  var isValid = (S2) => !!(S2 && S2.v === SAVE_VERSION && S2.p && Array.isArray(S2.gu) && Array.isArray(S2.npcs) && S2.price && S2.clans && S2.known);
+  function migrateV2(old) {
+    const S2 = JSON.parse(JSON.stringify(old));
+    const rename = {};
+    S2.npcs.forEach((n, i) => {
+      if (D.npcs[i]) {
+        rename[n.name] = D.npcs[i].name;
+        n.name = D.npcs[i].name;
+      }
+    });
+    S2.listings.forEach((l) => {
+      l.seller = rename[l.seller] || "السوق";
+    });
+    for (const g of [...S2.gu, ...S2.listings.map((l) => l.gu), ...S2.npcs.flatMap((n) => n.gu)]) {
+      g.quality = 1e3;
+      g.mut = false;
+    }
+    S2.log = [{ w: S2.watch, text: "عالمك القديم انتقل إلى الإصدار 0.3: عشيرة وسور ومد وحشي كل سنة." }];
+    S2.why = [];
+    delete S2.pos;
+    S2.ledger = (S2.ledger || []).map((l) => ({ ...l, date: "", cause: "حياة سابقة" }));
+    initV3(S2);
+    return S2;
+  }
+  function migrateV1(old) {
+    const S2 = createWorld(old.rng, old.life, (old.ledger || []).map((l) => ({ ...l, date: "", cause: "حياة سابقة" })));
+    Object.assign(S2, { watch: old.watch, alive: old.alive, cash: old.cash, tally: old.tally });
+    const { rank, stage, grade, essence, acc, residue, purity, hp, retreatUntil, lockedUntil } = old.p;
+    Object.assign(S2.p, { rank, stage, grade, essence, acc, residue, purity, hp, retreatUntil, lockedUntil });
+    S2.gu = old.gu.filter((g) => g.alive).map((g) => createGu(S2, g.sp, { hunger: g.hunger }));
+    S2.p.equipped = S2.gu.map((g) => g.uid);
+    OLD_GOODS.forEach((id, i) => {
+      if (old.inv[i]) S2.inv[id] = (S2.inv[id] || 0) + old.inv[i];
+    });
+    old.npcs.forEach((o, i) => {
+      const n = S2.npcs[i];
+      if (n) {
+        n.alive = o.alive;
+        n.met = o.met;
+      }
+    });
+    return S2;
+  }
+  function load(storage2) {
+    try {
+      const now = storage2.getItem(KEY);
+      if (now) {
+        const S2 = JSON.parse(now);
+        if (isValid(S2)) return S2;
+      }
+      const v2 = storage2.getItem(V2_KEY);
+      if (v2) {
+        const o = JSON.parse(v2);
+        if (o && o.v === 2) return migrateV2(o);
+      }
+      const v1 = storage2.getItem(V1_KEY);
+      if (v1) {
+        const o = JSON.parse(v1);
+        if (o && o.v === 1) return migrateV1(o);
+      }
+    } catch (e) {
+    }
+    return null;
+  }
+  function save(storage2, S2) {
+    try {
+      storage2.setItem(KEY, JSON.stringify(S2));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // ui/view.js
+  var status = (S2) => ({
+    date: dateText(S2.watch),
+    stageName: STAGES[S2.p.stage - 1],
+    grade: GRADE_NAMES[S2.p.grade],
+    hpMax: hpMax(S2.p),
+    pool: poolMax(S2.p),
+    accPct: Math.floor(S2.p.acc * 100 / accReq(S2.p)),
+    blocked: blockedReason(S2),
+    odds: S2.p.rank <= 4 ? odds(S2) : null
+  });
+  var tideText = (S2, days = daysUntil(S2)) => S2.tide.state === "active" ? "المد الوحشي يضرب الأسوار!" : S2.tide.state === "warning" ? `⚠ المد يقترب: ${count(days, "day")}` : `المد بعد ${count(days, "day", true)}`;
+  var pct = (a, b) => b > 0 ? Math.max(0, Math.min(100, Math.floor(a * 100 / b))) : 0;
+  var fmt = (text) => String(text).replace(/[+\-]?\d+(?:[.,\/]\d+)*%?/g, (m) => `<bdi dir="ltr">${m}</bdi>`);
+  var num = (v) => `<bdi dir="ltr">${v}</bdi>`;
+  var meter = (label, val, max, cls = "") => `<div class="meter"><div class="lab"><span>${label}</span>${num(`${Math.floor(val)}/${Math.floor(max)}`)}</div><div class="bar ${cls}" role="progressbar" aria-label="${label}" aria-valuenow="${Math.floor(val)}" aria-valuemax="${Math.floor(max)}"><i style="width:${pct(val, max)}%"></i></div></div>`;
+  var money = (n) => Math.round(n).toLocaleString("en-US");
+  var pathBadge = (id) => `<span class="path" style="--c:${D.paths[id].color}">${D.paths[id].name}</span>`;
+  var card = (title, body) => `<section class="card"><h2>${title}</h2>${body}</section>`;
+  var btn = (label, data, cls = "", disabled = false) => `<button class="${cls}" ${Object.entries(data).map(([k, v]) => `data-${k}="${v}"`).join(" ")} ${disabled ? "disabled" : ""}>${label}</button>`;
+
+  // ui/map/layout.js
+  var T = 16;
+  var G = { GRASS: 0, DIRT: 1, PAVE: 2, WATER: 3, ROCK: 4, SOIL: 5, FOREST: 6, CLIFF: 7 };
+  var O = { NONE: 0, WALL: 1, BUILDING: 2, TREE: 3, BAMBOO: 4, BOULDER: 5, DEADTREE: 6 };
+  var hash = (x, y, s = 0) => {
+    let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s + 1, 1274126177) >>> 0;
+    h = Math.imul(h ^ h >>> 13, 1103515245);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  };
+  function buildLayout(v) {
+    const W = v.w, H = v.h, ground2 = [], obs = [];
+    for (let y = 0; y < H; y++) {
+      ground2.push(new Array(W).fill(G.GRASS));
+      obs.push(new Array(W).fill(O.NONE));
+    }
+    const { x1, y1, x2, y2 } = v.wall;
+    const inArea = (a, x, y) => x >= a.x1 && x <= a.x2 && y >= a.y1 && y <= a.y2;
+    const zoneAt = (x, y) => v.areas.find((a) => inArea(a, x, y))?.zone || null;
+    const paint = (ax, ay, bx, by, g) => {
+      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) ground2[y][x] = g;
+    };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const zone = zoneAt(x, y), r = hash(x, y, 3), clump = hash(x >> 2, y >> 2, 9);
+      if (zone === "bamboo") {
+        ground2[y][x] = G.FOREST;
+        if (r < 0.12 + clump * 0.25) obs[y][x] = O.BAMBOO;
+      } else if (zone === "deep") {
+        ground2[y][x] = G.FOREST;
+        if (r < 0.12 + clump * 0.3) obs[y][x] = O.TREE;
+      } else if (zone === "wolves") {
+        ground2[y][x] = G.ROCK;
+        if (r < 0.05 + clump * 0.1) obs[y][x] = O.BOULDER;
+        else if (r > 0.96) obs[y][x] = O.DEADTREE;
+      } else if (zone === "falls") {
+        if (r < 0.04 + clump * 0.08) obs[y][x] = O.TREE;
+      } else if (r > 0.975) obs[y][x] = O.TREE;
+    }
+    for (let x = 0; x < W; x++) for (let y = 0; y < 3 + Math.floor(hash(x >> 1, 0, 5) * 2); y++) {
+      ground2[y][x] = G.CLIFF;
+      obs[y][x] = O.NONE;
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const fall = x >= 12 && x <= 14 && y <= 8, pool = ((x - 13) / 6) ** 2 + ((y - 10) / 3.5) ** 2 < 1;
+      const stream = y > 12 && y < 60 && Math.abs(x - (13 - Math.floor((y - 12) / 6) + Math.round(Math.sin(y / 3)))) < 1;
+      if (fall || pool || stream) {
+        ground2[y][x] = G.WATER;
+        obs[y][x] = O.NONE;
+      }
+    }
+    paint(47, y1 + 1, 49, y2 - 1, G.PAVE);
+    for (const row of [37, 47, 57]) paint(x1 + 2, row, x2 - 2, row + 1, G.PAVE);
+    paint(40, 28, 56, 36, G.PAVE);
+    paint(47, y2 + 1, 49, 75, G.DIRT);
+    paint(47, 6, 49, y1 - 1, G.DIRT);
+    paint(0, 38, x1 - 2, 39, G.DIRT);
+    paint(x2 + 2, 38, W - 2, 39, G.DIRT);
+    paint(x1 - 2, y1 - 2, x2 + 2, y1 - 1, G.DIRT);
+    paint(x1 - 2, y2 + 1, x2 + 2, y2 + 2, G.DIRT);
+    paint(x1 - 2, y1 - 2, x1 - 1, y2 + 2, G.DIRT);
+    paint(x2 + 1, y1 - 2, x2 + 2, y2 + 2, G.DIRT);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (ground2[y][x] === G.DIRT || ground2[y][x] === G.PAVE) obs[y][x] = O.NONE;
+    paint(26, 64, 44, 76, G.SOIL);
+    paint(52, 64, 70, 76, G.SOIL);
+    for (let y = 62; y <= 77; y++) for (let x = 24; x <= 72; x++) if (ground2[y][x] === G.SOIL) obs[y][x] = O.NONE;
+    for (let y = y1 - 1; y <= y2 + 1; y++) for (let x = x1 - 1; x <= x2 + 1; x++) {
+      obs[y][x] = O.NONE;
+      if (ground2[y][x] !== G.PAVE && ground2[y][x] !== G.DIRT) ground2[y][x] = G.GRASS;
+    }
+    for (let x = x1; x <= x2; x++) obs[y1][x] = obs[y2][x] = O.WALL;
+    for (let y = y1; y <= y2; y++) obs[y][x1] = obs[y][x2] = O.WALL;
+    for (const g of v.gates) for (let x = g.x - 1; x <= g.x + 1; x++) obs[g.y][x] = O.NONE;
+    for (const [x, y] of [[24, 18], [25, 24], [72, 18], [71, 25], [24, 36], [72, 36], [41, 30], [55, 30], [41, 34], [55, 34], [24, 56], [73 - 1, 56], [58, 24], [39, 27]]) obs[y][x] = O.TREE;
+    for (const b of v.buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) {
+      obs[y][x] = O.BUILDING;
+    }
+    for (let x = 0; x < W; x++) obs[0][x] = obs[H - 1][x] = O.BOULDER;
+    for (let y = 0; y < H; y++) obs[y][0] = obs[y][W - 1] = O.BOULDER;
+    const blocked = (x, y) => x < 0 || y < 0 || x >= W || y >= H || obs[y][x] !== O.NONE || ground2[y][x] === G.WATER || ground2[y][x] === G.CLIFF;
+    const inside = (x, y) => x > x1 && x < x2 && y > y1 && y < y2;
+    const door = (b) => ({ x: (b.x + b.w / 2) * T, y: (b.y + b.h) * T + 7 });
+    return { W, H, ground: ground2, obs, blocked, inside, zoneAt, door, wall: v.wall };
+  }
+
+  // ui/map/draw.js
+  var px = (c, x, y, col, w = 1, h = 1) => {
+    c.fillStyle = col;
+    c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  };
+  function ground(c, L, x, y) {
+    const g = L.ground[y][x], ox = x * T, oy = y * T, h = (i) => hash(x, y, 20 + i);
+    const base = ["#4f6b3a", "#8a7351", "#837f76", "#21506f", "#6a675f", "#6e5232", "#35502f", "#4a4640"][g];
+    px(c, ox, oy, base, T, T);
+    if (g === G.GRASS || g === G.FOREST) {
+      for (let i = 0; i < 7; i++) px(c, ox + h(i) * 14, oy + h(i + 9) * 13, h(i + 18) > 0.5 ? "#6b8a4a" : "#3d5530", 1, 2);
+      if (h(30) > 0.9) px(c, ox + h(31) * 12, oy + h(32) * 12, h(33) > 0.5 ? "#e9d8a0" : "#d98a9a", 2, 2);
+    } else if (g === G.PAVE) {
+      px(c, ox, oy + 7, "#6a665f", T, 1);
+      px(c, ox, oy + 15, "#6a665f", T, 1);
+      px(c, ox + (y % 2 ? 4 : 11), oy, "#6a665f", 1, 7);
+      px(c, ox + (y % 2 ? 12 : 3), oy + 8, "#6a665f", 1, 7);
+      if (h(1) > 0.7) px(c, ox + 2 + h(2) * 9, oy + 2 + h(3) * 9, "#979389", 3, 1);
+    } else if (g === G.DIRT) {
+      for (let i = 0; i < 8; i++) px(c, ox + h(i) * 14, oy + h(i + 9) * 14, h(i + 18) > 0.5 ? "#9c8560" : "#735e40", 2, 1);
+    } else if (g === G.WATER) {
+      for (let i = 0; i < 5; i++) px(c, ox + h(i) * 12, oy + h(i + 9) * 14, i % 2 ? "#3a7f9c" : "#2b6486", 4, 1);
+      if (x >= 12 && x <= 14 && y <= 8) for (let i = 0; i < 6; i++) px(c, ox + 1 + i * 3 - h(i) * 2, oy + h(i + 40) * 8, i % 2 ? "#cfeaf2" : "#7db8d0", 1, 6 + h(i + 50) * 6);
+    } else if (g === G.ROCK) {
+      for (let i = 0; i < 9; i++) px(c, ox + h(i) * 14, oy + h(i + 9) * 14, h(i + 18) > 0.5 ? "#807c72" : "#545149", 2, 1);
+    } else if (g === G.SOIL) {
+      for (let r = 2; r < T; r += 5) {
+        px(c, ox, oy + r + 2, "#55401f", T, 1);
+        for (let i = 1; i < T; i += 4) {
+          px(c, ox + i, oy + r - 1, "#7fae4a", 2, 3);
+          px(c, ox + i + 1, oy + r - 2, "#c9d86a", 1, 1);
+        }
+      }
+    } else if (g === G.CLIFF) {
+      for (let i = 0; i < 4; i++) px(c, ox + h(i) * 10, oy + h(i + 9) * 8, i % 2 ? "#5f5a50" : "#35322c", 3 + h(i + 5) * 4, 7);
+    }
+  }
+  function plant(c, o, x, y) {
+    const ox = x * T, oy = y * T, h = (i) => hash(x, y, 60 + i);
+    if (o === O.BAMBOO) {
+      for (let i = 0; i < 4; i++) {
+        const bx = ox + 1 + i * 4 + h(i) * 2, top = oy - 6 + h(i + 4) * 6;
+        px(c, bx, top, i % 2 ? "#7fa84a" : "#5f8a38", 2, oy + 16 - top);
+        for (let k = top + 3; k < oy + 15; k += 5) px(c, bx, k, "#3f5f26", 2, 1);
+        px(c, bx - 3, top + 1, "#a9c96a", 4, 1);
+        px(c, bx + 1, top + 4, "#8ab552", 4, 1);
+      }
+    } else if (o === O.TREE) {
+      px(c, ox + 6, oy + 9, "#4a321c", 4, 7);
+      for (const [dx, dy, w, hh, col] of [[1, 3, 14, 8, "#22402a"], [3, -1, 10, 7, "#2f5634"], [5, -4, 6, 5, "#3f6e40"]]) px(c, ox + dx, oy + dy, col, w, hh);
+      for (let i = 0; i < 5; i++) px(c, ox + 2 + h(i) * 11, oy - 2 + h(i + 9) * 10, "#5c8a50", 2, 1);
+    } else if (o === O.BOULDER) {
+      px(c, ox + 1, oy + 6, "#3f3d38", 14, 10);
+      px(c, ox + 2, oy + 3, "#6c685f", 12, 10);
+      px(c, ox + 4, oy + 2, "#8d887c", 6, 3);
+      px(c, ox + 6, oy + 6, "#8d887c", 2, 1);
+    } else if (o === O.DEADTREE) {
+      px(c, ox + 7, oy + 2, "#3a332c", 3, 14);
+      px(c, ox + 3, oy + 4, "#3a332c", 5, 2);
+      px(c, ox + 9, oy + 7, "#3a332c", 5, 2);
+      px(c, ox + 3, oy + 1, "#3a332c", 1, 4);
+      px(c, ox + 13, oy + 4, "#3a332c", 1, 4);
+    }
+  }
+  function roof(c, x, y, w, h, main = "#2f4a52", dark = "#1d3138", trim = "#c9a44a") {
+    for (let r = 0; r < h; r++) {
+      const inset = Math.round((h - r) * w * 0.1 / h);
+      px(c, x + inset, y + r, r % 3 === 2 ? dark : main, w - inset * 2, 1);
+    }
+    for (let i = x + 4; i < x + w - 3; i += 5) px(c, i, y + 2, dark, 1, h - 3);
+    px(c, x + w * 0.1, y - 2, trim, w * 0.8, 2);
+    px(c, x + w * 0.1 - 2, y - 4, trim, 3, 3);
+    px(c, x + w * 0.9 - 1, y - 4, trim, 3, 3);
+    px(c, x - 1, y + h - 1, "#12191c", w + 2, 2);
+    px(c, x, y + h + 1, trim, w, 1);
+    for (const [ex, s] of [[x - 1, -1], [x + w, 1]]) for (let i = 1; i <= 4; i++) px(c, ex + s * i, y + h - 1 - i, main, 2, 2);
+  }
+  function lantern(c, x, y) {
+    px(c, x + 1, y - 2, "#3a2a18", 1, 2);
+    px(c, x - 1, y, "#b8261c", 5, 6);
+    px(c, x, y + 1, "#ff8a3a", 3, 4);
+    px(c, x, y - 1, "#e2b64a", 3, 1);
+    px(c, x, y + 6, "#e2b64a", 3, 1);
+    px(c, x + 1, y + 7, "#e2b64a", 1, 2);
+  }
+  function facade(c, x, y, w, h, wall = "#d9cbb0") {
+    px(c, x, y, wall, w, h);
+    px(c, x, y, "#5a3a24", w, 2);
+    const door = x + w / 2 - 6;
+    for (let i = x + 8; i < x + w - 12; i += 16) if (Math.abs(i - door) > 12) {
+      px(c, i, y + 5, "#5a3a24", 9, Math.min(11, h - 9));
+      for (let k = 1; k < 9; k += 3) px(c, i + k, y + 6, "#e8c46a", 1, Math.min(9, h - 11));
+    }
+    for (const i of [x + 1, x + w * 0.27, x + w * 0.73 - 3, x + w - 4]) {
+      px(c, i, y, "#9c2a1e", 3, h);
+      px(c, i - 1, y + h - 2, "#6c675c", 5, 2);
+    }
+    px(c, door - 1, y + h - 15, "#2a1a10", 14, 15);
+    px(c, door, y + h - 14, "#7a2418", 6, 14);
+    px(c, door + 7, y + h - 14, "#7a2418", 5, 14);
+    px(c, door + 4, y + h - 8, "#e2b64a", 2, 2);
+    px(c, door + 8, y + h - 8, "#e2b64a", 2, 2);
+  }
+  var platform = (c, x, y, w) => {
+    px(c, x - 3, y, "#99948a", w + 6, 4);
+    px(c, x - 3, y + 4, "#6c675c", w + 6, 2);
+    px(c, x + w / 2 - 9, y + 2, "#b5b0a4", 18, 5);
+  };
+  var STYLES = {
+    hall(c, x, y, w, h) {
+      const wallH = Math.min(34, h * 0.42);
+      platform(c, x + 3, y + h - 6, w - 6);
+      facade(c, x + 6, y + h - 6 - wallH, w - 12, wallH);
+      roof(c, x + 3, y + 6, w - 6, h - wallH - 12);
+      lantern(c, x + w / 2 - 16, y + h - wallH - 3);
+      lantern(c, x + w / 2 + 12, y + h - wallH - 3);
+    },
+    tower(c, x, y, w, h) {
+      platform(c, x + 3, y + h - 6, w - 6);
+      let top = y + h - 6, width = w - 10;
+      for (let i = 0; i < 5; i++) {
+        const wallH = i ? 13 : 30, roofH = i === 4 ? 16 : 11, left = x + (w - width) / 2;
+        if (i) {
+          px(c, left + 6, top - wallH, "#d9cbb0", width - 12, wallH);
+          for (let k = left + 10; k < left + width - 12; k += 11) px(c, k, top - wallH + 3, "#5a3a24", 5, 8);
+          px(c, left + 6, top - wallH, "#9c2a1e", 3, wallH);
+          px(c, left + width - 9, top - wallH, "#9c2a1e", 3, wallH);
+        } else facade(c, left + 6, top - wallH, width - 12, wallH);
+        roof(c, left, top - wallH - roofH, width, roofH, "#24504a", "#163631", "#e2b64a");
+        lantern(c, left + 10, top - wallH + 1);
+        lantern(c, left + width - 14, top - wallH + 1);
+        top -= wallH + roofH;
+        width -= 26;
+      }
+      px(c, x + w / 2 - 2, top - 12, "#e2b64a", 4, 12);
+      px(c, x + w / 2 - 4, top - 10, "#e2b64a", 8, 4);
+    },
+    shop(c, x, y, w, h) {
+      STYLES.hall(c, x, y, w, h);
+      px(c, x + w - 22, y + h - 30, "#e9dcb5", 9, 16);
+      px(c, x + w - 20, y + h - 27, "#9c2a1e", 5, 3);
+      px(c, x + w - 20, y + h - 21, "#9c2a1e", 5, 3);
+    },
+    inn(c, x, y, w, h) {
+      STYLES.hall(c, x, y, w, h);
+      for (let i = 0; i < 3; i++) lantern(c, x + 14 + i * 12, y + h - 34);
+      for (const jx of [x + w - 26, x + w - 15]) {
+        px(c, jx, y + h - 12, "#5d3a22", 9, 10);
+        px(c, jx + 2, y + h - 14, "#b8261c", 5, 3);
+      }
+    },
+    stilt(c, x, y, w, h) {
+      const floor = y + h - 18;
+      for (let i = x + 6; i < x + w - 5; i += 14) {
+        px(c, i, floor, "#6f8a3a", 4, 18);
+        px(c, i, floor + 7, "#3f5f26", 4, 1);
+        px(c, i, floor + 13, "#3f5f26", 4, 1);
+      }
+      px(c, x + 2, floor - 3, "#8a6238", w - 4, 4);
+      px(c, x + 5, floor - 25, "#a9974f", w - 10, 22);
+      for (let i = x + 8; i < x + w - 7; i += 5) px(c, i, floor - 25, "#8a7a3a", 1, 22);
+      px(c, x + w / 2 - 5, floor - 19, "#2a1a10", 10, 16);
+      px(c, x + 10, floor - 19, "#e8c46a", 8, 7);
+      px(c, x + w - 19, floor - 19, "#e8c46a", 8, 7);
+      px(c, x + 2, floor - 9, "#5a3a24", w - 4, 1);
+      for (let i = x + 4; i < x + w - 3; i += 7) px(c, i, floor - 9, "#5a3a24", 1, 6);
+      for (let i = 0; i < 6; i++) px(c, x + w / 2 - 7 + i, floor + 1 + i * 3, "#8a6238", 12, 2);
+      roof(c, x + 1, y + 4, w - 2, h - 47, "#3d5a3a", "#27402a", "#a9974f");
+    },
+    forge(c, x, y, w, h) {
+      STYLES.hall(c, x, y, w, h);
+      px(c, x + w - 28, y - 6, "#4a4640", 12, 18);
+      px(c, x + w - 30, y - 8, "#6c675c", 16, 4);
+      px(c, x + w - 26, y - 6, "#ff8a3a", 8, 3);
+      px(c, x + 14, y + h - 18, "#2a1a10", 16, 12);
+      px(c, x + 17, y + h - 14, "#ff6a2a", 10, 8);
+      px(c, x + 20, y + h - 15, "#ffd45a", 4, 7);
+    },
+    cave(c, x, y, w, h) {
+      for (let r = 0; r < h; r += 4) {
+        const inset = Math.max(0, (h * 0.55 - r) * 0.75);
+        px(c, x + inset, y + r, r % 8 ? "#6c685f" : "#57534b", w - inset * 2, 5);
+      }
+      for (let i = 0; i < 40; i++) px(c, x + 8 + hash(i, 1) * (w - 20), y + 14 + hash(i, 2) * (h - 20), hash(i, 3) > 0.5 ? "#8d887c" : "#3f3d38", 5, 3);
+      px(c, x + w / 2 - 17, y + h - 32, "#14181c", 34, 32);
+      px(c, x + w / 2 - 12, y + h - 37, "#14181c", 24, 6);
+      px(c, x + w / 2 - 14, y + h - 9, "#3fb6d8", 28, 9);
+      px(c, x + w / 2 - 8, y + h - 7, "#bff2ff", 7, 2);
+      px(c, x + w / 2 + 3, y + h - 4, "#bff2ff", 6, 1);
+      for (const fx of [-11, 4, 11]) {
+        px(c, x + w / 2 + fx, y + h - 22, "#8fe4f0", 2, 2);
+        px(c, x + w / 2 + fx, y + h - 17, "#e8e2ff", 1, 1);
+      }
+      lantern(c, x + w / 2 - 25, y + h - 26);
+      lantern(c, x + w / 2 + 22, y + h - 26);
+    },
+    yard(c, x, y, w, h) {
+      px(c, x, y, "#a98d60", w, h);
+      for (let i = 0; i < 90; i++) px(c, x + hash(i, 7) * (w - 3), y + hash(i, 8) * (h - 3), "#8a7048", 3, 1);
+      for (let i = x; i < x + w; i += 12) {
+        px(c, i + 2, y - 3, "#6b4a2b", 3, 9);
+        px(c, i + 2, y + h - 7, "#6b4a2b", 3, 9);
+      }
+      px(c, x, y, "#8a6238", w, 2);
+      px(c, x, y + h - 3, "#8a6238", w, 2);
+      for (const [dx, dy] of [[24, 30], [60, 62], [112, 34], [140, 70]]) {
+        px(c, x + dx, y + dy, "#5a3a24", 5, 20);
+        px(c, x + dx - 6, y + dy + 5, "#5a3a24", 17, 3);
+        px(c, x + dx - 1, y + dy - 6, "#c9a46a", 7, 7);
+        px(c, x + dx, y + dy + 9, "#b8261c", 5, 3);
+      }
+      px(c, x + w - 30, y + 8, "#5a3a24", 24, 3);
+      for (let i = 0; i < 4; i++) {
+        px(c, x + w - 28 + i * 6, y + 3, "#d8dccf", 1, 22);
+        px(c, x + w - 29 + i * 6, y + 2, "#e7e1c8", 3, 4);
+      }
+    },
+    market(c, x, y, w, h) {
+      for (const [dx, dy, col] of [[0, 14, "#b8261c"], [58, 10, "#1f6a8a"], [22, 46, "#8a6a1a"]]) {
+        const sx = x + dx, sy = y + dy;
+        px(c, sx + 3, sy, "#4a321c", 2, 30);
+        px(c, sx + 45, sy, "#4a321c", 2, 30);
+        px(c, sx + 1, sy + 18, "#8a6238", 48, 5);
+        px(c, sx + 2, sy + 23, "#6b4a2b", 46, 8);
+        for (let i = 0; i < 10; i++) px(c, sx + i * 5, sy - 2 + i % 2, i % 2 ? "#e9dcb5" : col, 5, 11);
+        for (let i = 0; i < 6; i++) px(c, sx + 6 + i * 7, sy + 15, ["#e2b64a", "#6dbd8f", "#d8cfae", "#c8392b", "#8fb4d8", "#c9a46a"][i], 4, 4);
+      }
+    },
+    farm(c, x, y, w, h) {
+      facade(c, x + 14, y + h - 30, w - 28, 28, "#b59a6a");
+      roof(c, x + 8, y + 8, w - 16, h - 40, "#a9863f", "#7d6128", "#c9a44a");
+      for (const i of [x + 2, x + w - 14]) {
+        px(c, i, y + h - 18, "#c9a44a", 12, 16);
+        px(c, i + 2, y + h - 22, "#e2c86a", 8, 4);
+        px(c, i, y + h - 10, "#7d6128", 12, 2);
+      }
+    }
+  };
+  function wallArt(c, L, gates) {
+    const { x1, y1, x2, y2 } = L.wall;
+    for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) {
+      if (L.obs[y][x] !== O.WALL) continue;
+      const ox = x * T, oy = y * T, vertical = x === x1 || x === x2;
+      px(c, ox, oy - 8, "#77726a", T, T + 8);
+      px(c, ox, oy - 8, "#9a948a", T, 6);
+      for (let r = 0; r < 4; r++) {
+        px(c, ox, oy + r * 4, "#57534b", T, 1);
+        px(c, ox + (r % 2 ? 4 : 11), oy + r * 4, "#57534b", 1, 4);
+      }
+      if (!vertical || y % 2 === 0) {
+        px(c, ox + 2, oy - 12, "#8a857b", 5, 5);
+        px(c, ox + 10, oy - 12, "#8a857b", 5, 5);
+      }
+      px(c, ox, oy + 15, "#3f3d38", T, 1);
+    }
+    const tower = (tx, ty) => {
+      const ox = tx * T - 8, oy = ty * T - 20;
+      px(c, ox, oy + 8, "#6c675c", 32, 28);
+      px(c, ox + 3, oy + 12, "#4a4640", 26, 1);
+      px(c, ox + 3, oy - 6, "#9c2a1e", 3, 14);
+      px(c, ox + 26, oy - 6, "#9c2a1e", 3, 14);
+      px(c, ox + 2, oy + 6, "#8a6238", 28, 3);
+      roof(c, ox - 2, oy - 18, 36, 12);
+      lantern(c, ox + 14, oy - 4);
+    };
+    for (const [tx, ty] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) tower(tx, ty);
+    for (const g of gates) {
+      tower(g.x - 3, g.y);
+      tower(g.x + 3, g.y);
+      const ox = (g.x - 2) * T, oy = g.y * T;
+      px(c, ox + 10, oy - 18, "#9c2a1e", 5, 32);
+      px(c, ox + 65, oy - 18, "#9c2a1e", 5, 32);
+      roof(c, ox + 4, oy - 34, 72, 13, "#24504a", "#163631", "#e2b64a");
+      px(c, ox + 24, oy - 18, "#2a1a10", 32, 10);
+      px(c, ox + 27, oy - 15, "#e2b64a", 26, 3);
+    }
+  }
+  function paintStatic(L, village) {
+    const cv = document.createElement("canvas");
+    cv.width = L.W * T;
+    cv.height = L.H * T;
+    const c = cv.getContext("2d");
+    for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) ground(c, L, x, y);
+    for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) if (L.obs[y][x] >= O.TREE) plant(c, L.obs[y][x], x, y);
+    px(c, 43 * T, 31 * T, "#57534b", 24, 16);
+    px(c, 43 * T + 3, 31 * T + 3, "#21506f", 18, 8);
+    px(c, 43 * T + 1, 31 * T - 12, "#5a3a24", 2, 14);
+    px(c, 43 * T + 21, 31 * T - 12, "#5a3a24", 2, 14);
+    roof(c, 43 * T - 3, 31 * T - 20, 30, 9);
+    wallArt(c, L, village.gates);
+    for (const b of village.buildings) STYLES[b.style](c, b.x * T, b.y * T, b.w * T, b.h * T);
+    return cv;
+  }
+
+  // ui/map/sprites.js
+  var px2 = (c, x, y, col, w = 1, h = 1) => {
+    c.fillStyle = col;
+    c.fillRect(x, y, w, h);
+  };
+  var shadow = (c, x, y, w = 12) => px2(c, x - w / 2, y - 1, "rgba(0,0,0,.30)", w, 3);
+  var LOOKS = {
+    player: { robe: "#1f7a63", dark: "#0f4a3b", hair: "#14161c", band: "#4a8fe0" },
+    elder: { robe: "#6a2430", dark: "#431019", hair: "#d8d8d8", beard: true, trim: "#e2b64a" },
+    leader: { robe: "#2a2450", dark: "#161233", hair: "#33303a", beard: true, trim: "#e2b64a", crown: true },
+    guard: { robe: "#44505c", dark: "#2b333c", hair: "#1b1a22", band: "#b8261c", spear: true, armor: true }
+  };
+  var VILLAGERS = ["#2a6f8f", "#8f3a45", "#5d7a34", "#8a6a2a", "#6a4f99", "#3f7f6d", "#7a7a86"].map((robe, i) => ({ robe, dark: "#2a2a34", hair: ["#1b1a22", "#3a2a1b", "#2b2b30"][i % 3], band: i % 2 ? "#4a8fe0" : null }));
+  function person(c, x, y, dir, step, look) {
+    x = Math.round(x);
+    y = Math.round(y);
+    shadow(c, x, y);
+    const b = step ? 1 : 0, top = y - 22 - b;
+    px2(c, x - 4, y - 2, "#2a1a10", 3, step === 1 ? 1 : 2);
+    px2(c, x + 1, y - 2, "#2a1a10", 3, step === 2 ? 1 : 2);
+    px2(c, x - 4, top + 9, look.robe, 8, 11);
+    px2(c, x - 5, top + 15, look.robe, 10, 5);
+    px2(c, x - 5, top + 19, look.dark, 10, 1);
+    if (look.armor) {
+      px2(c, x - 4, top + 9, "#7d8894", 8, 6);
+      px2(c, x - 4, top + 11, "#57616c", 8, 1);
+      px2(c, x - 4, top + 13, "#57616c", 8, 1);
+    }
+    if (dir !== 2) px2(c, x + 4, top + 10, look.dark, 3, 7);
+    if (dir !== 3) px2(c, x - 7, top + 10, look.dark, 3, 7);
+    if (dir === 0) {
+      px2(c, x - 2, top + 9, "#efe8d6", 1, 3);
+      px2(c, x - 1, top + 11, "#efe8d6", 1, 2);
+      px2(c, x + 1, top + 9, "#efe8d6", 1, 3);
+      px2(c, x, top + 11, "#efe8d6", 1, 2);
+    }
+    px2(c, x - 4, top + 14, look.trim || "#d9c07a", 8, 2);
+    if (dir !== 1) px2(c, x + (dir === 2 ? -3 : 1), top + 16, "#c87a3a", 2, 3);
+    px2(c, x - 3, top + 3, "#e8c39e", 6, 6);
+    px2(c, x - 4, top + 1, look.hair, 8, 3);
+    px2(c, x - 2, top - 2, look.hair, 4, 3);
+    px2(c, x - 3, top - 1, look.trim || "#c9a44a", 6, 1);
+    if (dir === 1) px2(c, x - 4, top + 3, look.hair, 8, 6);
+    else {
+      const off = dir === 2 ? -1 : dir === 3 ? 1 : 0;
+      if (dir !== 3) px2(c, x - 2 + off, top + 5, "#1b1f24");
+      if (dir !== 2) px2(c, x + 1 + off, top + 5, "#1b1f24");
+      px2(c, dir === 3 ? x - 4 : x - 4, top + 3, look.hair, dir === 3 ? 2 : 1, 5);
+      px2(c, x + (dir === 2 ? 2 : 3), top + 3, look.hair, dir === 2 ? 2 : 1, 5);
+    }
+    if (look.band) px2(c, x - 4, top + 2, look.band, 8, 1);
+    if (look.beard && dir !== 1) {
+      px2(c, x - 2, top + 7, "#e4e4e4", 4, 3);
+      px2(c, x - 1, top + 10, "#e4e4e4", 2, 2);
+    }
+    if (look.crown) px2(c, x - 2, top - 4, "#e2b64a", 4, 2);
+    if (look.spear) {
+      px2(c, x + 8, top - 6, "#6b4a2b", 1, 28);
+      px2(c, x + 7, top - 10, "#d8dccf", 3, 4);
+      px2(c, x + 7, top - 6, "#b8261c", 3, 2);
+    }
+  }
+  function beast(c, x, y, def, left, t) {
+    x = Math.round(x);
+    y = Math.round(y);
+    const col = def.color, s = def.king === 2 ? 2 : def.king ? 1.5 : 1, f = left ? -1 : 1;
+    const r = (dx, dy, w, h, k = col) => px2(c, Math.round(x + (f > 0 ? dx : -dx - w) * s), Math.round(y + dy * s), k, Math.ceil(w * s), Math.ceil(h * s));
+    shadow(c, x, y, 18 * s);
+    const hop = Math.floor(t * 4) % 2;
+    if (def.sprite === "snake") {
+      for (let i = 0; i < 6; i++) r(-10 + i * 3, -4 + Math.round(Math.sin(t * 6 + i) * 1.5), 4, 3);
+      r(7, -8, 5, 4);
+      r(10, -7, 1, 1, "#ff5040");
+      r(12, -6, 3, 1, "#ff5040");
+      return;
+    }
+    if (def.sprite === "toad") {
+      r(-8, -9 - hop, 16, 8);
+      r(-10, -4, 4, 4);
+      r(6, -4, 4, 4);
+      r(3, -13 - hop, 4, 4);
+      r(-4, -13 - hop, 4, 4);
+      r(4, -12 - hop, 2, 2, "#ffd45a");
+      r(-3, -12 - hop, 2, 2, "#ffd45a");
+      r(-4, -3 - hop, 9, 2, "#c9d86a");
+      return;
+    }
+    r(-9, -11, 15, 7);
+    r(4, -14, 7, 7);
+    r(-8, -4, 3, 4 - hop);
+    r(-4, -4, 3, 3 + hop);
+    r(1, -4, 3, 4 - hop);
+    r(4, -4, 3, 3 + hop);
+    if (def.sprite === "boar") {
+      r(10, -10, 4, 3, "#8a6a5a");
+      r(12, -8, 2, 3, "#f2ead0");
+      r(-9, -13, 13, 2, "#3a2a1b");
+      r(8, -12, 1, 1, "#ff5040");
+      r(4, -16, 2, 3);
+    } else {
+      r(10, -11, 4, 3);
+      r(4, -17, 2, 3);
+      r(8, -17, 2, 3);
+      r(-14, -13 + hop, 6, 3);
+      r(8, -12, 2, 1, def.king ? "#8fe4ff" : "#ffd45a");
+      r(-7, -9, 11, 1, "#ffffff33");
+      if (def.king) for (let i = 0; i < 3; i++) r(-6 + i * 4, -14 - (Math.floor(t * 9) + i) % 3, 1, 3, "#8fe4ff");
+    }
+  }
+  function bug(c, x, y, col, weak) {
+    px2(c, x + 1, y + 3, "#14181c", 8, 1);
+    px2(c, x + 2, y, col, 6, 5);
+    px2(c, x + 3, y - 1, col, 4, 1);
+    px2(c, x + 3, y + 1, "#ffffff55", 2, 1);
+    for (const [dx, dy] of [[0, 1], [8, 1], [0, 4], [8, 4]]) px2(c, x + dx, y + dy, "#14181c", 2, 1);
+    if (weak) px2(c, x + 2, y + 6, "#e0735f", 6, 1);
+  }
+
+  // ui/map.js
+  var WALK_TILES_PER_WATCH = 40;
+  var MV = /* @__PURE__ */ (() => {
+    let L, village, stat, cv, ctx, vw = 0, vh = 0, zoom = 2, dpr = 1, api = null, near = null;
+    let keys = {}, villagers = [], beasts = [], facing = 0, moving = false, anim = 0, last = 0, walked = 0, lastSave = 0, calm = 0, world = null;
+    function init(a) {
+      api = a;
+      village = D.village;
+      L = buildLayout(village);
+      stat = paintStatic(L, village);
+      cv = document.getElementById("mapcv");
+      ctx = cv.getContext("2d");
+      window.addEventListener("resize", resize);
+      bindInput();
+      resize();
+      requestAnimationFrame(loop);
+    }
+    function resize() {
+      const box = document.getElementById("mapview");
+      if (!box || box.hidden || !cv) return;
+      const top = document.getElementById("top").offsetHeight, nav = document.getElementById("tabs").offsetHeight;
+      box.style.top = top + "px";
+      box.style.bottom = nav + "px";
+      dpr = Math.min(3, window.devicePixelRatio || 1);
+      vw = window.innerWidth;
+      vh = Math.max(200, window.innerHeight - top - nav);
+      zoom = vw < 700 ? 2 : 3;
+      cv.width = Math.round(vw * dpr);
+      cv.height = Math.round(vh * dpr);
+      cv.style.width = vw + "px";
+      cv.style.height = vh + "px";
+    }
+    const start2 = () => L.door(village.buildings.find((b) => b.id === "home"));
+    function sync() {
+      const S2 = api.G();
+      if (!S2.pos || L.blocked(Math.floor(S2.pos.x / T), Math.floor(S2.pos.y / T))) S2.pos = start2();
+      if (world === S2) return;
+      world = S2;
+      calm = 2;
+      const spots = village.buildings.filter((b) => b.label).map((b) => ({ x: Math.floor(b.x + b.w / 2), y: b.y + b.h + 1 }));
+      villagers = S2.npcs.map((n, i) => {
+        const h = spots[i % spots.length];
+        return walker(h.x + i % 5 - 2, h.y, { i, look: n.job === "guard" ? { ...LOOKS.guard, spear: false } : VILLAGERS[i % VILLAGERS.length] });
+      });
+      beasts = [];
+      village.areas.forEach((a, k) => {
+        const zone = D.zones[a.zone];
+        for (let j = 0; j < 4; j++) spawnBeast(a, zone, k * 10 + j);
+      });
+    }
+    function freeTile(a, seed2) {
+      for (let k = 0; k < 60; k++) {
+        const x = a.x1 + Math.floor(hash(seed2, k, 1) * (a.x2 - a.x1 + 1)), y = a.y1 + Math.floor(hash(seed2, k, 2) * (a.y2 - a.y1 + 1));
+        if (!L.blocked(x, y)) return { x, y };
+      }
+      return { x: 48, y: a.y1 < 16 ? 10 : 70 };
+    }
+    function spawnBeast(area, zone, seed2, delay = 0) {
+      const total = zone.beasts.reduce((s, b) => s + b[1], 0);
+      let r = hash(seed2, 7, 3) * total, id = zone.beasts[0][0];
+      for (const [b, w] of zone.beasts) if ((r -= w) < 0) {
+        id = b;
+        break;
+      }
+      const p2 = freeTile(area, seed2);
+      beasts.push({ ...walker(p2.x, p2.y, {}), id, area, seed: seed2, sleep: delay });
+    }
+    const walker = (tx, ty, extra) => {
+      let x = tx, y = ty;
+      if (L.blocked(x, y)) {
+        x = 48;
+        y = 37;
+      }
+      return { x: x * T + 8, y: y * T + 14, tx: x * T + 8, ty: y * T + 14, home: [x, y], wait: Math.random() * 2, dir: 0, step: 0, ...extra };
+    };
+    function stroll(w, dt, speed, radius) {
+      if (Math.hypot(w.tx - w.x, w.ty - w.y) > 1) {
+        const a = Math.atan2(w.ty - w.y, w.tx - w.x);
+        w.x += Math.cos(a) * speed * dt;
+        w.y += Math.sin(a) * speed * dt;
+        w.step = 1 + Math.floor(performance.now() / 180) % 2;
+        w.dir = Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Math.cos(a) < 0 ? 2 : 3 : Math.sin(a) < 0 ? 1 : 0;
+        return;
+      }
+      w.step = 0;
+      w.wait -= dt;
+      if (w.wait > 0) return;
+      w.wait = 1 + Math.random() * 3;
+      const nx = Math.floor(w.x / T) + Math.floor(Math.random() * 3) - 1, ny = Math.floor(w.y / T) + Math.floor(Math.random() * 3) - 1;
+      if (!L.blocked(nx, ny) && Math.hypot(nx - w.home[0], ny - w.home[1]) <= radius) {
+        w.tx = nx * T + 8;
+        w.ty = ny * T + 14;
+      }
+    }
+    const canStand = (x, y) => ![[-4, 0], [4, 0], [-4, -4], [4, -4]].some(([dx, dy]) => L.blocked(Math.floor((x + dx) / T), Math.floor((y + dy) / T)));
+    const trovePos = (inh) => {
+      const a = village.areas.find((x) => x.zone === inh.zone), p2 = freeTile(a, 1e3 + inh.id);
+      return { x: p2.x * T + 8, y: p2.y * T + 12 };
+    };
+    function update(dt) {
+      const S2 = api.G();
+      if (!S2.alive) return;
+      sync();
+      const p2 = S2.pos;
+      let dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), dy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+      moving = !!(dx || dy);
+      if (moving) {
+        if (dx && dy) {
+          dx *= 0.7071;
+          dy *= 0.7071;
+        }
+        const speed = (keys.run ? 120 : 84) * dt, ox = p2.x, oy = p2.y;
+        if (canStand(p2.x + dx * speed, p2.y)) p2.x += dx * speed;
+        if (canStand(p2.x, p2.y + dy * speed)) p2.y += dy * speed;
+        facing = Math.abs(dx) > Math.abs(dy) ? dx < 0 ? 2 : 3 : dy < 0 ? 1 : 0;
+        anim += dt * 9;
+        walked += Math.hypot(p2.x - ox, p2.y - oy) / T;
+        if (walked >= WALK_TILES_PER_WATCH) {
+          walked = 0;
+          api.walk();
+        }
+        if (performance.now() - lastSave > 2500) {
+          lastSave = performance.now();
+          api.save();
+        }
+      }
+      for (const v of villagers) if (S2.npcs[v.i].alive) stroll(v, dt, 22, 6);
+      calm = Math.max(0, calm - dt);
+      for (const b of beasts) {
+        if (b.sleep > 0) {
+          b.sleep -= dt;
+          continue;
+        }
+        const def = D.beasts[b.id], d = Math.hypot(p2.x - b.x, p2.y - b.y);
+        if (d < 70 && calm <= 0 && !L.inside(Math.floor(p2.x / T), Math.floor(p2.y / T))) {
+          const nx = b.x + (p2.x - b.x) / d * 34 * dt, ny = b.y + (p2.y - b.y) / d * 34 * dt;
+          if (canStand(nx, ny)) {
+            b.x = b.tx = nx;
+            b.y = b.ty = ny;
+            b.step = 1;
+            b.dir = p2.x < b.x ? 2 : 3;
+          }
+        } else stroll(b, dt, 16, 5);
+        if (d < 14 && calm <= 0 && !api.busy()) {
+          keys = {};
+          calm = 4;
+          b.sleep = 90;
+          const spot = freeTile(b.area, b.seed + 500);
+          b.x = b.tx = spot.x * T + 8;
+          b.y = b.ty = spot.y * T + 14;
+          b.home = [spot.x, spot.y];
+          api.ambush(def.id);
+          return;
+        }
+      }
+      findNear(S2, p2);
+    }
+    function findNear(S2, p2) {
+      near = null;
+      let best = 1e9;
+      const offer = (x, y, range, item) => {
+        const d = Math.hypot(p2.x - x, p2.y - y);
+        if (d < range && d < best) {
+          best = d;
+          near = { x, y, ...item };
+        }
+      };
+      for (const b of village.buildings) if (b.label) {
+        const d = L.door(b);
+        offer(d.x, d.y, b.id === "training" || b.id === "market" ? 30 : 24, { kind: "place", id: b.id, label: b.label });
+      }
+      for (const g of village.gates) offer(g.x * T + 8, g.y * T + 12, 34, { kind: "place", id: "gate", label: S2.tide.state === "active" ? "دافع عن السور" : g.label });
+      for (const v of villagers) if (S2.npcs[v.i].alive) offer(v.x, v.y, 20, { kind: "npc", i: v.i, label: S2.npcs[v.i].name });
+      for (const inh of S2.inh) if (inh.known) {
+        const t = trovePos(inh);
+        offer(t.x, t.y, 30, { kind: "inh", id: inh.id, label: inh.owner });
+      }
+      const zone = L.zoneAt(Math.floor(p2.x / T), Math.floor(p2.y / T));
+      if (!near && zone) near = { kind: "zone", id: zone, label: `فتّش ${D.zones[zone].name}` };
+    }
+    function draw() {
+      const S2 = api.G();
+      if (!S2.pos) return;
+      const p2 = S2.pos, t = performance.now() / 1e3, z = zoom * dpr, W = cv.width / z, H = cv.height / z;
+      const camX = Math.round(Math.max(0, Math.min(L.W * T - W, p2.x - W / 2)) * z) / z, camY = Math.round(Math.max(0, Math.min(L.H * T - H, p2.y - H / 2 - 8)) * z) / z;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#0b0e10";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.setTransform(z, 0, 0, z, -camX * z, -camY * z);
+      ctx.drawImage(stat, 0, 0);
+      const seen = (x, y) => x > camX - 40 && x < camX + W + 40 && y > camY - 40 && y < camY + H + 50;
+      const list = [];
+      const add = (x, y, f) => {
+        if (seen(x, y)) list.push({ y, f });
+      };
+      for (const v of villagers) if (S2.npcs[v.i].alive) add(v.x, v.y, () => person(ctx, v.x, v.y, v.dir, v.step, v.look));
+      for (const g of village.gates) for (const side of [-1, 1]) {
+        const x = g.x * T + 8 + side * 20, y = g.y * T + (g.y > 40 ? -2 : 26);
+        add(x, y, () => person(ctx, x, y, 0, 0, LOOKS.guard));
+      }
+      add(45 * T, 28 * T, () => person(ctx, 45 * T, 28 * T, 0, 0, LOOKS.elder));
+      add(53 * T, 28 * T, () => person(ctx, 53 * T, 28 * T, 0, 0, LOOKS.elder));
+      add(48 * T + 8, 28 * T + 4, () => person(ctx, 48 * T + 8, 28 * T + 4, 0, 0, LOOKS.leader));
+      for (const b of beasts) if (b.sleep <= 0 || Math.hypot(p2.x - b.x, p2.y - b.y) > 90) add(b.x, b.y, () => beast(ctx, b.x, b.y, D.beasts[b.id], b.dir === 2, t + b.seed));
+      if (S2.tide.state === "active") for (const g of village.gates) for (let i = 0; i < 16; i++) {
+        const x = g.x * T + 8 + (i - 8) * 26 + Math.sin(t * 2 + i) * 7, y = g.y * T + (g.y > 40 ? 38 : -20) + i % 3 * 12 + Math.sin(t * 5 + i) * 3;
+        add(x, y, () => beast(ctx, x, y, D.beasts[i % 7 === 3 ? "WOLF_100" : "WOLF"], i % 2 === 0, t + i));
+      }
+      for (const inh of S2.inh) if (inh.known) {
+        const s = trovePos(inh);
+        add(s.x, s.y, () => {
+          ctx.fillStyle = `rgba(160,220,255,${0.25 + 0.2 * Math.sin(t * 3)})`;
+          ctx.fillRect(s.x - 9, s.y - 26, 18, 28);
+          ctx.fillStyle = "#dff6ff";
+          ctx.fillRect(s.x - 3, s.y - 14, 6, 12);
+          ctx.fillStyle = "#3f7390";
+          ctx.fillRect(s.x - 1, s.y - 11, 2, 6);
+        });
+      }
+      if (S2.alive) add(p2.x, p2.y, () => person(ctx, p2.x, p2.y, facing, moving ? 1 + Math.floor(anim) % 2 : 0, LOOKS.player));
+      list.sort((a, b) => a.y - b.y).forEach((o) => o.f());
+      if (near && near.kind !== "zone") {
+        const ny = near.y - (near.kind === "npc" ? 34 : 30) + Math.sin(t * 6) * 1.5;
+        ctx.fillStyle = "#ffe08a";
+        for (let i = 0; i < 4; i++) ctx.fillRect(near.x - 3 + i, ny + i, 7 - i * 2, 1);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const part = calendar(S2.watch).part, tint = [["rgba(255,150,80,.12)", "rgba(0,0,0,0)", "rgba(120,60,150,.22)", "rgba(8,14,48,.46)"][PARTS.indexOf(part)]];
+      ctx.fillStyle = tint[0];
+      ctx.fillRect(0, 0, vw, vh);
+      if (S2.tide.state === "active") {
+        ctx.fillStyle = `rgba(170,20,10,${0.1 + 0.07 * Math.sin(t * 3)})`;
+        ctx.fillRect(0, 0, vw, vh);
+      }
+      const screen = (x, y) => [(x - camX) * zoom, (y - camY) * zoom];
+      for (const b of village.buildings) if (b.label) {
+        const d = L.door(b);
+        if (seen(d.x, d.y) && near?.id !== b.id) {
+          const [sx, sy] = screen(d.x, b.y * T + 6);
+          if (sy > 108) text(b.label, sx, sy, 12, "#f4e6bc");
+        }
+      }
+      if (near && near.kind === "npc") {
+        const [sx, sy] = screen(near.x, near.y - 36);
+        text(near.label, sx, sy, 12, "#ffffff");
+      }
+      hud(S2, part);
+    }
+    function text(str, x, y, size, color, align = "center", boxed = true) {
+      ctx.font = `600 ${size}px system-ui, "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif`;
+      ctx.direction = "rtl";
+      ctx.textAlign = align;
+      ctx.textBaseline = "middle";
+      if (boxed) {
+        const w = ctx.measureText(str).width + 10, left = align === "center" ? x - w / 2 : align === "right" ? x - w + 5 : x - 5;
+        ctx.fillStyle = "rgba(10,14,16,.74)";
+        ctx.fillRect(left, y - size * 0.8, w, size * 1.6);
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(str, x, y);
+    }
+    function hud(S2, part) {
+      const s = status(S2), p2 = S2.p;
+      const bars = [["صحة", p2.hp / s.hpMax, "#c8392b", Math.floor(p2.hp)], ["جوهر", p2.essence / Math.max(1, s.pool), "#3fb6d8", Math.floor(p2.essence)], ["تراكم", s.accPct / 100, "#e0b23a", s.accPct + "%"]];
+      ctx.fillStyle = "rgba(10,14,16,.78)";
+      ctx.fillRect(vw - 176, 6, 170, 66);
+      bars.forEach(([name, frac, col, val], i) => {
+        const y = 17 + i * 21;
+        text(name, vw - 12, y, 12, "#d8dccf", "right", false);
+        ctx.fillStyle = "#2b3036";
+        ctx.fillRect(vw - 132, y - 5, 76, 10);
+        const w = 76 * Math.max(0, Math.min(1, frac));
+        ctx.fillStyle = col;
+        ctx.fillRect(vw - 56 - w, y - 5, w, 10);
+        text(String(val), vw - 170, y, 11, "#d8dccf", "left", false);
+      });
+      text(part, 30, 18, 13, "#f4e6bc");
+      text(tideText(S2, daysUntil(S2)), 8, 42, 12, S2.tide.state === "calm" ? "#d8dccf" : "#ff9a86", "left");
+      const worn = equippedGu(S2), by = vh - 30;
+      worn.forEach((g, i) => {
+        const x = vw / 2 + (worn.length / 2 - i - 1) * 30;
+        ctx.fillStyle = g.uid === S2.p.vital ? "#e2b64a" : "#394149";
+        ctx.fillRect(x, by, 26, 24);
+        ctx.fillStyle = "#171d21";
+        ctx.fillRect(x + 2, by + 2, 22, 20);
+        ctx.save();
+        ctx.translate(x + 3, by + 5);
+        ctx.scale(2, 2);
+        bug(ctx, 0, 0, D.paths[species(g).path].color, isWeak(g));
+        ctx.restore();
+      });
+      if (near) text(`A: ${near.label}`, vw / 2, 92, 14, "#ffe8a8");
+    }
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      const box = document.getElementById("mapview");
+      if (!box || box.hidden || document.hidden || !api.G()) {
+        last = ts;
+        return;
+      }
+      const dt = Math.min(0.05, (ts - last) / 1e3 || 0);
+      last = ts;
+      if (document.getElementById("modal").hidden) update(dt);
+      draw();
+    }
+    function press() {
+      if (near && api.G().alive && !api.busy()) {
+        keys = {};
+        api.interact(near);
+      }
+    }
+    function bindInput() {
+      const map = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right", ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", Shift: "run" };
+      addEventListener("keydown", (e) => {
+        if (api.tab() !== "map" || !document.getElementById("modal").hidden) return;
+        if (map[e.key]) {
+          keys[map[e.key]] = true;
+          e.preventDefault();
+        } else if (["e", "E", " ", "Enter"].includes(e.key)) {
+          e.preventDefault();
+          press();
+        }
+      });
+      addEventListener("keyup", (e) => {
+        if (map[e.key]) keys[map[e.key]] = false;
+      });
+      addEventListener("blur", () => {
+        keys = {};
+      });
+      for (const b of document.querySelectorAll("[data-pad]")) {
+        const k = b.dataset.pad, on = (e) => {
+          e.preventDefault();
+          keys[k] = true;
+        }, off = (e) => {
+          e.preventDefault();
+          keys[k] = false;
+        };
+        b.addEventListener("pointerdown", on);
+        b.addEventListener("pointerup", off);
+        b.addEventListener("pointercancel", off);
+        b.addEventListener("pointerleave", off);
+        b.addEventListener("contextmenu", (e) => e.preventDefault());
+      }
+      document.getElementById("padA").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        press();
+      });
+    }
+    function connected() {
+      const s = start2(), first = [Math.floor(s.x / T), Math.floor(s.y / T)], seen = /* @__PURE__ */ new Map([[first.join(), first]]), queue = [first];
+      while (queue.length) {
+        const [x, y] = queue.pop();
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const n = [x + dx, y + dy], k = n.join();
+          if (!seen.has(k) && !L.blocked(...n)) {
+            seen.set(k, n);
+            queue.push(n);
+          }
+        }
+      }
+      return [...seen.values()];
+    }
+    function spotOf(id) {
+      const b = village.buildings.find((x) => x.id === id);
+      if (b) return L.door(b);
+      const g = village.gates.find((x) => x.id === id);
+      if (g) return { x: g.x * T + 8, y: g.y * T + 12 };
+      const a = village.areas.find((x) => x.zone === id), cx = (a.x1 + a.x2) / 2, cy = (a.y1 + a.y2) / 2;
+      const best = connected().filter(([x, y]) => L.zoneAt(x, y) === id).sort((p2, q) => Math.hypot(p2[0] - cx, p2[1] - cy) - Math.hypot(q[0] - cx, q[1] - cy))[0];
+      return { x: best[0] * T + 8, y: best[1] * T + 14 };
+    }
+    function travel(id) {
+      const S2 = api.G(), to = spotOf(id);
+      const watches = Math.floor(Math.hypot(to.x - S2.pos.x, to.y - S2.pos.y) / T / WALK_TILES_PER_WATCH);
+      S2.pos = to;
+      calm = 2;
+      return watches;
+    }
+    return { init, resize, travel, getNear: () => near };
+  })();
+
+  // ui/windows.js
+  var $ = (s) => document.querySelector(s);
+  var TABS = [["map", "الخريطة"], ["self", "أنت"], ["clan", "العشيرة"], ["market", "السوق"], ["log", "السجل"]];
+  function renderHeader(S2, toast2) {
+    const s = status(S2);
+    $("#top").innerHTML = `<div class="brand"><b>صعود الغو <small>${num("v0.3.1")}</small></b><span>النقد ${num(money(S2.cash))}</span></div>
+    <div class="sub"><span>${fmt(s.date)}</span><span class="${S2.tide.state === "calm" ? "" : "alarm"}">${fmt(tideText(S2))}</span></div>
+    <div id="toast" ${!toast2.text ? "hidden" : ""} class="${toast2.err ? "err" : ""}" role="status" aria-live="polite">${fmt(toast2.text || "")}</div>`;
+  }
+  function renderTabs(tab2) {
+    $("#tabs").innerHTML = TABS.map(([id, name]) => `<button data-tab="${id}" ${tab2 === id ? 'aria-current="page"' : ""}>${name}</button>`).join("");
+  }
+  function ask(title, body, buttons, onPick = () => {
+  }) {
+    const m = $("#modal");
+    m.hidden = false;
+    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${title}"><h3>${title}</h3>${body}<div class="stack">${buttons.map((b, i) => `<button class="${b.cls || ""}" data-i="${i}">${fmt(b.label)}</button>`).join("")}</div></div>`;
+    m.onclick = (e) => {
+      const b = e.target.closest("button[data-i]");
+      if (!b) return;
+      m.hidden = true;
+      onPick(buttons[+b.dataset.i].value);
+    };
+    m.querySelector("button").focus();
+  }
+
+  // ui/self.js
+  var COMBAT = { ATTACK: "هجوم", PIERCE: "يخترق الدفاع", DRAIN: "يهاجم ويشفيك", DOT: "ضرر مستمر", GUARD: "يقلل الضرر", HEAL: "شفاء", MOVE: "حركة", FEEDER: "مساعد: يبطئ جوع بقية الغو", FORTUNE: "مساعد: صيد أفضل", PURIFY: "تنقية" };
+  var TEMPER = { docile: "وديع", timid: "خجول", voracious: "شره", stubborn: "عنيد", fierce: "شرس" };
+  function guDetail(S2, g) {
+    const s = species(g), c = s.combat;
+    const evo = s.evolvesTo.map((id) => D.gu[id].name).join("، ") || "لا يُعرف";
+    const uses = usingGu(s.id).map((r) => D.gu[r.output].name).join("، ") || "لا يُعرف";
+    const rows = [
+      ["الرتبة", s.rank],
+      ["المسار", D.paths[s.path].name],
+      ["الطعام", D.materialById[s.food].name],
+      ["فترة الإطعام", count(s.feedingInterval, "day")],
+      ["العمر", `${g.age} من ${count(s.lifespanDays, "day", true)}`],
+      ["تكلفة الجوهر", s.essenceCost],
+      ["علامات الداو لكل استعمال", s.daoMarks],
+      ["القيمة", money(listingPrice(S2, g))],
+      ["في البرية", `${S2.wild[s.id] || 0} من ${S2.wildBase[s.id] || 0}`],
+      ["الطبع", TEMPER[s.temperament]],
+      ["في القتال", COMBAT[c.kind] + (c.power ? ` · القوة ${c.power} · المدى ${c.range}` : "")],
+      ["يتطور إلى", evo],
+      ["يدخل في صقل", uses],
+      ["الألفة", g.bond]
+    ];
+    return `<p class="small">${fmt(s.description)}</p><table>${rows.map((r) => `<tr><th>${r[0]}</th><td>${fmt(r[1])}</td></tr>`).join("")}</table>`;
+  }
+  function guCard(S2, g) {
+    const s = species(g), worn = S2.p.equipped.includes(g.uid), vital = g.uid === S2.p.vital;
+    const badges = (vital ? '<span class="badge gold">غو الروح</span>' : "") + (isWeak(g) ? '<span class="badge">ضعيف</span>' : "") + (!obeys(g) ? '<span class="badge">عاصٍ</span>' : "") + (lifeLeft(g) < 90 ? '<span class="badge">يحتضر</span>' : "");
+    return `<div class="gu ${worn ? "worn" : ""}"><div class="row"><span><b>${guName(g)}</b>${badges}</span><span>${pathBadge(s.path)} ${fmt("رتبة " + s.rank)}</span></div>
+    <div class="lab small"><span>الجوع · يأكل ${D.materialById[s.food].name}</span>${num(Math.floor(g.hunger / 10) + "%")}</div>
+    <div class="bar hunger"><i style="width:${g.hunger / 10}%"></i></div>
+    <div class="small">${fmt(`${worn ? "في الفتحة" : "في الكيس"} · الصحة ${pct(g.health, 1e3)}% · بقي من عمره ${count(lifeLeft(g), "day")}`)}</div>
+    ${S2.inv[s.food] > 0 || S2.inv.FEED > 0 ? "" : '<div class="small warn">لا طعام لها في كيسك.</div>'}
+    <div class="btns four">${btn("أطعم", { a: "feed", uid: g.uid })}${btn(worn ? "انزع" : "جهّز", { a: "equip", uid: g.uid }, "", vital)}${btn("تفاصيل", { a: "info", uid: g.uid })}${btn("بع", { a: "sellGu", uid: g.uid }, "", vital)}</div>
+    ${!S2.p.vitalChosen && worn ? btn("اجعله غو روحك (مرة واحدة)", { a: "vital", uid: g.uid }, "wide") : ""}</div>`;
+  }
+  function pathCard(S2) {
+    const p2 = mainPath(S2);
+    if (!p2.id) return card("مسارك", `<p class="small">لا مسار بعد. اختر غو روحك من قائمة الغو: مساره يصير مسارك ويغيّر تأملك وقتالك واختراقك وصقلك.</p>`);
+    const sign = (v) => (v > 0 ? "+" : "") + v;
+    const rows = [
+      ["التأمل", sign(p2.meditate / 10) + "%"],
+      ["ضرر غو المسار", sign(p2.combat / 10) + "%"],
+      ["الاختراق", sign(p2.breakthrough)],
+      ["الصقل", sign(p2.refine)],
+      ["جوهر غو المسار", "-20%"],
+      ["المسارات المعاكسة", p2.opposes.map((id) => D.paths[id].name).join("، ") || "لا شيء"]
+    ];
+    return card(`مسارك: ${p2.name}`, `<p class="small">${p2.desc}</p><table>${rows.map((r) => `<tr><th>${r[0]}</th><td>${fmt(r[1])}</td></tr>`).join("")}</table>`);
+  }
+  function selfView(S2) {
+    const s = status(S2), p2 = S2.p, o = s.odds;
+    const needs = foodNeeded(S2.gu).map((n) => `${n.material.name} ${n.perMoon} (لديك ${S2.inv[n.material.id] || 0})`).join(" · ");
+    const dao = summary(p2).map((d) => `<div class="row small"><span>${d.path.name}</span><span>${fmt(`${count(d.marks, "mark")} · المستوى ${d.level}`)}</span></div>`).join("") || "<p class='small'>لا علامات داو بعد. استعمل الغو في القتال.</p>";
+    const bt = o ? card(
+      `الاختراق: ${num(o.chance.toFixed(1) + "%")}`,
+      `<table>${o.terms.map((t) => `<tr><td>${t[0]}</td><td class="n">${num(t[1].toFixed(1))}</td></tr>`).join("")}<tr><th>الجاهزية</th><td class="n"><b>${num(o.R.toFixed(1))}</b></td></tr><tr><th>شدة المحنة</th><td class="n">${num(o.S.toFixed(1))}</td></tr></table>
+    <p class="small">${s.blocked ? fmt(s.blocked) + "." : fmt("جاهز. الفشل يضيّع 30% من التراكم ويزيد الشوائب ويفرغ الجوهر.")}</p>${btn("حاول الاختراق", { a: "breakthrough" }, "main wide", !!s.blocked)}`
+    ) : "";
+    return card(
+      `${titleOf(S2).name} · ${fmt(`الرتبة ${p2.rank}`)} · المرحلة ${s.stageName} · موهبة ${num(s.grade)}`,
+      `<p class="small">جوهر ${ESSENCE[p2.rank]}</p>${meter("الصحة", p2.hp, s.hpMax, "hp")}${meter("الجوهر", p2.essence, s.pool)}${meter("التراكم", s.accPct, 100)}
+      <div class="stats"><div class="stat">النقاء<b>${num(p2.purity)}</b></div><div class="stat">الشوائب<b>${num(Math.floor(p2.residue))}</b></div><div class="stat">حساب المحنة<b>${num(S2.tally)}</b></div></div>`
+    ) + card("صرف الوقت", `<div class="btns">${btn("تأمل يوماً", { a: "meditate", n: 4 }, "main")}${btn(fmt("تأمل 10 أيام"), { a: "meditate", n: 40 }, "main")}${btn("امتص حجراً بدائياً", { a: "absorb" })}${btn("استرح يوماً", { a: "rest", n: 4 })}</div>
+      <p class="small">${fmt(`في كيسك: ${count(S2.inv.STONE1 || 0, "stone")}.`)}</p>`) + pathCard(S2) + card(
+      `غوك · الفتحة ${num(`${S2.gu.filter((g) => p2.equipped.includes(g.uid)).length}/${slots(p2)}`)} · المجموع ${num(`${S2.gu.length}/${pouchLimit(p2)}`)}`,
+      `${S2.gu.map((g) => guCard(S2, g)).join("") || "<p class='small'>لا تملك غو. فتّش البرية أو اشتر من السوق.</p>"}
+      <p class="small">${needs ? fmt("الطعام في الشهر: " + needs + ". ") : ""}العلف المخلوط يعوض الطعام الناقص لكنه يشبع أقل.</p>
+      ${btn(`الإطعام التلقائي: ${p2.autoFeed ? "مفعّل" : "متوقف"}`, { a: "autoFeed" }, "wide")}`
+    ) + bt + card("علامات الداو", dao);
+  }
+
+  // ui/market.js
+  function marketView(S2) {
+    const gu = S2.listings.map(({ gu: g, seller }) => {
+      const s = species(g);
+      return `<div class="mk"><div><b>${guName(g)}</b> ${pathBadge(s.path)}<div class="small">${fmt(`رتبة ${s.rank} · بقي ${count(lifeLeft(g), "day")} · البائع: ${seller} · يأكل ${D.materialById[s.food].name}`)}</div></div>
+      <div class="b">${btn("تفاصيل", { a: "info", uid: g.uid })}${btn(`اشتر ${num(money(Math.ceil(listingPrice(S2, g) * 1.1)))}`, { a: "buyGu", uid: g.uid })}</div></div>`;
+    }).join("");
+    const mats = D.materials.map((m) => `<div class="mk"><div><b>${m.name}</b> <span class="small">${fmt(`لديك ${S2.inv[m.id] || 0} · في السوق ${S2.stock[m.id]}`)}</span><div class="small">${fmt(`الشراء ${money(buyPrice(S2, m.id))} · البيع ${money(sellPrice(S2, m.id))}`)}</div></div>
+    <div class="b">${btn(num("+1"), { a: "buy", id: m.id, q: 1 })}${btn(num("+5"), { a: "buy", id: m.id, q: 5 })}${btn("بع", { a: "sell", id: m.id, q: 1 }, "", !(S2.inv[m.id] > 0))}</div></div>`).join("");
+    return card("سوق الغو", (gu || "<p class='small'>لا غو معروض اليوم.</p>") + "<p class='small'>كل نوع يغلو كلما ندر في البرية والسوق، وأثناء المد تغلو غو الدفاع والهجوم.</p>") + card("المواد", mats + "<p class='small'>كل شراء يرفع السعر وكل بيع يخفضه، ويتعدل كل شهر بالعرض والطلب. العشائر وأهل القرية يشترون من المخزون نفسه.</p>");
+  }
+
+  // ui/clan.js
+  function clanView(S2) {
+    const c = S2.clans[homeId()];
+    const places = D.village.buildings.filter((b) => b.label).map((b) => btn(b.label, { a: "go", id: b.id })).join("");
+    const outside = D.village.areas.map((a) => btn(`${D.zones[a.zone].name} ${num("☠" + D.zones[a.zone].danger)}`, { a: "go", id: a.zone })).join("") + btn("البوابة الجنوبية", { a: "go", id: "gate_s" }, S2.tide.state === "active" ? "danger" : "");
+    const people = S2.npcs.map((n, i) => n.alive ? `<div class="mk"><div><b>${n.name}</b> <span class="small">${fmt(`رتبة ${n.rank} · موهبة ${GRADE_NAMES[n.grade]} · ${JOBS[n.job]} · ${money(n.money)} نقد${n.met ? " · يعرفك" : ""}`)}</span>
+    <div class="small">الغو: ${n.gu.map((g) => species(g).name).join("، ") || "لا شيء"}</div></div><div class="b">${btn("نزال", { a: "spar", npc: i })}${btn("قاتل", { a: "challenge", npc: i }, "danger")}</div></div>` : "").join("");
+    const wild = Object.values(D.gu).filter((s) => S2.wildBase[s.id] > 0).map((s) => `<tr><td>${s.name}</td><td>${D.paths[s.path].name}</td><td class="n">${num(`${S2.wild[s.id]}/${S2.wildBase[s.id]}`)}</td></tr>`).join("");
+    return card(`عشيرة ${clanDef(homeId()).name}`, `<p>${titleOf(S2).name} · ${fmt(`الاستحقاق ${S2.me.merit} · الصيت ${S2.me.renown}`)}</p>
+      <p class="small">${fmt(`الحراس ${c.guards} · السور ${c.wall}% · المعنويات ${c.morale}%`)}</p>`) + card("مرافق القرية", `<div class="btns">${places}</div><p class="small">الانتقال السريع يستهلك وقتاً بقدر المسافة.</p>`) + card("خارج السور", `<div class="btns">${outside}</div>`) + card("أهل القرية", people) + card("الغو البري في الجبل", `<table><tr><th>النوع</th><th>المسار</th><th class="n">حي / أصلي</th></tr>${wild}</table>`);
+  }
+
+  // ui/log.js
+  function logView(S2) {
+    const why = S2.why.map((w) => `<div class="why"><b>${fmt(`${w.title}: ${w.result}`)}</b>${w.lines.map((l) => `<div class="row small"><span>${fmt(l[0])}</span><span>${fmt(l[1])}</span></div>`).join("")}</div>`).join("") || "<p class='small'>لا شيء لشرحه بعد.</p>";
+    const events = S2.log.map((l) => `<li><time>${fmt(dateText(l.w))}</time>${fmt(l.text)}</li>`).join("");
+    const lives = S2.ledger.length ? `<table><tr><th>الحياة</th><th>بلغ</th><th>النهاية</th></tr>${S2.ledger.map((l) => `<tr><td>${fmt(l.life)}</td><td>${fmt(`رتبة ${l.rank}، مرحلة ${l.stage}`)}</td><td>${l.cause}</td></tr>`).join("")}</table>` : "<p class='small'>لا حيوات سابقة.</p>";
+    return card("الأحداث", `<ul class="log">${events}</ul>`) + card("لماذا؟ (آخر النتائج)", why) + card("سجل الحيوات", lives) + card("عن اللعبة", `<p class="small">لعبة هواة غير رسمية مستوحاة من عالم Reverend Insanity، بأسماء أصلية. يحفظ التقدم تلقائياً في هذا المتصفح.</p>${btn("تخلَّ عن هذه الحياة", { a: "newlife" }, "danger wide")}`);
+  }
+
+  // ui/combat.js
+  var options = (odds2) => STANCE_NAMES.map((name, stance) => {
+    const e = odds2(stance);
+    return { label: `${name}: فوز ${e.win}% / موت ${e.die}%`, cls: e.die > 25 ? "danger" : "main", value: stance };
+  });
+  var stanceOptions = (S2, target) => options((stance) => estimate(S2, target, stance));
+  var defenceOptions = (S2) => options((stance) => estimateDefence(S2, stance));
+  var about = (n) => `<p class="small">${fmt(`الرتبة ${n.rank} · الموهبة ${GRADE_NAMES[n.grade]} · ${JOBS[n.job]}`)}<br>الغو: ${n.gu.map((g) => species(g).name).join("، ") || "لا شيء"}</p>`;
+  function talk(S2, i, onSpar, onFight) {
+    const n = S2.npcs[i];
+    ask(
+      n.name,
+      about(n),
+      [{ label: "نزال ودي (لا يقتل)", cls: "main", value: "spar" }, { label: "قتال حتى الموت", cls: "danger", value: "fight" }, { label: "انصرف", value: null }],
+      (v) => {
+        if (v === "spar") spar(S2, i, onSpar);
+        else if (v === "fight") challenge(S2, i, onFight);
+      }
+    );
+  }
+  function spar(S2, i, onSpar) {
+    const n = S2.npcs[i];
+    ask(`نزال ودي مع ${n.name}`, about(n), [...STANCE_NAMES.map((label, value) => ({ label, cls: "main", value })), { label: "إلغاء", value: null }], (v) => {
+      if (v !== null) onSpar(v);
+    });
+  }
+  function challenge(S2, i, onFight) {
+    const n = S2.npcs[i];
+    ask(
+      `تقاتل ${n.name} حتى الموت؟`,
+      about(n) + `<p class="small">قتل ابن العشيرة جريمة: تخسر الاستحقاق والراتب والمهمات. النسب تقديرية من قتالات تجريبية.</p>`,
+      [...stanceOptions(S2, i), { label: "انسحب", value: null }],
+      (stance) => {
+        if (stance !== null) onFight(stance);
+      }
+    );
+  }
+  function ambush(S2, onPick) {
+    const def = D.beasts[S2.ambush];
+    ask(
+      `${def.name} يسد طريقك`,
+      `<p class="small">${fmt(`الرتبة ${def.rank} · الصحة ${def.hp}${def.pack ? ` · قطيع من ${def.pack}` : ""}`)}</p>`,
+      [...stanceOptions(S2, S2.ambush), { label: `اهرب (${fleeChance(S2, S2.ambush)}%)`, value: "flee" }],
+      onPick
+    );
+  }
+
+  // ui/halls.js
+  var p = (text) => `<p class="small">${fmt(text)}</p>`;
+  var table = (rows) => `<table>${rows.map((r) => `<tr><th>${r[0]}</th><td>${fmt(r[1])}</td></tr>`).join("")}</table>`;
+  function reportCard(S2) {
+    const r = S2.tide.report;
+    if (!r) return "";
+    return card(fmt(`آخر مد: السنة ${r.year}${r.great ? " (عظيم)" : ""}`), table([
+      ["النتيجة", r.held ? "صمد السور" : "انكسر الدفاع"],
+      ["قوة المد", r.strength],
+      ["قوة الدفاع", r.defence],
+      ["الحراس / السور / الأهالي", `${r.parts.guards} / ${r.parts.wall} / ${r.parts.residents}`],
+      ["الحلفاء / أنت", `${r.parts.allies} / ${r.parts.you}`],
+      ["قتلى الحراس", r.lostGuards],
+      ["قتلى القرية", r.dead.join("، ") || "لا أحد"]
+    ]));
+  }
+  function refineList(S2, place) {
+    const known = S2.known.recipes.map((id) => ({ id, v: preview(S2, id, place) })).sort((a, b) => !!a.v.blocked - !!b.v.blocked);
+    return card(place === "hall" ? "الصقل في القاعة" : "الصقل في البيت", p(place === "hall" ? `رسم القاعة ${HALL_FEE} ويزيد فرصة النجاح 8%.` : "بلا رسم وبلا عون القاعة.") + known.map(({ id, v }) => `<div class="gu"><div class="row"><b>${v.out.name}</b><span class="small">${fmt("رتبة " + v.out.rank)}</span></div>
+      ${p(`من: ${v.recipe.baseGu.map((g) => D.gu[g].name).join(" + ")}`)}
+      ${p("المواد: " + v.needs.map((x) => `${x.n} ${D.materialById[x.id].name} (لديك ${x.have})`).join("، ") + (v.fire ? ` · النار من ${species(v.fire).name}` : ""))}
+      ${p(v.table.map(([k, c]) => `${OUTCOMES[k]} ${c.toFixed(0)}%`).join(" · "))}
+      ${btn(v.blocked ? fmt(v.blocked) : "اصقل", { a: "refine", recipe: id, place }, "main wide", !!v.blocked)}</div>`).join(""));
+  }
+  var SCREENS = {
+    pavilion(S2) {
+      const home = homeId(), c = S2.clans[home], def = clanDef(home), t = titleOf(S2), next = TITLES[TITLES.indexOf(t) + 1];
+      const others = Object.entries(c.relations).map(([id, r]) => [clanDef(id).name, `العلاقة ${r} · حراسهم ${S2.clans[id].guards}`]);
+      return card("جناح رئيس العشيرة", p(`لقبك: ${t.name}. راتبك الشهري ${S2.watch < S2.me.outlawUntil ? "محجوب عقوبةً" : t.stipend}.`) + p(next ? `اللقب التالي ${next.name}: صيت ${next.renown} ورتبة ${next.rank}.` : "بلغت أعلى لقب في العشيرة.")) + card("الكبار", table([["رئيس العشيرة", `${def.leader.name} (رتبة ${def.leader.rank})`], ...def.elders.map((e) => [e.post, `${e.name} (رتبة ${e.rank})`])])) + card("موارد العشيرة", table([["الأحجار البدائية", Math.round(c.stones)], ["الطعام", c.food], ["الحراس", c.guards], ["السور", c.wall + "%"], ["المعنويات", c.morale + "%"]])) + card("العشائر المجاورة", table(others)) + reportCard(S2);
+    },
+    shrine: (S2) => card("معبد الأسلاف", p(`يقال إن ${clanDef(homeId()).heirloom}.`) + (S2.ledger.length ? table(S2.ledger.map((l) => [`الحياة ${l.life}`, `رتبة ${l.rank}، مرحلة ${l.stage}: ${l.cause}`])) : p("لا أسماء لك على ألواح الأسلاف بعد."))),
+    spring: (S2) => card("كهف ينبوع الروح", p(`ينبوع الروح أساس القرية. التأمل بقربه يزيد سرعة التراكم 50% برسم ${SPRING_PRICE} لليوم.`) + `<div class="btns">${btn("تأمل يوماً", { a: "meditate", n: 4, spring: 1 }, "main")}${btn(fmt("تأمل 10 أيام"), { a: "meditate", n: 40, spring: 1 }, "main")}</div>`),
+    academy(S2) {
+      const list = unknownRecipes(S2).filter((r) => r.baseGu.length === 1).map((r) => `<div class="mk"><div><b>${D.gu[r.output].name}</b>${p(`من ${D.gu[r.baseGu[0]].name}`)}</div><div class="b">${btn(`تعلّم ${num(money(r.price))}`, { a: "learn", recipe: r.id })}</div></div>`).join("");
+      return card("الأكاديمية", p("هنا يتعلم أبناء العشيرة صقل الغو. ولكل تلميذ منحة واحدة من غو القمر.") + btn(S2.me.crescent ? "استلمت منحتك" : `استلم ${D.gu.GU_LGT_1_01.name}`, { a: "crescent" }, "main wide", S2.me.crescent)) + card("وصفات للبيع", list || p("تعلمت كل ما تدرّسه الأكاديمية. وصفات الدمج لا تُدرّس."));
+    },
+    training(S2) {
+      const rows = S2.npcs.map((n, i) => n.alive ? `<div class="mk"><div><b>${n.name}</b> <span class="small">${fmt("رتبة " + n.rank)}</span></div><div class="b">${btn("نزال", { a: "spar", npc: i }, "main")}</div></div>` : "").join("");
+      return card("ساحة التدريب", p("نزال ودي مرة في اليوم: لا يموت أحد، وتكسب علامات داو، وإن فزت +2 استحقاق.") + rows);
+    },
+    affairs(S2) {
+      const KIND = { deliver: (m) => `سلّم ${m.n} ${D.materialById[m.target].name}`, hunt: (m) => `اصرع ${m.n} من ${D.beasts[m.target].name}`, patrol: () => "دورية على السور (يوم)" };
+      return card("قاعة الشؤون · مهمات الشهر", S2.missions.map((m, i) => `<div class="mk"><div><b>${fmt(KIND[m.kind](m))}</b>
+      ${p(`المكافأة ${m.merit} استحقاق و${m.cash} نقد${m.kind === "hunt" ? ` · أنجزت ${m.have} من ${m.n}` : m.kind === "deliver" ? ` · لديك ${S2.inv[m.target] || 0}` : ""}`)}</div>
+      <div class="b">${btn(m.done ? "تمت" : m.kind === "patrol" ? "انطلق" : "سلّم", { a: "mission", i }, "main", m.done || !canTurnIn(S2, m))}</div></div>`).join("") + p("تتجدد المهمات أول كل شهر."));
+    },
+    refine: (S2) => refineList(S2, "hall"),
+    merit: (S2) => card(fmt(`خزانة الاستحقاق · رصيدك ${S2.me.merit}`), MERIT_GOODS.map((g) => `<div class="mk"><div><b>${fmt(g.name)}</b></div><div class="b">${btn(fmt(`${g.merit} استحقاق`), { a: "meritBuy", id: g.id }, "", S2.me.merit < g.merit)}</div></div>`).join("")),
+    medicine: (S2) => card("قاعة الدواء", meter("الصحة", S2.p.hp, hpMax(S2.p), "hp") + p(`العلاج يعيد الصحة والجوهر ويزيل 80 من الشوائب.`) + `<div class="btns">${btn(`عالجني ${num(HEAL_PRICE * S2.p.rank)}`, { a: "heal" }, "main")}${btn("اشتر عشبة", { a: "buy", id: "HERB", q: 1 })}</div>`),
+    tavern(S2) {
+      const troves = S2.inh.filter((i) => i.known).map((i) => `<div class="mk"><div><b>${i.owner}</b>${p(`${D.zones[i.zone].name} · الصعوبة ${i.difficulty} · يختفي بعد ${count(daysLeft(S2, i), "day", true)}`)}</div><div class="b">${btn("اذهب", { a: "trove", id: i.id }, "main")}</div></div>`).join("");
+      return card("النزل", p("كأس وحكايات: قد تسمع بمكان ميراث أو حل لغز أو وصفة أو خبر المد.") + btn(`اشتر جلسة ${num(RUMOUR_PRICE)}`, { a: "rumour" }, "main wide")) + card("ما تعرفه من مواريث", troves || p("لا تعرف مكان أي ميراث."));
+    },
+    home: (S2) => card("بيتك الخيزراني", `<div class="btns">${btn("استرح يوماً", { a: "rest", n: 4 }, "main")}${btn("تأمل يوماً", { a: "meditate", n: 4 })}</div>`) + refineList(S2, "home"),
+    farm: (S2) => card("حقول العشيرة", p(`العمل في الحقول يكسب ${WAGE_PER_DAY} لليوم.`) + `<div class="btns">${btn("اعمل يوماً", { a: "work", n: 1 }, "main")}${btn(fmt("اعمل 5 أيام"), { a: "work", n: 5 }, "main")}</div>`),
+    gate(S2) {
+      if (S2.tide.state !== "active") return card("البوابة", p(`${tideText(S2)}. يأتي المد كل سنة في الشهر ${TIDE_MOON}. خارج السور وحوش: لا تخرج جائع الغو.`)) + reportCard(S2);
+      const t = S2.tide, def = D.beasts[t.next], parts = defenceOf(S2);
+      return card("على السور", p(`قوة المد ${t.strength} · مساهمتك ${t.contribution} · قتلت ${t.kills}${t.great ? " · مد عظيم" : ""}`) + p(`المقبل عليك: ${def.name} (رتبة ${def.rank}، صحة ${def.hp}). صحتك ${Math.floor(S2.p.hp)}.`) + `<div class="stack">${defenceOptions(S2).map((o, i) => btn(fmt(o.label), { a: "defend", stance: i }, o.cls)).join("")}${btn("اتركه للحراس", { a: "holdBack" })}</div>` + p(`دفاع العشيرة: حراس ${parts.guards} · سور ${parts.wall} · أهالي ${parts.residents} · حلفاء ${parts.allies}.`));
+    },
+    zone(S2, id) {
+      const z = D.zones[id], troves = S2.inh.filter((i) => i.known && i.zone === id);
+      return card(z.name, p(`الخطر ${z.danger} من 4. وحوشها: ${z.beasts.map(([b]) => D.beasts[b].name).join("، ")}. خيراتها: ${z.forage.map((m) => D.materialById[m].name).join("، ")}.`) + btn("فتّش المنطقة (نوبة)", { a: "hunt", zone: id }, "main wide")) + (troves.length ? card("مواريث هنا", troves.map((i) => btn(i.owner, { a: "trove", id: i.id }, "wide")).join("")) : "");
+    },
+    inh(S2, id) {
+      const inh = S2.inh.find((i) => i.id === +id);
+      if (!inh) return card("الميراث", p("لم يعد له أثر."));
+      const stage = inh.stages[inh.step];
+      let body;
+      if (stage === "puzzle") {
+        const q = D.inheritances.puzzles[inh.puzzle];
+        body = `<p>${q.q}</p>${inh.hint ? p("تذكرت: " + q.hint) : ""}<div class="stack">${optionOrder(inh).map((i) => btn(q.options[i], { a: "explore", id: inh.id, choice: i })).join("")}</div>${p("الجواب الخاطئ يكلفك 30% من صحتك.")}`;
+      } else if (stage === "trap") body = p(`ممر مفخخ. فرصة العبور ${trapOdds(S2, inh)}%، والإصابة ${trapDamage(inh)} من صحتك (صحتك ${Math.floor(S2.p.hp)}).`) + btn("تقدّم", { a: "explore", id: inh.id }, "main wide");
+      else {
+        const g = guardianOf(inh);
+        body = p(`حارس الميراث: ${D.beasts[g].name} (صحة ${D.beasts[g].hp}).`) + `<div class="stack">${stanceOptions(S2, g).map((o, i) => btn(fmt(o.label), { a: "explore", id: inh.id, stance: i }, o.cls)).join("")}</div>`;
+      }
+      return card(inh.owner, p(`المرحلة ${inh.step + 1} من ${inh.stages.length}: ${STAGE_NAMES[stage]} · يختفي بعد ${count(daysLeft(S2, inh), "day", true)}`) + body);
+    }
+  };
+  function hallView(S2, hall2) {
+    const [name, id] = hall2.split(":");
+    return `<button class="back" data-a="back">→ الخريطة</button>` + SCREENS[name](S2, id);
+  }
+
+  // main.js
+  var $2 = (s) => document.querySelector(s);
+  var VIEWS = { self: selfView, market: marketView, clan: clanView, log: logView, hall: (S2) => hallView(S2, hall) };
+  var S = null;
+  var tab = "map";
+  var hall = "home";
+  var toast = { text: "", err: false };
+  var mapStarted = false;
+  var seenReport = 0;
+  var storage = (() => {
+    try {
+      return window.localStorage;
+    } catch (e) {
+      return { getItem: () => null, setItem: () => {
+      } };
+    }
+  })();
+  var persist = () => {
+    save(storage, S);
+    try {
+      window.claude?.hot?.snapshot(() => ({ S }));
+    } catch (e) {
+    }
+  };
+  var header = () => renderHeader(S, toast);
+  var seed = () => (Date.now() ^ Math.random() * 4294967296) >>> 0;
+  var open = (name, id) => {
+    if (name === "market") tab = "market";
+    else {
+      tab = "hall";
+      hall = id === void 0 ? name : `${name}:${id}`;
+    }
+    render();
+    window.scrollTo({ top: 0 });
+  };
+  function render() {
+    header();
+    renderTabs(tab);
+    const isMap = tab === "map";
+    $2("#mapview").hidden = !isMap;
+    $2("#app").hidden = isMap;
+    $2("#app").innerHTML = isMap ? "" : VIEWS[tab](S);
+    if (isMap && mapStarted) MV.resize();
+    if (!S.alive) death();
+    else if (S.ambush) ambush(S, (v) => perform(v === "flee" ? { t: "flee" } : { t: "beast", stance: v }));
+    else tideReport();
+  }
+  function tideReport() {
+    const r = S.tide.report;
+    if (!r || r.year === seenReport) return;
+    seenReport = r.year;
+    ask("انحسر المد الوحشي", `<p>${r.held ? "صمد السور." : "انكسر الدفاع."} ${fmt(`قتلى الحراس: ${r.lostGuards}.`)} ${r.dead.length ? "فقدت القرية: " + r.dead.join("، ") + "." : ""}</p>`, [{ label: "حسناً", cls: "main" }]);
+  }
+  function perform(action) {
+    const r = act(S, action);
+    toast = { text: r.msg, err: !r.ok };
+    persist();
+    render();
+  }
+  function newLife() {
+    S = createWorld(seed(), S.life + 1, S.ledger);
+    seenReport = 0;
+    toast = { text: "تبدأ حياة جديدة.", err: false };
+    tab = "map";
+    persist();
+    render();
+  }
+  function death() {
+    const last = S.ledger[S.ledger.length - 1];
+    ask("لقد متَّ", `<p>${fmt(last ? `${last.cause}. بلغت الرتبة ${last.rank}.` : "")}</p>`, [{ label: "ابدأ حياة جديدة", cls: "main", value: 1 }], newLife);
+  }
+  var findGu = (uid) => S.gu.find((g) => g.uid === uid) || S.listings.map((l) => l.gu).find((g) => g.uid === uid);
+  var fight = (i) => challenge(S, i, (stance) => perform({ t: "fight", npc: i, stance }));
+  var spar2 = (i) => spar(S, i, (stance) => perform({ t: "spar", npc: i, stance }));
+  var confirm = (title, body, label, fn) => ask(title, body, [{ label, cls: "main", value: true }, { label: "إلغاء", value: false }], (yes) => {
+    if (yes) fn();
+  });
+  function spend(watches, action) {
+    const risk = starvationRisk(S, watches);
+    if (!risk.length) return perform(action);
+    ask(
+      "غوك ستموت جوعاً",
+      `<p>${fmt("لا يكفي طعامك لهذه المدة:")}</p><p class="small">${risk.map((r) => fmt(`${r.name}: تموت في اليوم ${r.day}`)).join("<br>")}</p>`,
+      [{ label: "إلغاء", cls: "main", value: false }, { label: "تابع رغم ذلك", cls: "danger", value: true }],
+      (yes) => {
+        if (yes) perform(action);
+      }
+    );
+  }
+  function go(id) {
+    const watches = MV.travel(id);
+    toast = { text: "", err: false };
+    if (watches) {
+      const r = act(S, { t: "rest", n: watches });
+      if (r.ok && S.alive) toast = { text: watches >= 1 ? `مدة الطريق: ${count(watches, "watch")}.` : "", err: false };
+      else toast = { text: r.msg, err: true };
+    }
+    persist();
+    if (D.zones[id]) open("zone", id);
+    else if (id.startsWith("gate")) open("gate");
+    else open(id);
+  }
+  var HANDLERS = {
+    meditate: (d) => spend(+d.n, { t: "meditate", n: +d.n, spring: !!d.spring }),
+    rest: (d) => spend(+d.n, { t: "rest", n: +d.n }),
+    work: (d) => spend(d.n * WATCHES_PER_DAY, { t: "work", days: +d.n }),
+    hunt: (d) => perform({ t: "hunt", zone: d.zone }),
+    absorb: () => perform({ t: "absorb" }),
+    autoFeed: () => perform({ t: "autoFeed" }),
+    feed: (d) => perform({ t: "feed", uid: +d.uid }),
+    equip: (d) => perform({ t: "equip", uid: +d.uid }),
+    vital: (d) => confirm(`${guName(findGu(+d.uid))} غوَ روحك؟`, `<p class="small">${fmt("الاختيار مرة واحدة. يحدد مسارك، ولا يمكن نزعه أو بيعه، وموته يصيبك إصابة شديدة.")}</p>`, "نعم، اصقله", () => perform({ t: "vital", uid: +d.uid })),
+    buy: (d) => perform({ t: "buy", id: d.id, qty: +d.q }),
+    sell: (d) => perform({ t: "sell", id: d.id, qty: +d.q }),
+    buyGu: (d) => perform({ t: "buyGu", uid: +d.uid }),
+    sellGu: (d) => confirm(`تبيع ${species(findGu(+d.uid)).name}؟`, `<p class="small">${fmt("يدفع المشتري 80% من قيمته الحالية.")}</p>`, "بع", () => perform({ t: "sellGu", uid: +d.uid })),
+    info: (d) => {
+      const g = findGu(+d.uid);
+      ask(guName(g), guDetail(S, g), [{ label: "إغلاق" }]);
+    },
+    breakthrough: () => confirm("تحاول الاختراق؟", `<p>${fmt(`فرصة النجاح ${odds(S).chance.toFixed(1)}%. الفشل يؤذيك ويمنعك 10 أيام.`)}</p>`, "حاول", () => perform({ t: "breakthrough" })),
+    challenge: (d) => fight(+d.npc),
+    spar: (d) => spar2(+d.npc),
+    go: (d) => go(d.id),
+    trove: (d) => {
+      const inh = S.inh.find((i) => i.id === +d.id);
+      if (inh) {
+        MV.travel(inh.zone);
+        persist();
+        open("inh", inh.id);
+      }
+    },
+    back: () => {
+      tab = "map";
+      render();
+    },
+    learn: (d) => perform({ t: "learn", recipe: d.recipe }),
+    crescent: () => perform({ t: "crescent" }),
+    refine: (d) => {
+      const v = preview(S, d.recipe, d.place);
+      confirm(`صقل ${v.out.name}؟`, `<p class="small">${fmt("المواد تُستهلك مهما كانت النتيجة، وقد يموت الغو.")}</p>`, "أشعل النار", () => perform({ t: "refine", recipe: d.recipe, place: d.place }));
+    },
+    mission: (d) => perform({ t: "mission", i: +d.i }),
+    meritBuy: (d) => perform({ t: "meritBuy", id: d.id }),
+    heal: () => perform({ t: "heal" }),
+    rumour: () => perform({ t: "rumour" }),
+    defend: (d) => perform({ t: "defend", stance: +d.stance }),
+    holdBack: () => perform({ t: "holdBack" }),
+    explore: (d) => perform({ t: "explore", id: +d.id, choice: d.choice === void 0 ? null : +d.choice, stance: +(d.stance || 1) }),
+    places: () => {
+      tab = "clan";
+      render();
+    },
+    newlife: () => confirm("تتخلى عن هذه الحياة؟", "<p>تُكتب في سجل الحيوات ويبدأ العالم من جديد.</p>", "تخلَّ", () => {
+      S.ledger.push({ life: S.life, rank: S.p.rank, stage: S.p.stage, date: dateText(S.watch), cause: "تخلى عن حياته" });
+      newLife();
+    })
+  };
+  function interact(near) {
+    if (near.kind === "npc") return talk(S, near.i, (stance) => perform({ t: "spar", npc: near.i, stance }), (stance) => perform({ t: "fight", npc: near.i, stance }));
+    if (near.kind === "zone") return open("zone", near.id);
+    if (near.kind === "inh") return open("inh", near.id);
+    open(near.id);
+  }
+  function walk() {
+    const before = S.log[0];
+    act(S, { t: "rest", n: 1 });
+    if (S.log[0] !== before && S.log[0]) toast = { text: S.log[0].text, err: false };
+    persist();
+    header();
+    if (!S.alive || (S.tide.report?.year || 0) !== seenReport) render();
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-tab]");
+    if (t) {
+      tab = t.dataset.tab;
+      render();
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    const b = e.target.closest("[data-a]");
+    if (b && !b.disabled && S?.alive) HANDLERS[b.dataset.a](b.dataset);
+  });
+  async function loadContent() {
+    if (globalThis.GU_DATA) return globalThis.GU_DATA;
+    const entries = await Promise.all(DATA_FILES.map(async (n) => [n, await (await fetch(`./data/${n}.json`)).json()]));
+    return Object.fromEntries(entries);
+  }
+  async function start(snapshot) {
+    initData(await loadContent());
+    const problems = validateData();
+    if (problems.length) throw new Error("محتوى معطوب: " + problems.join("; "));
+    S = isValid(snapshot) ? snapshot : load(storage) || createWorld(seed());
+    seenReport = S.tide.report?.year || 0;
+    persist();
+    MV.init({ G: () => S, tab: () => tab, save: persist, walk, interact, ambush: (beast2) => perform({ t: "encounter", beast: beast2 }), busy: () => !$2("#modal").hidden || !!S.ambush });
+    mapStarted = true;
+    render();
+  }
+  var boot = (d) => start(d && d.S).catch((err) => {
+    document.getElementById("app").textContent = "تعذر تشغيل اللعبة: " + err.message;
+  });
+  var hot = window.claude?.hot;
+  if (hot?.ready) hot.ready(boot);
+  else boot(null);
+})();
+</script>
+</body>
+</html>
